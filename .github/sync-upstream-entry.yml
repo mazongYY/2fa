@@ -1,5 +1,5 @@
 # Save as .github/workflows/sync-upstream.yml in your repository.
-# The upgrade steps come from wuzf/2fa, so this file never needs updating.
+# The upgrade steps come from mazongYY/2fa, so this file never needs updating.
 name: Sync Upstream
 
 on:
@@ -15,6 +15,6 @@ permissions:
 
 jobs:
   sync:
-    uses: wuzf/2fa/.github/workflows/sync-upstream.yml@main
+    uses: mazongYY/2fa/.github/workflows/sync-upstream.yml@main
     with:
       upstream_ref: ${{ inputs.upstream_ref }}

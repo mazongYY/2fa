@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a bug in Web UI, browser extension, Cloudflare Worker API, themes, backup, or deployment
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security notice:** Never paste real TOTP/HOTP secrets, `ENCRYPTION_KEY`, admin passwords, or backup credentials (WebDAV / S3 / OneDrive / Google Drive).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Web UI (Apple Design / Desktop / Mobile)
+        - Browser Extension (Chrome / Edge / Firefox)
+        - Cloudflare Worker / API
+        - Themes & Appearance (Default / Community Catalog)
+        - Import / Export / Steam Guard
+        - Backup & Sync (WebDAV / S3 / OneDrive / Google Drive)
+        - Deployment / CI / Workflows
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / Commit SHA
+      placeholder: v2.1.1 or sha-xxxxxxx
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Navigate to ...
+        2. Click ...
+        3. Observe error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Logs / Screenshots
+      render: shell

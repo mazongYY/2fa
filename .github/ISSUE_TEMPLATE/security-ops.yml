@@ -1,0 +1,30 @@
+name: Security / Ops Issue
+description: Track security hardening, CI/CD, upstream sync, or Cloudflare Workers deployment tasks
+title: "chore(security): "
+labels: ["security", "infra"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Warning:** Do NOT include plaintext TOTP secrets, `ENCRYPTION_KEY`, passwords, API tokens, or backup credentials.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - P0 (Critical)
+        - P1 (High)
+        - P2 (Medium)
+        - P3 (Low / Improvement)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Description & Impact
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Proposed Fix / Rollback Plan

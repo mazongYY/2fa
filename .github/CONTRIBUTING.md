@@ -8,7 +8,7 @@
 
 如果你发现了 Bug，请：
 
-1. 检查 [Issues](https://github.com/wuzf/2fa/issues) 中是否已有类似问题
+1. 检查 [Issues](https://github.com/mazongYY/2fa/issues) 中是否已有类似问题
 2. 如果没有，创建新的 Issue，使用 "Bug 报告" 模板
 3. 提供详细的复现步骤、环境信息和截图
 
@@ -16,7 +16,7 @@
 
 如果你有新功能的想法：
 
-1. 查看现有的 [Feature Requests](https://github.com/wuzf/2fa/labels/enhancement)
+1. 查看现有的 [Feature Requests](https://github.com/mazongYY/2fa/labels/enhancement)
 2. 创建新的 Issue，使用 "功能请求" 模板
 3. 清楚描述功能的用途和预期收益
 
@@ -46,7 +46,7 @@
 
    ```bash
    git add .
-   git commit -m "feat: 添加新功能"
+   git commit -m "feat(ui): ✨ add new feature"
    ```
 
 5. **推送并创建 PR**
@@ -61,15 +61,19 @@
 
 ## 提交信息格式
 
-使用 [Conventional Commits](https://www.conventionalcommits.org/) 规范：
+本项目采用 **英文 Conventional Commits + Emoji 前缀**（标题 ≤ 108 字符，禁止中文/CJK），详情见 [COMMIT_CONVENTION.md](COMMIT_CONVENTION.md)：
 
-- `feat:` 新功能
-- `fix:` Bug 修复
-- `docs:` 文档更新
-- `style:` 代码格式调整
-- `refactor:` 代码重构
-- `test:` 测试相关
-- `chore:` 构建/配置相关
+- `feat(scope): ✨` 新功能
+- `fix(scope): 🐛` Bug 修复
+- `security(scope): 🔒` 安全加固或漏洞修复
+- `perf(scope): ⚡` 性能优化
+- `refactor(scope): ♻️` 代码重构
+- `style(scope): 🎨` 格式或 UI 样式调整
+- `docs(scope): 📝` 文档更新
+- `test(scope): ✅` 测试相关
+- `build(scope): 📦` 构建或依赖变更
+- `ci(scope): 🚀` CI/CD 工作流
+- `chore(scope): 🔧` 工具、配置与日常维护
 
 ## 代码审核
 
@@ -95,7 +99,7 @@
 如果发现安全漏洞，请：
 
 1. **不要**公开披露
-2. 通过 [GitHub Security Advisories](https://github.com/wuzf/2fa/security/advisories/new) 私密报告
+2. 通过 [GitHub Security Advisories](https://github.com/mazongYY/2fa/security/advisories/new) 私密报告
 3. 或发送邮件到项目维护者
 
 ### 安全最佳实践
@@ -118,4 +122,4 @@
 
 ---
 
-再次感谢你的贡献！如有任何疑问，请查看[中文使用指南](../docs/zh-CN/README.md)或[英文项目说明](../README.md)，也可以在 [Discussions](https://github.com/wuzf/2fa/discussions) 中提问。
+再次感谢你的贡献！如有任何疑问，请查看[中文使用指南](../docs/zh-CN/README.md)或[英文项目说明](../README.md)，也可以在 [Discussions](https://github.com/mazongYY/2fa/discussions) 中提问。

@@ -186,7 +186,7 @@ function merge(context, overrides = {}) {
 			GITHUB_EVENT_NAME: 'workflow_dispatch',
 			GITHUB_WORKSPACE: context.repo,
 			GITHUB_STEP_SUMMARY: join(context.root, 'summary.md'),
-			UPSTREAM_REPO: 'wuzf/2fa',
+			UPSTREAM_REPO: 'mazongYY/2fa',
 			...env,
 		},
 		allowFailure,

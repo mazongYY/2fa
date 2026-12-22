@@ -17,7 +17,7 @@ const documents = ['README.md', ...translations, 'docs/DEPLOYMENT.md'];
 describe('Sync Upstream entry for one-click repositories', () => {
 	it('calls the upstream workflow with the dispatch input', () => {
 		expect(entry).toMatch(/^name: Sync Upstream$/m);
-		expect(entry).toContain('uses: wuzf/2fa/.github/workflows/sync-upstream.yml@main');
+		expect(entry).toContain('uses: mazongYY/2fa/.github/workflows/sync-upstream.yml@main');
 		expect(entry).toContain('upstream_ref: ${{ inputs.upstream_ref }}');
 		expect(entry).toMatch(/^permissions:\n {2}contents: write$/m);
 	});
@@ -38,8 +38,8 @@ describe('Sync Upstream entry for one-click repositories', () => {
 		for (const name of documents) {
 			const text = read(name);
 			expect(text, name).toContain(link);
-			expect(text, name).toContain('https://github.com/wuzf/2fa/blob/main/.github/sync-upstream-entry.yml');
-			expect(text, name).not.toContain('https://github.com/wuzf/2fa/blob/main/.github/workflows/sync-upstream.yml');
+			expect(text, name).toContain('https://github.com/mazongYY/2fa/blob/main/.github/sync-upstream-entry.yml');
+			expect(text, name).not.toContain('https://github.com/mazongYY/2fa/blob/main/.github/workflows/sync-upstream.yml');
 		}
 	});
 });

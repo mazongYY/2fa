@@ -15,7 +15,7 @@ export function preserveWorkflowsForSync({ localPath, upstreamPath, outputPath }
 	if (
 		process.env.GITHUB_ACTIONS !== 'true' ||
 		process.env.GITHUB_EVENT_NAME !== 'workflow_dispatch' ||
-		process.env.UPSTREAM_REPO !== 'wuzf/2fa' ||
+		process.env.UPSTREAM_REPO !== 'mazongYY/2fa' ||
 		!process.env.GITHUB_WORKSPACE
 	) {
 		return;

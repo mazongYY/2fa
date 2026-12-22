@@ -28,7 +28,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     env:
-      UPSTREAM_REPO: wuzf/2fa
+      UPSTREAM_REPO: mazongYY/2fa
       UPSTREAM_REF: ${{ inputs.upstream_ref }}
 
     steps:
@@ -100,5 +100,5 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: sync upstream ($UPSTREAM_REF)"
+          git commit -m "chore(sync): 🔧 sync upstream ($UPSTREAM_REF)"
           git push

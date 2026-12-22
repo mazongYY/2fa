@@ -2,13 +2,13 @@
 
 Hébergez votre propre application d’authentification sur Cloudflare Workers. Remplissez les codes automatiquement dans le navigateur et consultez-les hors ligne sur votre téléphone.
 
-**[Déployer en un clic](https://deploy.workers.cloudflare.com/?url=https://github.com/wuzf/2fa) · [Démo](https://2fa-dev.wzf.workers.dev) · [Guide](#guide) · [Essayer les thèmes en ligne](https://2fa-themes.pages.dev/)**
+**[Déployer en un clic](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [Démo](https://2fa-dev.wzf.workers.dev) · [Guide](#guide) · [Essayer les thèmes en ligne](https://2fa-themes.pages.dev/)**
 
 Mot de passe de la démo `2fa-Demo.` · Ne saisissez jamais de clés réelles dans la démo.
 
 ![Vue par défaut sur ordinateur et thème Cupertino sombre sur mobile](../images/overview.webp)
 
-![Version](https://img.shields.io/github/package-json/v/wuzf/2fa?label=version)
+![Version](https://img.shields.io/github/package-json/v/mazongYY/2fa?label=version)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Cloudflare%20Workers-orange)
 
@@ -24,15 +24,15 @@ Mot de passe de la démo `2fa-Demo.` · Ne saisissez jamais de clés réelles da
 
 ## Thèmes
 
-|                                           [Cupertino](https://github.com/wuzf/2fa-theme-cupertino)                                            |                                          [Linear Slate](https://github.com/wuzf/2fa-theme-linear)                                          |                                             [Glassmorphism](https://github.com/wuzf/2fa-theme-glassmorphism)                                              |
-| :-------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| [![Cupertino](https://raw.githubusercontent.com/wuzf/2fa-theme-cupertino/main/preview.webp)](https://2fa-themes.pages.dev/#cupertino-for-2fa) | [![Linear Slate](https://raw.githubusercontent.com/wuzf/2fa-theme-linear/main/preview.webp)](https://2fa-themes.pages.dev/#linear-for-2fa) | [![Glassmorphism](https://raw.githubusercontent.com/wuzf/2fa-theme-glassmorphism/main/preview.webp)](https://2fa-themes.pages.dev/#glassmorphism-for-2fa) |
+|                                           [Cupertino](https://github.com/mazongYY/2fa-theme-cupertino)                                            |                                          [Linear Slate](https://github.com/mazongYY/2fa-theme-linear)                                          |                                             [Glassmorphism](https://github.com/mazongYY/2fa-theme-glassmorphism)                                              |
+| :-----------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| [![Cupertino](https://raw.githubusercontent.com/mazongYY/2fa-theme-cupertino/main/preview.webp)](https://2fa-themes.pages.dev/#cupertino-for-2fa) | [![Linear Slate](https://raw.githubusercontent.com/mazongYY/2fa-theme-linear/main/preview.webp)](https://2fa-themes.pages.dev/#linear-for-2fa) | [![Glassmorphism](https://raw.githubusercontent.com/mazongYY/2fa-theme-glassmorphism/main/preview.webp)](https://2fa-themes.pages.dev/#glassmorphism-for-2fa) |
 
-|                                         [Pixel](https://github.com/wuzf/2fa-theme-pixel)                                          |                                           [Neon Vault](https://github.com/wuzf/2fa-theme-cyberpunk)                                            |                                          [Sketch](https://github.com/wuzf/2fa-theme-sketch)                                          |
-| :-------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------: |
-| [![Pixel](https://raw.githubusercontent.com/wuzf/2fa-theme-pixel/main/preview.webp)](https://2fa-themes.pages.dev/#pixel-for-2fa) | [![Neon Vault](https://raw.githubusercontent.com/wuzf/2fa-theme-cyberpunk/main/preview.webp)](https://2fa-themes.pages.dev/#cyberpunk-for-2fa) | [![Sketch](https://raw.githubusercontent.com/wuzf/2fa-theme-sketch/main/preview.webp)](https://2fa-themes.pages.dev/#sketch-for-2fa) |
+|                                         [Pixel](https://github.com/mazongYY/2fa-theme-pixel)                                          |                                           [Neon Vault](https://github.com/mazongYY/2fa-theme-cyberpunk)                                            |                                          [Sketch](https://github.com/mazongYY/2fa-theme-sketch)                                          |
+| :-----------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------: |
+| [![Pixel](https://raw.githubusercontent.com/mazongYY/2fa-theme-pixel/main/preview.webp)](https://2fa-themes.pages.dev/#pixel-for-2fa) | [![Neon Vault](https://raw.githubusercontent.com/mazongYY/2fa-theme-cyberpunk/main/preview.webp)](https://2fa-themes.pages.dev/#cyberpunk-for-2fa) | [![Sketch](https://raw.githubusercontent.com/mazongYY/2fa-theme-sketch/main/preview.webp)](https://2fa-themes.pages.dev/#sketch-for-2fa) |
 
-Ce ne sont que quelques thèmes de la communauté ; le [catalogue des thèmes de la communauté](https://github.com/wuzf/2fa-theme-mytheme) les présente tous.
+Ce ne sont que quelques thèmes de la communauté ; le [catalogue des thèmes de la communauté](https://github.com/mazongYY/2fa-theme-mytheme) les présente tous.
 
 ## Fonctionnalités principales
 
@@ -60,7 +60,7 @@ Ouvrez le lien d’installation dans le navigateur correspondant. Après l’ins
 
 ### Déploiement en un clic (recommandé)
 
-[![Déployer sur Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/wuzf/2fa)
+[![Déployer sur Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa)
 
 > Le déploiement en un clic est recommandé. Tous les utilisateurs doivent effectuer les mises à jour sur leur installation existante via le workflow **Sync Upstream**. Ne mettez pas à jour en supprimant le Worker, en supprimant le dépôt ou en réinstallant.
 
@@ -105,10 +105,10 @@ Le workflow conserve automatiquement le nom du Worker, les liaisons KV et les pa
 > **Si Sync Upstream est absent** : le déploiement en un clic ne copie pas `.github/workflows` lors de l'import du dépôt ; un nouveau dépôt ne contient donc aucun workflow et a besoin de ce point d'entrée avant la première mise à jour. Remplacez `OWNER/REPO` dans le lien ci-dessous par votre dépôt (par exemple `alice/2fa`) et ouvrez-le dans le navigateur. GitHub remplit le nom et le contenu du fichier ; cliquez sur **Commit changes** :
 >
 > ```text
-> https://github.com/OWNER/REPO/new/main?filename=.github/workflows/sync-upstream.yml&value=%23%20Save%20as%20.github%2Fworkflows%2Fsync-upstream.yml%20in%20your%20repository.%0A%23%20The%20upgrade%20steps%20come%20from%20wuzf%2F2fa%2C%20so%20this%20file%20never%20needs%20updating.%0Aname%3A%20Sync%20Upstream%0A%0Aon%3A%0A%20%20workflow_dispatch%3A%0A%20%20%20%20inputs%3A%0A%20%20%20%20%20%20upstream_ref%3A%0A%20%20%20%20%20%20%20%20description%3A%20Upstream%20branch%20or%20tag%20to%20sync%0A%20%20%20%20%20%20%20%20required%3A%20false%0A%20%20%20%20%20%20%20%20default%3A%20main%0A%0Apermissions%3A%0A%20%20contents%3A%20write%0A%0Ajobs%3A%0A%20%20sync%3A%0A%20%20%20%20uses%3A%20wuzf%2F2fa%2F.github%2Fworkflows%2Fsync-upstream.yml%40main%0A%20%20%20%20with%3A%0A%20%20%20%20%20%20upstream_ref%3A%20%24%7B%7B%20inputs.upstream_ref%20%7D%7D%0A
+> https://github.com/OWNER/REPO/new/main?filename=.github/workflows/sync-upstream.yml&value=%23%20Save%20as%20.github%2Fworkflows%2Fsync-upstream.yml%20in%20your%20repository.%0A%23%20The%20upgrade%20steps%20come%20from%20mazongYY%2F2fa%2C%20so%20this%20file%20never%20needs%20updating.%0Aname%3A%20Sync%20Upstream%0A%0Aon%3A%0A%20%20workflow_dispatch%3A%0A%20%20%20%20inputs%3A%0A%20%20%20%20%20%20upstream_ref%3A%0A%20%20%20%20%20%20%20%20description%3A%20Upstream%20branch%20or%20tag%20to%20sync%0A%20%20%20%20%20%20%20%20required%3A%20false%0A%20%20%20%20%20%20%20%20default%3A%20main%0A%0Apermissions%3A%0A%20%20contents%3A%20write%0A%0Ajobs%3A%0A%20%20sync%3A%0A%20%20%20%20uses%3A%20mazongYY%2F2fa%2F.github%2Fworkflows%2Fsync-upstream.yml%40main%0A%20%20%20%20with%3A%0A%20%20%20%20%20%20upstream_ref%3A%20%24%7B%7B%20inputs.upstream_ref%20%7D%7D%0A
 > ```
 >
-> Vous pouvez aussi créer `.github/workflows/sync-upstream.yml` vous-même et copier son contenu depuis <https://github.com/wuzf/2fa/blob/main/.github/sync-upstream-entry.yml>. Ce point d'entrée ne fait que quelques lignes ; les étapes de mise à jour viennent du dépôt d'origine, il n'a donc jamais besoin d'être modifié. Suivez ensuite les étapes de mise à jour ci-dessus.
+> Vous pouvez aussi créer `.github/workflows/sync-upstream.yml` vous-même et copier son contenu depuis <https://github.com/mazongYY/2fa/blob/main/.github/sync-upstream-entry.yml>. Ce point d'entrée ne fait que quelques lignes ; les étapes de mise à jour viennent du dépôt d'origine, il n'a donc jamais besoin d'être modifié. Suivez ensuite les étapes de mise à jour ci-dessus.
 
 > **Si une mise à jour précédente a échoué avec `without workflows permission`** : une fois le correctif publié sur la branche amont `main`, les workflows **Sync Upstream** existants qui comportent l’étape de fusion automatique de la configuration de déploiement peuvent effectuer la mise à jour en suivant les étapes ci-dessus, sans modifier de YAML ni configurer de PAT. Lancez une nouvelle exécution avec `main` ; les anciennes étiquettes de version ne contiennent pas le correctif. Pour les autres cas, consultez le [dépannage des mises à jour](../DEPLOYMENT.md#升级故障排查) (en chinois).
 
@@ -215,7 +215,7 @@ Cliquez sur le bouton flottant → **⚙️ Paramètres → Apparence et thèmes
 
 - **Changer de thème** — Choisir le thème officiel par défaut ou un thème de la communauté, le prévisualiser à droite, puis cliquer sur **Appliquer l’apparence** pour l’utiliser.
 - **Importer un thème** — Installer l’archive ZIP d’un thème que vous avez créé, ou ajouter votre propre catalogue de thèmes.
-- **Créer un thème** — Utiliser v1 pour ne modifier que les couleurs et la disposition (sans JavaScript) ; utiliser v2 pour concevoir entièrement l’interface, à partir du [modèle de thème](https://github.com/wuzf/2fa-theme-template). Voir [Thèmes personnalisés](../THEMES.md) (actuellement en chinois).
+- **Créer un thème** — Utiliser v1 pour ne modifier que les couleurs et la disposition (sans JavaScript) ; utiliser v2 pour concevoir entièrement l’interface, à partir du [modèle de thème](https://github.com/mazongYY/2fa-theme-template). Voir [Thèmes personnalisés](../THEMES.md) (actuellement en chinois).
 
 Si un thème rend la page inutilisable, ouvrez `https://votre-domaine/?safeMode=1` pour désactiver temporairement les thèmes.
 
@@ -274,7 +274,7 @@ Les pages TOTP affichent le code actuel et le suivant, tous deux copiables, et s
 
 ## 🤝 Contribuer
 
-Vos [Issues](https://github.com/wuzf/2fa/issues) et [Pull Requests](https://github.com/wuzf/2fa/pulls) sont les bienvenues. Pour les détails de développement, consultez le [guide de développement](../DEVELOPMENT.md).
+Vos [Issues](https://github.com/mazongYY/2fa/issues) et [Pull Requests](https://github.com/mazongYY/2fa/pulls) sont les bienvenues. Pour les détails de développement, consultez le [guide de développement](../DEVELOPMENT.md).
 
 ## 📄 Licence
 
@@ -283,8 +283,8 @@ Vos [Issues](https://github.com/wuzf/2fa/issues) et [Pull Requests](https://gith
 ## 🌟 Historique des étoiles
 
 <p align="center">
-  <a href="https://github.com/wuzf/2fa/tree/star-history">
-    <img alt="Graphique de l’évolution des étoiles GitHub" src="https://raw.githubusercontent.com/wuzf/2fa/refs/heads/star-history/star-history.svg" />
+  <a href="https://github.com/mazongYY/2fa/tree/star-history">
+    <img alt="Graphique de l’évolution des étoiles GitHub" src="https://raw.githubusercontent.com/mazongYY/2fa/refs/heads/star-history/star-history.svg" />
   </a>
 </p>
 
@@ -292,8 +292,8 @@ Vos [Issues](https://github.com/wuzf/2fa/issues) et [Pull Requests](https://gith
 
 <div align="center">
 
-**Si 2FA vous est utile, donnez une étoile au projet sur [GitHub](https://github.com/wuzf/2fa).**
+**Si 2FA vous est utile, donnez une étoile au projet sur [GitHub](https://github.com/mazongYY/2fa).**
 
-Créé avec ❤️ par [wuzf](https://github.com/wuzf)
+Créé avec ❤️ par [mazongYY](https://github.com/mazongYY)
 
 </div>

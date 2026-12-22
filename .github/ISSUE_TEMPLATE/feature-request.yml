@@ -1,0 +1,34 @@
+name: Feature Request
+description: Propose a new feature or enhancement for 2FA
+title: "feat: "
+labels: ["enhancement", "feat"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem & Proposal
+      placeholder: Describe the use case, proposed solution, and user value.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Module
+      options:
+        - Web UI (Apple Design / Desktop / Mobile)
+        - Browser Extension
+        - Cloudflare Worker / API
+        - Themes & Appearance
+        - Import / Export / Steam Guard
+        - Backup & Sync
+        - Security & Authentication
+        - DevOps / CI / Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] Criteria 1
+        - [ ] Criteria 2

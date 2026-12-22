@@ -16,7 +16,7 @@ We take the security of 2FA Manager seriously. If you discover a security vulner
 **How to Report:**
 
 1. **Do NOT** open a public GitHub issue for security vulnerabilities
-2. Create a private security advisory at: [GitHub Security Advisory](https://github.com/wuzf/2fa/security/advisories/new)
+2. Create a private security advisory at: [GitHub Security Advisory](https://github.com/mazongYY/2fa/security/advisories/new)
 3. Or email security concerns to the maintainer (see profile)
 
 **Please include:**
@@ -43,7 +43,7 @@ We take the security of 2FA Manager seriously. If you discover a security vulner
 **如何报告：**
 
 1. **不要** 在公开的 GitHub issue 中报告安全漏洞
-2. 在此创建私密安全公告: [GitHub Security Advisory](https://github.com/wuzf/2fa/security/advisories/new)
+2. 在此创建私密安全公告: [GitHub Security Advisory](https://github.com/mazongYY/2fa/security/advisories/new)
 3. 或发送邮件给维护者（见个人资料）
 
 **请包含：**
