@@ -41,6 +41,8 @@ export function createServiceAggregation({
 		getFuzzyServicePrefixWordCount,
 		buildServiceLookupIndexes,
 		parseServiceAddress,
+		isAutoFetchablePublicHostname,
+		extractEmbeddedHostname,
 		resolveKnownHostname,
 		isSafeDottedServiceLabel,
 		lookupServiceDomain,
@@ -119,9 +121,11 @@ export function createServiceAggregation({
 			const fuzzyMatchers = SERVICE_FUZZY_MATCH_KEYS.filter((key) => Object.prototype.hasOwnProperty.call(SERVICE_LOGOS, key)).map(
 				(key) => {
 					const keyWords = splitServiceWords(key);
+					const compactKey = keyWords.join('');
 					return {
 						keyWords,
-						compactKey: keyWords.join(''),
+						compactKey,
+						isCjk: /^[\p{Script=Han}]{2,}$/u.test(compactKey),
 						domain: String(SERVICE_LOGOS[key]).toLowerCase(),
 					};
 				},
@@ -219,6 +223,53 @@ export function createServiceAggregation({
 			return { hostname: validHostname.test(hostname) ? hostname : null, rejected: false };
 		},
 
+		isAutoFetchablePublicHostname(hostname) {
+			const lower = String(hostname || '')
+				.toLowerCase()
+				.replace(/\.$/, '');
+			if (!lower || lower.length > 253 || lower.includes('..') || lower.includes('@')) {
+				return false;
+			}
+			const blockedSuffixes = [
+				'.local',
+				'.internal',
+				'.localhost',
+				'.localdomain',
+				'.lan',
+				'.home.arpa',
+				'.invalid',
+				'.arpa',
+				'.example',
+				'.test',
+			];
+			if (blockedSuffixes.some((suffix) => lower.endsWith(suffix))) {
+				return false;
+			}
+			const domainRegex = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/;
+			return domainRegex.test(lower);
+		},
+
+		extractEmbeddedHostname(serviceName) {
+			const text = String(serviceName || '').normalize('NFKC');
+			if (!text || text.includes('@')) {
+				return null;
+			}
+			const urlMatch = /https?:\/\/([a-z0-9.-]+)(?:[:/?#\s)]|$)/i.exec(text);
+			if (urlMatch && isAutoFetchablePublicHostname(urlMatch[1])) {
+				return urlMatch[1].toLowerCase().replace(/\.$/, '');
+			}
+			const tokenRegex =
+				/(?:^|[\s([{"'=:：/—–-])([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+)(?=$|[\s)\]}"',;:：/—–-])/gi;
+			let match;
+			while ((match = tokenRegex.exec(text)) !== null) {
+				const candidate = match[1].toLowerCase().replace(/\.$/, '');
+				if (isAutoFetchablePublicHostname(candidate)) {
+					return candidate;
+				}
+			}
+			return null;
+		},
+
 		resolveKnownHostname(hostname) {
 			const parentDomain = findConfiguredParentDomain(hostname);
 			const isKnown = SERVICE_DOMAIN_SET.has(hostname) || parentDomain !== hostname || SERVICE_LOOKUP_INDEXES.familyDomains.has(hostname);
@@ -296,7 +347,16 @@ export function createServiceAggregation({
 			let ambiguous = false;
 
 			SERVICE_LOOKUP_INDEXES.fuzzyMatchers.forEach((matcher) => {
-				const matchedWordCount = getFuzzyServicePrefixWordCount(serviceWords, matcher.keyWords);
+				let matchedWordCount = getFuzzyServicePrefixWordCount(serviceWords, matcher.keyWords);
+				if (
+					!matchedWordCount &&
+					matcher.isCjk &&
+					serviceWords.length > 0 &&
+					serviceWords[0].length > matcher.compactKey.length &&
+					serviceWords[0].startsWith(matcher.compactKey)
+				) {
+					matchedWordCount = 1;
+				}
 				if (!matchedWordCount) {
 					return;
 				}
@@ -312,10 +372,19 @@ export function createServiceAggregation({
 			});
 
 			if (!bestMatch || ambiguous) {
+				if (forIcon) {
+					if (hostname && isAutoFetchablePublicHostname(hostname)) {
+						return hostname;
+					}
+					const embedded = extractEmbeddedHostname(serviceName);
+					if (embedded) {
+						return embedded;
+					}
+				}
 				return null;
 			}
 			if (hostname && !isSafeDottedServiceLabel(serviceName, serviceWords, bestMatch.matchedWordCount)) {
-				return null;
+				return forIcon && isAutoFetchablePublicHostname(hostname) ? hostname : null;
 			}
 			return bestMatch.domain;
 		},

@@ -45,7 +45,22 @@ describe('bounded offline service icons', () => {
 	});
 
 	it('recognizes additional issuers and regional login domains', () => {
-		const names = ['EU.org', 'Firefox', 'Firefox Accounts', 'Mozilla account', 'Docker Hub', 'npmjs', 'Atlassian', 'vault.bitwarden.eu'];
+		const names = [
+			'EU.org',
+			'Firefox',
+			'Firefox Accounts',
+			'Mozilla account',
+			'Docker Hub',
+			'npmjs',
+			'Atlassian',
+			'vault.bitwarden.eu',
+			'1Panel-华为',
+			'华为云国际版',
+			'腾讯云【国内版】',
+			'Bitget Wallet',
+			'Brave Search API',
+			'My Panel (panel.custom-site.org)',
+		];
 		expect(collectServiceDomains(names.map((name) => ({ name })))).toEqual([
 			'nic.eu.org',
 			'firefox.com',
@@ -55,6 +70,12 @@ describe('bounded offline service icons', () => {
 			'npmjs.com',
 			'atlassian.com',
 			'vault.bitwarden.eu',
+			'1panel.cn',
+			'huaweicloud.com',
+			'cloud.tencent.com',
+			'web3.bitget.com',
+			'brave.com',
+			'panel.custom-site.org',
 		]);
 	});
 
