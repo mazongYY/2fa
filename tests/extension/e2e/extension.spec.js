@@ -245,14 +245,14 @@ async function expectProjectCountdown(card) {
 		};
 	});
 	expect(style).toEqual({
-		height: '1px',
+		height: '2px',
 		left: '16px',
 		right: '16px',
 		cornerLeft: '16px',
 		cornerRight: '16px',
-		background: 'linear-gradient(90deg, rgb(76, 175, 80), rgb(33, 150, 243))',
+		background: 'linear-gradient(90deg, rgb(0, 122, 255), rgb(48, 209, 88))',
 		transitionProperty: 'width, background-color',
-		transitionDuration: '1s, 0.5s',
+		transitionDuration: '1s, 0.4s',
 		transitionTimingFunction: 'linear, ease',
 		visibleText: '',
 	});
@@ -796,7 +796,7 @@ for (const browserTarget of ['chrome', 'edge']) {
 					const style = window.getComputedStyle(node);
 					return { width: style.outlineWidth, offset: style.outlineOffset, style: style.outlineStyle, color: style.outlineColor };
 				});
-			const lightBorder = { width: '2px', offset: '3px', style: 'solid', color: 'rgb(15, 108, 189)' };
+			const lightBorder = { width: '2px', offset: '3px', style: 'solid', color: 'rgb(0, 98, 206)' };
 			await expectReadableText(extensionPage.locator('#open-options'));
 			await expect(extensionPage.locator('#account-search')).toHaveAttribute('title', '↑↓ 切换 · Enter 填充');
 			expect(await ring()).toEqual(lightBorder);
@@ -816,7 +816,7 @@ for (const browserTarget of ['chrome', 'edge']) {
 			expect(await card.boundingBox()).toEqual(cardBounds);
 			await saveScreenshot(extensionPage, testInfo, 'card-self-focus-outline');
 			await extensionPage.emulateMedia({ colorScheme: 'dark' });
-			const darkBorder = { ...lightBorder, color: 'rgb(98, 171, 245)' };
+			const darkBorder = { ...lightBorder, color: 'rgb(64, 156, 255)' };
 			await expectReadableText(extensionPage.locator('#open-options'));
 			await expect(extensionPage.locator('#keyboard-help')).toBeHidden();
 			expect(await ring()).toEqual(darkBorder);
@@ -1216,14 +1216,14 @@ for (const browserTarget of ['chrome', 'edge']) {
 			await expectReadableText(extensionPage.locator('#instance-origin'));
 			await extensionPage.locator('#instance-origin').focus();
 			await expect(extensionPage.locator('#instance-origin')).toHaveCSS('outline-width', '2px');
-			await expect(extensionPage.locator('#instance-origin')).toHaveCSS('outline-color', 'rgb(98, 171, 245)');
+			await expect(extensionPage.locator('#instance-origin')).toHaveCSS('outline-color', 'rgb(64, 156, 255)');
 			const project = extensionPage.locator('footer').getByRole('link', { name: /GitHub/ });
 			await expect(project).toHaveAttribute('href', 'https://github.com/mazongYY/2fa');
 			await expectReadableText(project);
 			const guide = extensionPage.locator('footer').getByRole('link', { name: /部署指南/ });
 			await extensionPage.keyboard.press('Tab');
 			await guide.focus();
-			await expect(guide).toHaveCSS('outline-color', 'rgb(98, 171, 245)');
+			await expect(guide).toHaveCSS('outline-color', 'rgb(64, 156, 255)');
 			await extensionPage.emulateMedia({ colorScheme: 'light' });
 
 			await extensionPage.setViewportSize({ width: 380, height: 500 });
@@ -1423,7 +1423,7 @@ for (const browserTarget of ['chrome', 'edge']) {
 			await expectReadableText(extensionPage.locator('#binding-search'));
 			await extensionPage.locator('#binding-search').focus();
 			await expect(extensionPage.locator('#binding-search')).toHaveCSS('outline-width', '2px');
-			await expect(extensionPage.locator('#binding-search')).toHaveCSS('outline-color', 'rgb(98, 171, 245)');
+			await expect(extensionPage.locator('#binding-search')).toHaveCSS('outline-color', 'rgb(64, 156, 255)');
 			await extensionPage.locator('#binding-search').fill('missing');
 			await expect(extensionPage.locator('.binding-item')).toHaveCount(0);
 			await expect(extensionPage.locator('#clear-site-search')).toHaveAccessibleName('清空搜索');

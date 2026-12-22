@@ -348,8 +348,8 @@ input::placeholder {
 :is(input, select):focus {
 	background: var(--colorNeutralBackground1);
 	border-color: var(--colorBrandFocusRing, var(--colorBrandForeground1));
-	box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
-	outline: none;
+	outline: 2px solid var(--colorBrandFocusRing, var(--colorBrandForeground1));
+	outline-offset: 0;
 }
 
 .button-row {

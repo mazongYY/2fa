@@ -12,7 +12,7 @@
 	--colorBrandBackgroundPressed: #004ea5;
 	--colorNeutralBackground1: #ffffff;
 	--colorNeutralBackground2: #f2f2f7;
-	--colorNeutralFill: rgba(120, 120, 128, 0.12);
+	--colorNeutralFill: #efeff0;
 	--colorGlassSurface: rgba(255, 255, 255, 0.78);
 	--colorGlassBlur: blur(18px) saturate(180%);
 	--colorNeutralForeground1: #000000;
@@ -22,7 +22,7 @@
 	--colorNeutralStrokeAccessible: rgba(60, 60, 67, 0.36);
 	--colorBrandForeground1: #0062ce;
 	--colorBrandBackground: #0071ec;
-	--colorBrandFocusRing: #007aff;
+	--colorBrandFocusRing: #0062ce;
 	--colorNeutralForegroundOnBrand: #ffffff;
 	--colorBrandBackground2: #e8f2ff;
 	--colorStatusDangerForeground1: #d70015;
@@ -45,7 +45,7 @@
 		--colorBrandBackgroundPressed: #0062ce;
 		--colorNeutralBackground1: #1c1c1e;
 		--colorNeutralBackground2: #000000;
-		--colorNeutralFill: rgba(120, 120, 128, 0.24);
+		--colorNeutralFill: #2c2c2e;
 		--colorGlassSurface: rgba(28, 28, 30, 0.8);
 		--colorNeutralForeground1: #ffffff;
 		--colorNeutralForeground2: #aeaeb2;
@@ -54,7 +54,7 @@
 		--colorNeutralStrokeAccessible: rgba(142, 142, 147, 0.65);
 		--colorBrandForeground1: #409cff;
 		--colorBrandBackground: #0974df;
-		--colorBrandFocusRing: #0a84ff;
+		--colorBrandFocusRing: #409cff;
 		--colorBrandBackground2: #132c47;
 		--colorStatusDangerForeground1: #ff6961;
 		--colorStatusDangerBackground1: #3a1c1e;
