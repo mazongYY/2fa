@@ -22,17 +22,21 @@
 
 ## 提交代码
 
+> **强制规则（先建 Issue，再提 PR）**：本仓库任何代码、文档、样式、测试或配置改动均须先创建对应的 GitHub Issue，并在独立分支提交 Pull Request 关联该 Issue（禁止日常改动直接推送至 `main`），详见 [`AGENTS.md`](../AGENTS.md)。
+
 ### 基本流程
 
-1. **Fork** 仓库并克隆到本地
+1. **先创建或认领 Issue** — 使用 [Issues](https://github.com/mazongYY/2fa/issues) 表单（Bug Report / Feature Request / Security / Ops）并记录编号 `#N`。
+
+2. **Fork** 仓库并克隆到本地
 
    ```bash
    git clone https://github.com/YOUR_USERNAME/2fa.git
    cd 2fa
-   npm install
+   npm ci
    ```
 
-2. **创建分支**
+3. **创建分支**
 
    ```bash
    git checkout -b feature/your-feature-name
@@ -40,20 +44,20 @@
    git checkout -b fix/your-bug-fix
    ```
 
-3. **开发和测试** — 完成代码修改并确保测试通过
+4. **开发和测试** — 完成代码修改并确保 lint、构建与测试通过
 
-4. **提交代码**
+5. **提交代码**
 
    ```bash
    git add .
    git commit -m "feat(ui): ✨ add new feature"
    ```
 
-5. **推送并创建 PR**
+6. **推送并创建 PR**
    ```bash
    git push origin feature/your-feature-name
    ```
-   在 GitHub 上创建 Pull Request，填写 PR 模板，等待代码审核。
+   在 GitHub 上创建 Pull Request，完整填写双语 PR 模板并**必填关联 Issue**（`Closes #N` / `Fixes #N` / `Resolves #N` / `Refs #N`），等待 CI（`Web checks` 与 `Extension checks`）全部通过与审核。
 
 > 详细的开发环境配置、代码规范和测试指南请参考 [开发文档](../docs/DEVELOPMENT.md)。
 > 部署相关信息请参考 [部署文档](../docs/DEPLOYMENT.md)。

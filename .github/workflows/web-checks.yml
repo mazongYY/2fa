@@ -54,6 +54,19 @@ jobs:
             node scripts/check-commit-msg.js --message "$subject"
           done <<< "$subjects"
 
+      - name: Validate PR title and linked Issue
+        if: ${{ github.event_name == 'pull_request' && !endsWith(github.actor, '[bot]') }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+          node scripts/check-commit-msg.js --message "$PR_TITLE"
+          if ! printf '%s\n' "$PR_BODY" | grep -Eiq '(closes|fixes|resolves|refs)[[:space:]]+#[0-9]+'; then
+            echo "::error::Pull request body must link a corresponding Issue (e.g. 'Closes #12' or 'Refs #12'). See AGENTS.md."
+            exit 1
+          fi
+
   offline-queue-e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 15
