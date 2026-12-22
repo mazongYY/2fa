@@ -248,7 +248,7 @@ describe('settings and installation language behavior', () => {
 		expect(links[0].closest('.settings-about-links')).toBeTruthy();
 		expect(links[1].closest('.footer-links')).toBeTruthy();
 		for (const link of links) {
-			expect(link.getAttribute('href')).toBe('https://github.com/wuzf/2fa');
+			expect(link.getAttribute('href')).toBe('https://github.com/mazongYY/2fa');
 			expect(link.getAttribute('rel')).toContain('noopener');
 			expect(link.getAttribute('rel')).toContain('noreferrer');
 		}
@@ -263,14 +263,14 @@ describe('settings and installation language behavior', () => {
 		const h = harness();
 		const links = () => [...document.querySelectorAll('a[data-i18n="pageDocumentation"]')].map((link) => link.getAttribute('href'));
 		h.api.setLanguage('zh-CN');
-		expect(links()).toEqual(['https://github.com/wuzf/2fa/wiki', 'https://github.com/wuzf/2fa/wiki']);
-		expect(h.api.getAppAboutState().links.documentation).toBe('https://github.com/wuzf/2fa/wiki');
+		expect(links()).toEqual(['https://github.com/mazongYY/2fa/wiki', 'https://github.com/mazongYY/2fa/wiki']);
+		expect(h.api.getAppAboutState().links.documentation).toBe('https://github.com/mazongYY/2fa/wiki');
 		h.api.setLanguage('en');
-		const english = 'https://github.com/wuzf/2fa/blob/main/README.md';
+		const english = 'https://github.com/mazongYY/2fa/blob/main/README.md';
 		expect(links()).toEqual([english, english]);
 		expect(h.api.getAppAboutState().links.documentation).toBe(english);
 		h.api.setLanguage('ja');
-		const readme = 'https://github.com/wuzf/2fa/blob/main/docs/ja/README.md';
+		const readme = 'https://github.com/mazongYY/2fa/blob/main/docs/ja/README.md';
 		expect(links()).toEqual([readme, readme]);
 		expect(h.api.getAppAboutState().links.documentation).toBe(readme);
 	});
@@ -292,7 +292,7 @@ describe('settings and installation language behavior', () => {
 		const notice = document.getElementById('appReleaseNotice');
 		expect(notice.hidden).toBe(false);
 		expect(notice.querySelector('.app-release-notice-message').textContent).toBe('🆕 New version available: v99.0.0');
-		expect(notice.querySelector('a').getAttribute('href')).toBe('https://github.com/wuzf/2fa/releases/latest');
+		expect(notice.querySelector('a').getAttribute('href')).toBe('https://github.com/mazongYY/2fa/releases/latest');
 		notice.querySelector('button').click();
 		expect(notice.hidden).toBe(true);
 		expect(h.storage.get('2fa-release-notice-dismissed')).toBe('v99.0.0');

@@ -66,6 +66,6 @@ Firefox 安装界面声明必需的数据类别为“身份验证信息”和“
 
 ## 联系与反馈
 
-发布者：wuzf。项目主页：[github.com/wuzf/2fa](https://github.com/wuzf/2fa)。
+发布者：mazongYY。项目主页：[github.com/mazongYY/2fa](https://github.com/mazongYY/2fa)。
 
-隐私问题或功能反馈可通过 [GitHub Issues](https://github.com/wuzf/2fa/issues) 联系。Issues 是公开交流渠道，请勿提交真实密钥、验证码、管理密码或完整账户列表。
+隐私问题或功能反馈可通过 [GitHub Issues](https://github.com/mazongYY/2fa/issues) 联系。Issues 是公开交流渠道，请勿提交真实密钥、验证码、管理密码或完整账户列表。

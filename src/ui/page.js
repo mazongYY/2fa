@@ -1406,7 +1406,7 @@ function getHTMLBody(appearance = null) {
                 <a class="btn btn-secondary btn-sm" href="${APP_LINKS.feedback}" target="_blank" rel="noopener noreferrer" data-i18n="pageFeedback">反馈问题</a>
                 <a class="btn btn-secondary btn-sm" href="${APP_LINKS.source}" target="_blank" rel="noopener noreferrer" data-i18n-title="aboutSourceCode" data-i18n="pageGitHubStar">在 GitHub 上点 Star</a>
               </div>
-              <p class="settings-desc settings-about-credit">Made with ❤️ by <a href="${APP_LINKS.author}" target="_blank" rel="noopener noreferrer">wuzf</a> · <span id="settingsAboutLicense" data-i18n="aboutLicense" data-i18n-params='{"license":"MIT"}'>开源许可：MIT</span></p>
+              <p class="settings-desc settings-about-credit">Made with ❤️ by <a href="${APP_LINKS.author}" target="_blank" rel="noopener noreferrer">mazongYY</a> · <span id="settingsAboutLicense" data-i18n="aboutLicense" data-i18n-params='{"license":"MIT"}'>开源许可：MIT</span></p>
             </div>
           </div>
         </div>
@@ -1883,7 +1883,7 @@ function getHTMLBody(appearance = null) {
         <p id="extensionConnectionHint" class="extension-caption" data-i18n="pageExtensionConnectHint">安装并固定到工具栏后，在扩展设置中填入此地址，点击“连接 2FA”，按提示登录并授权。自动填充需在目标验证页面单独开启。</p>
       </div>
       <div class="extension-help-links">
-        <a href="https://github.com/wuzf/2fa/blob/main/docs/BROWSER_EXTENSION.md" target="_blank" rel="noopener noreferrer" data-i18n="pageUserGuide">使用指南</a>
+        <a href="https://github.com/mazongYY/2fa/blob/main/docs/BROWSER_EXTENSION.md" target="_blank" rel="noopener noreferrer" data-i18n="pageUserGuide">使用指南</a>
       </div>
     </div>
   </div>
@@ -1898,7 +1898,7 @@ function getHTMLBody(appearance = null) {
         <span class="footer-separator">•</span>
         <button id="browserExtensionTrigger" type="button" class="footer-link footer-button" aria-controls="browserExtensionModal" onclick="openBrowserExtensionStore()" data-i18n="pageBrowserExtension">浏览器扩展</button>
         <span class="footer-separator">•</span>
-        <a href="https://github.com/wuzf/2fa/issues" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="pageFeedback">
+        <a href="https://github.com/mazongYY/2fa/issues" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="pageFeedback">
           反馈问题
         </a>
         <span class="footer-separator">•</span>
@@ -1910,10 +1910,10 @@ function getHTMLBody(appearance = null) {
         </a>
       </div>
       <div class="footer-info">
-        Made with ❤️ by <a href="https://github.com/wuzf" target="_blank" rel="noopener noreferrer" class="footer-link">wuzf</a>
+        Made with ❤️ by <a href="https://github.com/mazongYY" target="_blank" rel="noopener noreferrer" class="footer-link">mazongYY</a>
         <span class="footer-separator">•</span>
         <span class="footer-version">v${APP_VERSION}</span>
-        <a id="footerUpdateBadge" class="footer-update-badge" href="https://github.com/wuzf/2fa" target="_blank" rel="noopener noreferrer" style="display: none;"></a>
+        <a id="footerUpdateBadge" class="footer-update-badge" href="https://github.com/mazongYY/2fa" target="_blank" rel="noopener noreferrer" style="display: none;"></a>
       </div>
     </div>
   </footer>

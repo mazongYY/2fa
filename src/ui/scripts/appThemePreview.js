@@ -134,20 +134,20 @@ export function createAppPreviewMockSdk({ config, call, report, now = Date.now, 
 					version: '1.0.0',
 					latestVersion: null,
 					upToDate: true,
-					author: 'wuzf',
+					author: 'mazongYY',
 					license: 'MIT',
 					links: {
 						// This mock is serialized into an isolated frame. Keep it aligned with DOCUMENTATION_LINKS.
 						documentation:
 							config.language === 'zh-CN'
-								? 'https://github.com/wuzf/2fa/wiki'
+								? 'https://github.com/mazongYY/2fa/wiki'
 								: config.language && config.language !== 'en'
-									? `https://github.com/wuzf/2fa/blob/main/docs/${config.language}/README.md`
-									: 'https://github.com/wuzf/2fa/blob/main/README.md',
-						feedback: 'https://github.com/wuzf/2fa/issues',
-						source: 'https://github.com/wuzf/2fa',
-						releases: 'https://github.com/wuzf/2fa/releases/latest',
-						author: 'https://github.com/wuzf',
+									? `https://github.com/mazongYY/2fa/blob/main/docs/${config.language}/README.md`
+									: 'https://github.com/mazongYY/2fa/blob/main/README.md',
+						feedback: 'https://github.com/mazongYY/2fa/issues',
+						source: 'https://github.com/mazongYY/2fa',
+						releases: 'https://github.com/mazongYY/2fa/releases/latest',
+						author: 'https://github.com/mazongYY',
 					},
 				},
 			},

@@ -64,13 +64,13 @@ describe('appearance editor draft migration', () => {
 		previous.settings.size = 28;
 		previous.settings.accent = 'not-a-color';
 		const migrated = createAppearanceDraft(theme, previous);
-		expect(migrated.draft.settings.accent).toBe('#0078d4');
+		expect(migrated.draft.settings.accent).toBe('#0071ec');
 		expect(migrated.draft.settings.size).toBe(14);
 		expect(migrated.changes.map((item) => item.key)).toEqual(expect.arrayContaining(['size', 'accent']));
 		expect(() => validateAppearance(appearanceInput(migrated.draft), theme.manifest)).not.toThrow();
 		theme.profile = { ...previous, settings: { accent: '#abcdef' } };
 		expect(createAppearanceDraft(theme, {}).draft.settings.accent).toBe('#abcdef');
-		expect(createAppearanceDraft(theme, {}, { reset: true }).draft.settings.accent).toBe('#0078d4');
+		expect(createAppearanceDraft(theme, {}, { reset: true }).draft.settings.accent).toBe('#0071ec');
 		expect(createAppearanceDraft(theme, {}, { reset: true }).changes).toEqual([]);
 	});
 
@@ -189,7 +189,7 @@ describe('appearance editor controls', () => {
 			await h.window.showAppearanceEditor();
 			const guide = h.document.querySelector('#appearancePanel .appearance-section-head a.appearance-guide');
 			expect(guide?.textContent).toBe(zh.appearanceMakeTheme);
-			expect(guide.href).toBe('https://github.com/wuzf/2fa/blob/main/docs/THEMES.md');
+			expect(guide.href).toBe('https://github.com/mazongYY/2fa/blob/main/docs/THEMES.md');
 			expect(guide.target).toBe('_blank');
 			expect(guide.rel).toBe('noopener noreferrer');
 			expect(guide.closest('.appearance-section').textContent).toContain(zh.appearanceLibrary);

@@ -16,7 +16,7 @@ describe('Firefox extension manifest generation', () => {
 		expect(manifest.incognito).toBe('not_allowed');
 		expect(manifest.browser_specific_settings).toEqual({
 			gecko: {
-				id: '2fa-verification-assistant@wuzf.github.io',
+				id: '2fa-verification-assistant@mazongyy.github.io',
 				strict_min_version: '153.0',
 				data_collection_permissions: { required: ['authenticationInfo', 'personallyIdentifyingInfo'] },
 			},

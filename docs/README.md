@@ -47,10 +47,10 @@
 
 ## 🔗 其他资源
 
-- [简体中文使用指南](zh-CN/README.md) · [中文 Wiki](https://github.com/wuzf/2fa/wiki) · [English README](../README.md)
-- [GitHub Issues](https://github.com/wuzf/2fa/issues) - 问题反馈
+- [简体中文使用指南](zh-CN/README.md) · [中文 Wiki](https://github.com/mazongYY/2fa/wiki) · [English README](../README.md)
+- [GitHub Issues](https://github.com/mazongYY/2fa/issues) - 问题反馈
 
 ---
 
-**维护者**: wuzf
+**维护者**: mazongYY
 **许可证**: MIT

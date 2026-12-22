@@ -858,8 +858,8 @@ ${getEncryptedExportCode()}
           '    </table>\\n' +
           '    </div>\\n' +
           '    <div class="footer">\\n' +
-          '      ' + escapeHTML(t('transferGeneratedBy')) + '<a href="https://github.com/wuzf" target="_blank" rel="noopener noreferrer">wuzf</a> | ' +
-          '      <a href="https://github.com/wuzf/2fa" target="_blank" rel="noopener noreferrer">2FA</a> | ' +
+          '      ' + escapeHTML(t('transferGeneratedBy')) + '<a href="https://github.com/mazongYY" target="_blank" rel="noopener noreferrer">mazongYY</a> | ' +
+          '      <a href="https://github.com/mazongYY/2fa" target="_blank" rel="noopener noreferrer">2FA</a> | ' +
                  exportTimestamp + '\\n' +
           '    </div>\\n' +
           '    <script id="__2fa_backup_data__" type="application/json">' + embeddedPayload + '<' + '/script>\\n' +

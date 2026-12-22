@@ -229,14 +229,14 @@ for (const brand of ['chrome', 'edge']) {
 			expect((await serviceWorker.evaluate(() => chrome.permissions.getAll())).origins).toEqual([]);
 			await expect(optionsPage.getByRole('link', { name: '查看部署指南' })).toHaveAttribute(
 				'href',
-				'https://github.com/wuzf/2fa/blob/main/docs/DEPLOYMENT.md',
+				'https://github.com/mazongYY/2fa/blob/main/docs/DEPLOYMENT.md',
 			);
 			await optionsPage.screenshot({ path: testInfo.outputPath('first-run-options.png'), fullPage: true });
 			const setupPopup = await context.newPage();
 			await setupPopup.goto(`chrome-extension://${extensionId}/popup.html`);
 			await expect(setupPopup.locator('#setup-guide')).toBeVisible();
 			await expect(setupPopup.locator('#actions')).toBeHidden();
-			await expect(setupPopup.getByRole('link', { name: 'GitHub 项目 · wuzf/2fa' })).toHaveAttribute('href', 'https://github.com/wuzf/2fa');
+			await expect(setupPopup.getByRole('link', { name: 'GitHub 项目 · mazongYY/2fa' })).toHaveAttribute('href', 'https://github.com/mazongYY/2fa');
 			await setupPopup.screenshot({ path: testInfo.outputPath('first-run-popup.png') });
 			await setupPopup.emulateMedia({ colorScheme: 'dark' });
 			await setupPopup.screenshot({ path: testInfo.outputPath('first-run-popup-dark.png') });

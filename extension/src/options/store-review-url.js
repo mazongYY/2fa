@@ -7,7 +7,7 @@ export const STORE_REVIEW_URLS = Object.freeze({
 const STORE_BY_RUNTIME_ID = Object.freeze({
 	lifeiloiefdlbohelpjajdbopeocalhl: STORE_REVIEW_URLS.chrome,
 	kmchncmoddhdlbpfoejeahdjhieghklm: STORE_REVIEW_URLS.edge,
-	'2fa-verification-assistant@wuzf.github.io': STORE_REVIEW_URLS.firefox,
+	'2fa-verification-assistant@mazongyy.github.io': STORE_REVIEW_URLS.firefox,
 });
 
 export function resolveStoreReviewUrl({ runtimeId = '', manifest = null, userAgent = '' } = {}) {

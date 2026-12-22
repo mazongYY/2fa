@@ -184,7 +184,7 @@ describe('host about data', () => {
 					version: '1.13.0',
 					latestVersion: '1.14.0',
 					upToDate: false,
-					author: 'wuzf',
+					author: 'mazongYY',
 					license: 'MIT',
 					links: { documentation: 'https://example.test/docs', source: 'javascript:alert(1)', secret: 'https://example.test/x' },
 				},
@@ -195,7 +195,7 @@ describe('host about data', () => {
 			version: '1.13.0',
 			latestVersion: '1.14.0',
 			upToDate: false,
-			author: 'wuzf',
+			author: 'mazongYY',
 			license: 'MIT',
 			links: { documentation: 'https://example.test/docs' },
 		});

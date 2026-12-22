@@ -346,10 +346,10 @@ function getStandaloneAppearanceStyles(appearance) {
 			settingSurfaceValue = value;
 		}
 	}
-	const modeSurfaces = { light: '#ffffff', dark: '#292929' };
+	const modeSurfaces = { light: '#ffffff', dark: '#1c1c1e' };
 	let css =
-		`:root {--2fa-background:#fafafa;--2fa-surface:#fff;--2fa-text:#242424;--2fa-muted:#616161;--2fa-accent:#0f6cbd;--2fa-accent-text:#ffffff;--2fa-border:#e0e0e0;--2fa-hover:#f0f0f0;--2fa-font:'Segoe UI',sans-serif;--2fa-code-font:'JetBrains Mono','Cascadia Mono',SFMono-Regular,Consolas,ui-monospace,monospace;--2fa-radius:8px;--2fa-shadow:0 2px 4px #0000000a;--2fa-background-image:none;}
-    :root[data-theme="dark"] {--2fa-background:#1f1f1f;--2fa-surface:#292929;--2fa-text:#fff;--2fa-muted:#bdbdbd;--2fa-accent:#62abf5;--2fa-accent-text:#0b0d10;--2fa-border:#424242;--2fa-hover:#383838;}
+		`:root {--2fa-background:#f2f2f7;--2fa-surface:#ffffff;--2fa-text:#000000;--2fa-muted:#48484f;--2fa-accent:#0071ec;--2fa-accent-text:#ffffff;--2fa-border:#d1d1d6;--2fa-hover:#e5e5ea;--2fa-font:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',system-ui,sans-serif;--2fa-code-font:'SF Pro Rounded','SF Mono','JetBrains Mono','Cascadia Mono',SFMono-Regular,Consolas,ui-monospace,monospace;--2fa-radius:16px;--2fa-shadow:0 1px 3px rgb(0 0 0/4%);--2fa-background-image:none;}
+    :root[data-theme="dark"] {--2fa-background:#000000;--2fa-surface:#1c1c1e;--2fa-text:#ffffff;--2fa-muted:#aeaeb2;--2fa-accent:#0974df;--2fa-accent-text:#ffffff;--2fa-border:#38383a;--2fa-hover:#2c2c2e;}
   ` +
 		['light', 'dark']
 			.map((mode) => {

@@ -1218,7 +1218,7 @@ for (const browserTarget of ['chrome', 'edge']) {
 			await expect(extensionPage.locator('#instance-origin')).toHaveCSS('outline-width', '2px');
 			await expect(extensionPage.locator('#instance-origin')).toHaveCSS('outline-color', 'rgb(98, 171, 245)');
 			const project = extensionPage.locator('footer').getByRole('link', { name: /GitHub/ });
-			await expect(project).toHaveAttribute('href', 'https://github.com/wuzf/2fa');
+			await expect(project).toHaveAttribute('href', 'https://github.com/mazongYY/2fa');
 			await expectReadableText(project);
 			const guide = extensionPage.locator('footer').getByRole('link', { name: /部署指南/ });
 			await extensionPage.keyboard.press('Tab');

@@ -151,7 +151,7 @@ Google 验证页面可根据明确显示的当前邮箱匹配账户；无法确�
 
 ## 从 GitHub Release 手动安装
 
-每个 [GitHub Release](https://github.com/wuzf/2fa/releases) 都附带从该版本源码构建的安装包：`2fa-extension-chrome-<版本>.zip`、`2fa-extension-edge-<版本>.zip` 和 `2fa-extension-firefox-<版本>.zip`，版本为扩展自己的版本号。
+每个 [GitHub Release](https://github.com/mazongYY/2fa/releases) 都附带从该版本源码构建的安装包：`2fa-extension-chrome-<版本>.zip`、`2fa-extension-edge-<版本>.zip` 和 `2fa-extension-firefox-<版本>.zip`，版本为扩展自己的版本号。
 
 - **桌面 Chrome / Edge**：解压安装包，在 `chrome://extensions` 或 `edge://extensions` 打开“开发者模式”，点击“加载已解压的扩展程序”（Edge 为“加载解压缩的扩展”），选择解压出的文件夹，也就是直接包含 `manifest.json` 的那一层。之后不要删除或移动这个文件夹。
 - **桌面 Firefox**：安装包未经 Mozilla 签名，正式版 Firefox 只能临时载入。打开 `about:debugging#/runtime/this-firefox`，点击“临时载入附加组件”，直接选择 zip 文件；浏览器重启后需重新载入。长期使用请从商店安装。

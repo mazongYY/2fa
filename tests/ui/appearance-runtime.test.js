@@ -800,8 +800,8 @@ describe('appearance runtime', () => {
 		checkWorkspaceButtons('#ffffff');
 
 		controller.apply(getBuiltinTheme('compact'));
-		expect(window.getComputedStyle(document.body).getPropertyValue('--workspace-brand').trim()).toBe('#65b5ff');
-		checkWorkspaceButtons('#0b0d10');
+		expect(window.getComputedStyle(document.body).getPropertyValue('--workspace-brand').trim()).toBe('#0974df');
+		checkWorkspaceButtons('#ffffff');
 
 		const checkStandaloneButton = (appearance, mode, expectedColor, expectedBg) => {
 			const sw = new Window({ url: 'https://example.com' });
@@ -825,7 +825,7 @@ describe('appearance runtime', () => {
 		checkStandaloneButton({ ...fluent, settings: { accent: '#00000020' } }, 'light', '#0b0d10');
 		checkStandaloneButton({ ...fluent, settings: { accent: '#00000020' } }, 'dark', '#ffffff');
 		checkStandaloneButton({ ...fluent, settings: { accent: '#1d4ed8' } }, 'dark', '#ffffff');
-		checkStandaloneButton(getBuiltinTheme('compact'), 'dark', '#0b0d10', '#65b5ff');
+		checkStandaloneButton(getBuiltinTheme('compact'), 'dark', '#ffffff', '#0974df');
 
 		// Third-party v1 theme binding default --2fa-accent without tokens must emit its default accent, and
 		// setting-bound --2fa-surface must drive semi-transparent accent foreground contrast on workspace & standalone.
