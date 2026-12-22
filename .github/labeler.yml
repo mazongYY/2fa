@@ -1,0 +1,53 @@
+ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'src/ui/**'
+          - '!src/ui/config/serviceLogos.js'
+
+extension:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'extension/**'
+          - 'tests/extension/**'
+
+themes:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'src/themes/**'
+          - 'tools/theme-gallery/**'
+          - 'tests/themes/**'
+
+security:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'src/utils/auth.js'
+          - 'src/utils/crypto.js'
+          - 'src/utils/security.js'
+          - 'src/utils/rateLimit.js'
+          - 'src/api/favicon.js'
+          - '.github/SECURITY.md'
+          - '.github/workflows/codeql.yml'
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'README.md'
+          - 'AGENTS.md'
+          - 'docs/**'
+          - '*.md'
+
+infra:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/**'
+          - '.husky/**'
+          - 'scripts/**'
+          - 'wrangler.toml'
+          - 'package.json'
+          - 'package-lock.json'
+          - 'eslint.config.js'
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'tests/**'
