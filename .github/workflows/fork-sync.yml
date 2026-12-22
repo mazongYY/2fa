@@ -1,0 +1,40 @@
+name: Fork Upstream Sync
+
+on:
+  schedule:
+    # 每天北京时间 03:00（UTC 19:00）自动检查并同步上游更新
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fork-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Merge upstream main into fork
+    runs-on: ubuntu-latest
+    if: ${{ github.event.repository.fork }}
+    steps:
+      - name: Sync upstream via server-side merge-upstream API
+        env:
+          GH_TOKEN: ${{ secrets.ACTIONS_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "Requesting server-side merge from wuzf/2fa:main into ${GITHUB_REPOSITORY}:main ..."
+          if ! resp="$(gh api -X POST "/repos/${GITHUB_REPOSITORY}/merge-upstream" -f branch=main 2>&1)"; then
+            echo "::error::Server-side merge-upstream failed."
+            echo "$resp"
+            {
+              echo "## ⚠️ 上游自动合并失败 / Upstream merge failed"
+              echo
+              echo "服务端 \`merge-upstream\` 调用失败（通常为 \`wrangler.toml\` 合并冲突 HTTP 409）。"
+              echo
+              echo "处理方式：本地运行 \`git fetch upstream && git merge upstream/main\`，解决冲突并保留 \`wrangler.toml\` 中的 KV ID 后推送。"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "$resp"
