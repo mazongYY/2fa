@@ -2188,8 +2188,8 @@ export function getModalStyles() {
 
     .settings-tab.active {
       background: var(--bg-tertiary, rgba(0, 0, 0, 0.05));
-      color: var(--accent-color, #2196F3);
-      border-left-color: var(--accent-color, #2196F3);
+      color: var(--accent-color, #0062ce);
+      border-left-color: var(--accent-color, #007aff);
       font-weight: 600;
     }
 
@@ -2297,7 +2297,7 @@ export function getModalStyles() {
 
     .settings-field input:focus {
       outline: none;
-      border-color: var(--accent-color, #2196F3);
+      border-color: var(--accent-color, #007aff);
     }
 
     .change-password-result {
@@ -2330,7 +2330,7 @@ export function getModalStyles() {
     }
 
     .sync-card:hover {
-      border-color: var(--accent-color, #2196F3);
+      border-color: var(--accent-color, #007aff);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
@@ -2411,11 +2411,11 @@ export function getModalStyles() {
     }
 
     .theme-option:hover {
-      border-color: var(--accent-color, #2196F3);
+      border-color: var(--accent-color, #007aff);
     }
 
     .theme-option input[type="radio"] {
-      accent-color: var(--accent-color, #2196F3);
+      accent-color: var(--accent-color, #0071ec);
     }
 
     .theme-option-label {
@@ -2438,7 +2438,7 @@ export function getModalStyles() {
 
     .settings-select:focus {
       outline: none;
-      border-color: var(--accent-color, #2196F3);
+      border-color: var(--accent-color, #007aff);
     }
 
     .settings-inline-group {
@@ -2460,7 +2460,7 @@ export function getModalStyles() {
 
     .settings-inline-group .settings-input:focus {
       outline: none;
-      border-color: var(--accent-color, #2196F3);
+      border-color: var(--accent-color, #007aff);
     }
 
     .settings-unit {
@@ -2500,7 +2500,7 @@ export function getModalStyles() {
     }
 
     .settings-code-editor:focus {
-      outline: 2px solid var(--accent-color, #2196F3);
+      outline: 2px solid var(--accent-color, #007aff);
       outline-offset: 1px;
     }
 
@@ -2526,13 +2526,13 @@ export function getModalStyles() {
       .modal:not(.confirm-dialog-modal) .modal-content {
         width: 100%;
         max-width: 100%;
-        border-radius: 16px 16px 0 0;
-        max-height: 90vh;
+        border-radius: 22px 22px 0 0;
+        max-height: calc(100dvh - 24px);
         margin: 0;
         /* 覆盖桌面的 scale 动画，改为 slideUp */
         transform: translateY(100%);
         opacity: 0;
-        transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.25s ease;
+        transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.24s ease;
       }
 
       .modal:not(.confirm-dialog-modal).show .modal-content {
@@ -2589,7 +2589,7 @@ export function getModalStyles() {
 
       .settings-tab.active {
         border-left-color: transparent;
-        border-bottom-color: var(--accent-color, #2196F3);
+        border-bottom-color: var(--accent-color, #007aff);
       }
 
       /* P1.4 手机端 Tab 保留图标+文字同行（旧版仅显示图标太抽象） */

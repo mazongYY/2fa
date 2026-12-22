@@ -2,21 +2,21 @@
 export function getHostPartStyles() {
 	return `
     .modal[data-theme-host-suspended], .modal[data-theme-host-suspended] * {transition:none !important;}
-    .modal .result-text {margin-top:10px;padding:10px;background:var(--bg-secondary);border-radius:var(--host-control-radius,6px);font-family:monospace;font-size:var(--dialog-caption-size);min-height:0;word-break:break-all;color:var(--text-primary);}
-    .modal :is(.time-info,.check-result,.key-result,.decode-result) {padding:15px;border-radius:var(--host-control-radius,4px);margin-bottom:15px;}
+    .modal .result-text {margin-top:10px;padding:10px;background:var(--bg-secondary);border-radius:var(--host-control-radius,10px);font-family:'SF Mono',ui-monospace,monospace;font-size:var(--dialog-caption-size);min-height:0;word-break:break-all;color:var(--text-primary);}
+    .modal :is(.time-info,.check-result,.key-result,.decode-result) {padding:14px;border-radius:var(--host-control-radius,12px);margin-bottom:15px;}
     .modal :is(.time-info,.key-result,.decode-result) {background:var(--bg-secondary);}
-    .modal .oauth-warning {margin-bottom:12px;padding:12px;border-radius:var(--host-control-radius,6px);font-size:var(--dialog-caption-size);color:var(--warning-color,#b45309);background:var(--bg-secondary);line-height:1.6;}
-    .modal .dialog-export-help {margin-bottom:20px;padding:15px;background:var(--bg-secondary);border-radius:var(--host-control-radius,4px);font-size:var(--dialog-body-size);}
-    .modal .dialog-transfer-list {max-height:300px;overflow-y:auto;border:var(--host-border-width,1px) solid var(--border-primary);border-radius:var(--host-control-radius,8px);margin-bottom:15px;}
-    .modal .dialog-token-chip {font-size:var(--dialog-caption-size);padding:2px 6px;background:var(--bg-tertiary);border-radius:var(--host-control-radius,4px);color:var(--text-tertiary);}
-    .modal .dialog-transfer-summary {background:var(--bg-secondary);border-radius:var(--host-control-radius,8px);padding:15px;margin-bottom:15px;}
-    .modal .dialog-key-warning {margin-top:15px;padding:10px;background:var(--dialog-warning-bg);border-radius:var(--host-control-radius,6px);}
-    .modal .dialog-qr-paper {display:flex;justify-content:center;align-items:center;min-height:250px;background:white;border-radius:var(--host-control-radius,12px);padding:20px;margin-bottom:15px;}
-    .modal .dialog-qr-loading {color:var(--host-muted,#666);}
-    .modal .dialog-qr-failed {color:var(--host-danger,#e74c3c);}
-    .modal .host-qr-image {border-radius:var(--host-control-radius,4px);box-shadow:var(--host-control-shadow,0 2px 8px rgba(0,0,0,0.1));}
-    .modal .dialog-migration-qr {width:250px;height:250px;border-radius:var(--host-control-radius,8px);}
-    .modal .decode-scanner-error {text-align:center;margin:10px 0;padding:10px;background:var(--danger-light);border:1px solid var(--border-error);border-radius:var(--host-control-radius,6px);color:var(--danger-dark);}
+    .modal .oauth-warning {margin-bottom:12px;padding:12px;border-radius:var(--host-control-radius,10px);font-size:var(--dialog-caption-size);color:var(--warning-color,#9c4a00);background:var(--bg-secondary);line-height:1.6;}
+    .modal .dialog-export-help {margin-bottom:20px;padding:14px;background:var(--bg-secondary);border-radius:var(--host-control-radius,12px);font-size:var(--dialog-body-size);}
+    .modal .dialog-transfer-list {max-height:300px;overflow-y:auto;border:var(--host-border-width,1px) solid var(--border-primary);border-radius:var(--host-control-radius,12px);margin-bottom:15px;}
+    .modal .dialog-token-chip {font-size:var(--dialog-caption-size);padding:2px 8px;background:var(--bg-tertiary);border-radius:var(--host-control-radius,999px);color:var(--text-secondary);}
+    .modal .dialog-transfer-summary {background:var(--bg-secondary);border-radius:var(--host-control-radius,12px);padding:14px;margin-bottom:15px;}
+    .modal .dialog-key-warning {margin-top:15px;padding:10px 12px;background:var(--dialog-warning-bg);border-radius:var(--host-control-radius,10px);}
+    .modal .dialog-qr-paper {display:flex;justify-content:center;align-items:center;min-height:250px;background:white;border-radius:var(--host-control-radius,14px);padding:20px;margin-bottom:15px;}
+    .modal .dialog-qr-loading {color:var(--host-muted,#48484f);}
+    .modal .dialog-qr-failed {color:var(--host-danger,#d70015);}
+    .modal .host-qr-image {border-radius:var(--host-control-radius,10px);box-shadow:var(--host-control-shadow,0 4px 12px rgba(0,0,0,0.1));}
+    .modal .dialog-migration-qr {width:250px;height:250px;border-radius:var(--host-control-radius,12px);}
+    .modal .decode-scanner-error {text-align:center;margin:10px 0;padding:10px;background:var(--danger-light);border:1px solid var(--border-error);border-radius:var(--host-control-radius,10px);color:var(--danger-dark);}
     :root[data-app-host-appearance] .modal .modal-content {padding:20px;}
     /* Full-bleed action rows reach the edges with negative margins; they must match the 20px padding or the dialog scrolls. */
     :root[data-app-host-appearance] .modal :is(.form-actions,.modal-actions,.login-modal-actions,.confirm-dialog-actions) {margin:20px -20px -20px;padding-left:20px;padding-right:20px;}

@@ -715,7 +715,7 @@ describe('appearance runtime', () => {
 		expect(link.dispatchEvent(new window.MouseEvent('click', { cancelable: true, bubbles: true }))).toBe(false);
 	});
 
-	it('keeps purple breathing FAB, preserves legacy Monospace values, and keeps button foreground accessible across surfaces', () => {
+	it('keeps Apple accent FAB, preserves legacy Monospace values, and keeps button foreground accessible across surfaces', () => {
 		const html = getStyles();
 		const window = page();
 		const document = window.document;
@@ -728,19 +728,18 @@ describe('appearance runtime', () => {
 		const fab = document.getElementById('mainActionBtn');
 		expect(fab.classList.contains('main-action-button')).toBe(true);
 		const defaultFabLight = window.getComputedStyle(fab);
-		expect(defaultFabLight.backgroundColor).toBe('#8e44ad');
-		expect(defaultFabLight.color).toBe('#fff');
-		expect(defaultFabLight.animation).toContain('fab-breath');
+		expect(defaultFabLight.backgroundColor).toBe('#0071ec');
+		expect(defaultFabLight.color).toBe('#ffffff');
 
 		const actionBtn = document.createElement('button');
 		actionBtn.className = 'workspace-action';
 		document.getElementById('emptyState').append(actionBtn);
-		expect(window.getComputedStyle(actionBtn).backgroundColor).toBe('#0f6cbd');
+		expect(window.getComputedStyle(actionBtn).backgroundColor).toBe('#0071ec');
 		expect(window.getComputedStyle(actionBtn).color).toBe('#ffffff');
 
 		document.documentElement.dataset.theme = 'dark';
-		expect(window.getComputedStyle(actionBtn).backgroundColor).toBe('#62abf5');
-		expect(window.getComputedStyle(actionBtn).color).toBe('#0b0d10');
+		expect(window.getComputedStyle(actionBtn).backgroundColor).toBe('#0974df');
+		expect(window.getComputedStyle(actionBtn).color).toBe('#ffffff');
 		document.documentElement.dataset.theme = 'light';
 
 		const fluent = getBuiltinTheme('fluent');
@@ -761,10 +760,10 @@ describe('appearance runtime', () => {
 			expect(normalized.indexOf('jetbrains mono')).toBeLessThan(normalized.indexOf('ui-monospace'));
 		}
 
-		// Changing only radius/font on builtin:fluent preserves official Fluent brand colors.
+		// Changing only radius/font on builtin:fluent preserves official Apple brand colors.
 		expect(document.documentElement.dataset.appearanceAccent).toBeUndefined();
-		expect(window.getComputedStyle(document.body).getPropertyValue('--workspace-brand').trim()).toBe('#0f6cbd');
-		expect(window.getComputedStyle(actionBtn).backgroundColor).toBe('#0f6cbd');
+		expect(window.getComputedStyle(document.body).getPropertyValue('--workspace-brand').trim()).toBe('#0071ec');
+		expect(window.getComputedStyle(actionBtn).backgroundColor).toBe('#0071ec');
 
 		const modalBtn = document.createElement('button');
 		modalBtn.className = 'btn-primary';

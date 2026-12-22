@@ -28,7 +28,12 @@ button {
 }
 
 .page-header {
-	background: var(--colorNeutralBackground1);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	background: var(--colorGlassSurface);
+	-webkit-backdrop-filter: var(--colorGlassBlur);
+	backdrop-filter: var(--colorGlassBlur);
 	border-bottom: 1px solid var(--colorNeutralStroke2);
 }
 
@@ -79,19 +84,23 @@ h1 {
 }
 
 main {
-	padding: 24px 0 40px;
+	padding: 24px 0 48px;
 }
 
 section {
-	padding: 24px 0;
-	border-bottom: 1px solid var(--colorNeutralStroke2);
+	padding: 22px 24px;
+	margin-bottom: 18px;
+	background: var(--colorNeutralBackground1);
+	border: 1px solid var(--colorNeutralStroke2);
+	border-radius: 16px;
 }
 
 h2 {
-	margin-bottom: 16px;
-	font-size: 16px;
+	margin-bottom: 14px;
+	font-size: 17px;
 	line-height: 22px;
-	font-weight: 600;
+	letter-spacing: -0.015em;
+	font-weight: 700;
 }
 
 .setup-guide {
@@ -277,8 +286,8 @@ h2 {
 .connection-feedback {
 	padding: 12px 14px;
 	border: 1px solid var(--colorNeutralStroke2);
-	border-radius: 4px;
-	background: var(--colorNeutralBackground1);
+	border-radius: 12px;
+	background: var(--colorNeutralBackground2);
 }
 
 .connection-feedback:has(.status:empty) {
@@ -318,13 +327,13 @@ label {
 input,
 select {
 	width: 100%;
-	min-height: 40px;
+	min-height: 42px;
 	padding: 8px 12px;
-	border: 1px solid var(--colorNeutralStroke1);
-	border-bottom-color: var(--colorNeutralStrokeAccessible);
-	border-radius: 4px;
-	background: var(--colorNeutralBackground1);
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: var(--colorNeutralFill);
 	color: var(--colorNeutralForeground1);
+	transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 input::placeholder {
@@ -333,12 +342,14 @@ input::placeholder {
 }
 
 :is(input, select):not(:disabled):hover {
-	border-color: var(--colorNeutralStrokeAccessible);
+	border-color: var(--colorNeutralStroke2);
 }
 
 :is(input, select):focus {
-	border-color: var(--colorBrandForeground1);
-	box-shadow: inset 0 -1px var(--colorBrandForeground1);
+	background: var(--colorNeutralBackground1);
+	border-color: var(--colorBrandFocusRing, var(--colorBrandForeground1));
+	box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+	outline: none;
 }
 
 .button-row {
@@ -350,20 +361,21 @@ input::placeholder {
 
 .primary-button,
 .secondary-button {
-	min-height: 32px;
-	padding: 5px 12px;
-	border-radius: 4px;
+	min-height: 38px;
+	padding: 7px 14px;
+	border-radius: 10px;
+	font-weight: 600;
 }
 
 .primary-button {
-	border: 1px solid var(--colorBrandForeground1);
+	border: 0;
 	background: var(--colorBrandBackground);
 	color: var(--colorNeutralForegroundOnBrand);
 }
 
 .secondary-button {
-	border: 1px solid var(--colorNeutralStroke1);
-	background: var(--colorNeutralBackground1);
+	border: 0;
+	background: var(--colorNeutralFill);
 	color: var(--colorNeutralForeground1);
 }
 
@@ -441,8 +453,8 @@ button:disabled {
 .site-card {
 	padding: 16px;
 	border: 1px solid var(--colorNeutralStroke2);
-	border-radius: 6px;
-	background: var(--colorNeutralBackground1);
+	border-radius: 14px;
+	background: var(--colorNeutralBackground2);
 }
 
 .site-card-header,
@@ -557,6 +569,14 @@ button:disabled {
 
 	.binding-item button {
 		justify-self: start;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.page-header {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		background: var(--colorNeutralBackground1);
 	}
 }
 

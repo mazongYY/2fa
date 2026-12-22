@@ -2,14 +2,14 @@
 export function getAppearanceStyles() {
 	return `
     :root {
-      --2fa-background:#fafafa; --2fa-surface:#fff; --2fa-text:#242424;
-      --2fa-muted:#616161; --2fa-accent:#0f6cbd; --2fa-accent-text:#ffffff; --2fa-border:#e0e0e0; --2fa-hover:#f0f0f0;
-      --2fa-radius:8px; --2fa-shadow:0 2px 4px #0000000a; --2fa-font:'Segoe UI Variable Text','Segoe UI',sans-serif;
-      --2fa-code-font:'JetBrains Mono','Cascadia Mono',SFMono-Regular,Consolas,ui-monospace,monospace; --2fa-font-size:14px;
+      --2fa-background:#f2f2f7; --2fa-surface:#ffffff; --2fa-text:#000000;
+      --2fa-muted:#48484f; --2fa-accent:#0071ec; --2fa-accent-text:#ffffff; --2fa-border:rgba(60,60,67,0.16); --2fa-hover:#e5e5ea;
+      --2fa-radius:18px; --2fa-shadow:0 1px 3px rgba(0,0,0,0.04); --2fa-font:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',system-ui,sans-serif;
+      --2fa-code-font:'SF Pro Rounded','SF Mono','JetBrains Mono','Cascadia Mono',SFMono-Regular,Consolas,ui-monospace,monospace; --2fa-font-size:14px;
       --2fa-page-width:1400px; --2fa-sidebar-width:220px; --2fa-gap:24px; --2fa-card-padding:20px;
-      --2fa-icon-size:30px; --2fa-background-image:none; --2fa-animation-duration:180ms;
+      --2fa-icon-size:32px; --2fa-background-image:none; --2fa-animation-duration:220ms;
     }
-    :root[data-theme="dark"] {--2fa-background:#1f1f1f;--2fa-surface:#292929;--2fa-text:#fff;--2fa-muted:#bdbdbd;--2fa-accent:#62abf5;--2fa-accent-text:#0b0d10;--2fa-border:#424242;--2fa-hover:#383838;}
+    :root[data-theme="dark"] {--2fa-background:#000000;--2fa-surface:#1c1c1e;--2fa-text:#ffffff;--2fa-muted:#aeaeb2;--2fa-accent:#0974df;--2fa-accent-text:#ffffff;--2fa-border:rgba(84,84,88,0.56);--2fa-hover:#2c2c2e;}
     :root[data-appearance-ready] .fluent-app {
       --workspace-bg:var(--2fa-background);--workspace-surface:var(--2fa-surface);--workspace-text:var(--2fa-text);
       --workspace-muted:var(--2fa-muted);--workspace-line:var(--2fa-border);
@@ -44,7 +44,7 @@ export function getAppearanceStyles() {
     .appearance-layout [data-part="accounts"] .secrets-list[data-view="grouped"] {display:block;}
     .appearance-layout [data-part="accounts"] .secrets-list[data-view="flat"] {display:grid;}
     .appearance-layout .page-footer {margin:0;padding:16px 0;width:100%;}
-    /* Keep public component hooks while preserving the original Fluent boxes. */
+    /* Keep public component hooks while preserving the original boxes. */
     [data-native-component] {display:contents;}
     [data-part="brand"] {display:flex;align-items:center;gap:12px;}
     [data-part="brand"] img {width:44px;height:44px;object-fit:contain;border-radius:var(--2fa-radius);}
@@ -67,13 +67,13 @@ export function getAppearanceStyles() {
     /* Even blur(0px) isolates a card's menu; lift its owner above cards and the toolbar (20), below app popups and dialogs. */
     [data-part="account"]:has(.card-menu-dropdown.show) {z-index:30;}
     [data-part="account-header"] {width:100%;min-width:0;}
-    [data-part="service-icon"] img {width:var(--2fa-icon-size);height:var(--2fa-icon-size);object-fit:contain;border-radius:6px;}
+    [data-part="service-icon"] img {width:var(--2fa-icon-size);height:var(--2fa-icon-size);object-fit:contain;border-radius:8px;}
     [data-part="service-icon"] img[hidden],[data-part="service-icon"] span[hidden] {display:none;}
     [data-part="counter"] {font-size:11px;color:var(--2fa-muted);margin-top:2px;}
     :where(:root[data-appearance-ready] .fluent-app) .otp-code {font-family:var(--2fa-code-font);}
     [data-actions-mode="toolbar"] .action-menu-float {position:relative;inset:auto;z-index:20;width:100%;height:auto;}
     [data-actions-mode="toolbar"] .action-menu-float #mainActionBtn {display:none;}
-    [data-actions-mode="toolbar"] .action-menu-float .action-submenu {position:static;inset:auto;display:flex;flex-wrap:wrap;gap:4px;opacity:1;visibility:visible;transform:none;pointer-events:auto;width:auto;min-width:0;background:transparent;box-shadow:none;border:0;padding:0;}
+    [data-actions-mode="toolbar"] .action-menu-float .action-submenu {position:static;inset:auto;display:flex;flex-wrap:wrap;gap:4px;opacity:1;visibility:visible;transform:none;pointer-events:auto;width:auto;min-width:0;background:transparent;box-shadow:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;}
     [data-actions-mode="toolbar"] .action-menu-float .submenu-item {width:auto;padding:8px 10px;}
     [data-actions-mode="toolbar"] .action-menu-float .submenu-item .item-text {white-space:nowrap;}
     .appearance-preview-notice {padding:8px 16px;border-bottom:1px solid var(--2fa-border);font-size:12px;color:var(--2fa-muted);}

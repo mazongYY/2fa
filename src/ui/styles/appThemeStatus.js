@@ -17,7 +17,7 @@ export function getAppThemeStatusStyles() {
       margin: 16px auto;
       padding: 12px 16px;
       border: 1px solid var(--border-primary);
-      border-radius: 8px;
+      border-radius: 14px;
       background: var(--bg-secondary);
       color: var(--text-secondary);
       font-size: 14px;
@@ -47,8 +47,6 @@ export function getAppThemeStatusStyles() {
       font-size: 13px;
       text-align: center;
     }
-    /* An ordinary start shows only the theme background (public appearance) until the theme mounts;
-       the indicator appears only when it takes longer. The runtime status continues it without a fade. */
     #appThemeStartup { animation: app-theme-loading-in 200ms ease-out 1s both; }
     #appThemeRuntimeStatus[data-quiet="true"] { animation: app-theme-loading-in 200ms ease-out var(--app-theme-loading-delay, 0s) both; }
     #appThemeStartup::before, #appThemeRuntimeStatus[data-quiet="true"]::before {
@@ -68,9 +66,8 @@ export function getAppThemeStatusStyles() {
       #appThemeStartup, #appThemeStartup::before, #appThemeRuntimeStatus[data-quiet="true"], #appThemeRuntimeStatus[data-quiet="true"]::before { animation: none; }
     }
     #appThemeStartup .app-theme-status-message,
-    #appThemeRuntimeStatus[data-quiet="true"] .app-theme-status-message { flex: 0 0 auto; margin: 0; min-width: 0; letter-spacing: .02em; overflow-wrap: anywhere; }
+    #appThemeRuntimeStatus[data-quiet="true"] .app-theme-status-message { flex: 0 0 auto; margin: 0; min-width: 0; letter-spacing: .01em; overflow-wrap: anywhere; }
     #appThemeRuntimeStatus[data-quiet="true"] .app-theme-status-actions { justify-content: center; }
-    /* Recovery during a quiet start is a secondary way out, not a call to action. */
     #appThemeStartupRecovery, #appThemeRuntimeStatus[data-quiet="true"] .btn {
       align-items: center;
       justify-content: center;
@@ -82,7 +79,7 @@ export function getAppThemeStatusStyles() {
       box-shadow: none;
       color: var(--text-link, var(--primary));
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
     }
@@ -92,7 +89,7 @@ export function getAppThemeStatusStyles() {
       transform: none;
     }
     #appThemeStartupRecovery:focus-visible, #appThemeRuntimeStatus[data-quiet="true"] .btn:focus-visible {
-      outline: 2px solid var(--border-focus, var(--primary));
+      outline: 3px solid var(--border-focus, var(--primary));
       outline-offset: 2px;
     }
     :root:not([data-app-theme-startup-slow]) #appThemeStartup .app-theme-status-message,
@@ -106,7 +103,6 @@ export function getAppThemeStatusStyles() {
     }
     #appThemeStartupRecovery { display: none; }
     :root[data-app-theme-startup-slow] #appThemeStartupRecovery { display: inline-flex; }
-    /* The message takes its own line and everything is centred, on phones and wide screens alike. */
     #appThemeRuntimeStatus .app-theme-status-message {
       flex: 1 1 100%;
       min-width: 0;
@@ -122,11 +118,10 @@ export function getAppThemeStatusStyles() {
       min-width: 0;
     }
     #appThemeRuntimeStatus .app-theme-status-recovery { flex-basis: 100%; margin: 0; }
-    /* New-version notice while an app theme runs (it removes the official footer and its badge).
-       It floats over the theme's own layout and stays below dialogs. */
+    /* Liquid Glass pill banner for new-version notice while an app theme runs */
     #appReleaseNotice {
       position: fixed;
-      top: calc(8px + env(safe-area-inset-top, 0px));
+      top: calc(10px + env(safe-area-inset-top, 0px));
       left: 50%;
       z-index: 9000;
       display: flex;
@@ -135,23 +130,25 @@ export function getAppThemeStatusStyles() {
       box-sizing: border-box;
       width: max-content;
       max-width: calc(100% - 24px);
-      padding: 4px 4px 4px 16px;
-      border: 1px solid var(--border-primary);
+      padding: 6px 6px 6px 16px;
+      border: 1px solid var(--menu-border, var(--border-primary));
       border-radius: 999px;
-      background: var(--bg-secondary);
-      box-shadow: 0 4px 16px rgb(0 0 0 / 14%);
-      color: var(--text-secondary);
+      background: var(--apple-glass-bg, var(--bg-secondary));
+      -webkit-backdrop-filter: var(--apple-glass-blur, blur(20px) saturate(180%));
+      backdrop-filter: var(--apple-glass-blur, blur(20px) saturate(180%));
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+      color: var(--text-primary);
       font-size: 14px;
       line-height: 1.4;
       transform: translateX(-50%);
     }
     #appReleaseNotice[hidden] { display: none !important; }
     #appReleaseNotice .app-release-notice-message { min-width: 0; overflow-wrap: anywhere; }
-    #appReleaseNotice .app-release-notice-link { flex: 0 0 auto; color: var(--text-link, var(--primary)); font-weight: 500; text-decoration: none; }
+    #appReleaseNotice .app-release-notice-link { flex: 0 0 auto; color: var(--text-link, var(--primary)); font-weight: 600; text-decoration: none; }
     #appReleaseNotice .app-release-notice-close {
       flex: 0 0 auto;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border: 0;
       border-radius: 50%;
       background: transparent;
@@ -164,7 +161,14 @@ export function getAppThemeStatusStyles() {
       #appReleaseNotice .app-release-notice-link:hover { text-decoration: underline; }
       #appReleaseNotice .app-release-notice-close:hover { background: var(--bg-hover); }
     }
-    #appReleaseNotice :focus-visible { outline: 2px solid var(--border-focus, var(--primary)); outline-offset: 2px; }
+    @media (prefers-reduced-transparency: reduce) {
+      #appReleaseNotice {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--bg-elevated, var(--bg-secondary));
+      }
+    }
+    #appReleaseNotice :focus-visible { outline: 3px solid var(--border-focus, var(--primary)); outline-offset: 2px; }
     #appThemeStartup .btn, #appThemeRuntimeStatus .btn {
       flex: 0 1 auto;
       width: auto;

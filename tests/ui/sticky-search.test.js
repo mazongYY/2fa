@@ -40,9 +40,9 @@ describe('official theme search row', () => {
 		expect(parseFloat(phone.paddingBottom) + parseFloat(phone.marginBottom)).toBe(20);
 	});
 
-	it('paints the page backdrop, so cards do not show through', () => {
+	it('paints the translucent Liquid Glass backdrop with the page background image', () => {
 		expect(getWorkspaceStyles()).toMatch(
-			/\(?\.fluent-app\)? \.search-section \{[^}]*background: var\(--workspace-bg\) var\(--2fa-background-image, none\) center \/ cover fixed;/,
+			/\(?\.fluent-app\)? \.search-section \{[^}]*background: var\(--workspace-glass-bg\) var\(--2fa-background-image, none\) center \/ cover fixed;/,
 		);
 	});
 

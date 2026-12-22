@@ -497,8 +497,8 @@ export function getUICode() {
       if (actionPresentation !== 'floating') return null;
       const fab = document.querySelector('.action-menu-float');
       if (!fab) return null;
-      const w = fab.offsetWidth || 48;
-      const h = fab.offsetHeight || 48;
+      const w = fab.offsetWidth || 52;
+      const h = fab.offsetHeight || 52;
       const c = clampFABPosition(x, y, w, h);
       fab.style.left = c.x + 'px';
       fab.style.top = c.y + 'px';
@@ -519,7 +519,8 @@ export function getUICode() {
       const gap = 12;
 
       // 垂直方向：上方空间足够时向上展开（保持默认行为），否则向下
-      if (fabRect.top >= submenuH + gap) {
+      const originY = fabRect.top >= submenuH + gap ? 'bottom' : 'top';
+      if (originY === 'bottom') {
         submenu.style.top = 'auto';
         submenu.style.bottom = (fabRect.height + gap) + 'px';
       } else {
@@ -528,13 +529,16 @@ export function getUICode() {
       }
 
       // 水平方向：默认右对齐；FAB 偏左导致溢出时改为左对齐
-      if (fabRect.right >= submenuW + 4) {
+      const originX = fabRect.right >= submenuW + 4 ? 'right' : 'left';
+      if (originX === 'right') {
         submenu.style.right = '0';
         submenu.style.left = 'auto';
       } else {
         submenu.style.right = 'auto';
         submenu.style.left = '0';
       }
+      // 空间一致性：让弹出子菜单以触发按钮角点为缩放锚点
+      submenu.style.transformOrigin = originY + ' ' + originX;
     }
 
     function initFABDrag() {
@@ -566,6 +570,49 @@ export function getUICode() {
       let startFy = 0;
       const DRAG_THRESHOLD = 5;
       let dragClickSuppressTimer = null;
+      let pointerHistory = [];
+      let springX = null;
+      let springY = null;
+      if (typeof createAppleSpring === 'function') {
+        const syncSpringPos = () => {
+          if (!springX || !springY) return;
+          fab.style.left = springX.value + 'px';
+          fab.style.top = springY.value + 'px';
+          fab.style.right = 'auto';
+          fab.style.bottom = 'auto';
+        };
+        springX = createAppleSpring({ dampingRatio: 0.84, response: 0.34, onUpdate: syncSpringPos });
+        springY = createAppleSpring({ dampingRatio: 0.84, response: 0.34, onUpdate: syncSpringPos });
+      }
+      function sampleAxisVelocity(axis) {
+        if (pointerHistory.length < 2) return 0;
+        const newest = pointerHistory[pointerHistory.length - 1];
+        const oldest = pointerHistory[0];
+        const dt = newest.t - oldest.t;
+        if (dt <= 0) return 0;
+        return ((newest[axis] - oldest[axis]) / dt) * 1000;
+      }
+      function setRawFABPosition(x, y) {
+        const w = fab.offsetWidth || 52;
+        const h = fab.offsetHeight || 52;
+        const margin = 8;
+        const vw = window.innerWidth || document.documentElement.clientWidth;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const maxX = Math.max(margin, vw - w - margin);
+        const maxY = Math.max(margin, vh - h - margin);
+        const rubber = typeof appleRubberband === 'function' ? appleRubberband : (v) => v;
+        const rx = x < margin ? margin + rubber(x - margin, 120, 0.45) : (x > maxX ? maxX + rubber(x - maxX, 120, 0.45) : x);
+        const ry = y < margin ? margin + rubber(y - margin, 120, 0.45) : (y > maxY ? maxY + rubber(y - maxY, 120, 0.45) : y);
+        if (springX && springY) {
+          springX.setImmediate(rx);
+          springY.setImmediate(ry);
+        } else {
+          fab.style.left = rx + 'px';
+          fab.style.top = ry + 'px';
+          fab.style.right = 'auto';
+          fab.style.bottom = 'auto';
+        }
+      }
 
       function getPoint(e) {
         if (e.touches && e.touches[0]) return e.touches[0];
@@ -584,6 +631,9 @@ export function getUICode() {
         startPy = p.clientY;
         startFx = rect.left;
         startFy = rect.top;
+        pointerHistory = [{ x: p.clientX, y: p.clientY, t: typeof appleNowMs === 'function' ? appleNowMs() : Date.now() }];
+        springX?.stop();
+        springY?.stop();
         fab.classList.add('dragging');
       }
 
@@ -602,7 +652,9 @@ export function getUICode() {
           }
         }
         if (e.cancelable) e.preventDefault();
-        applyFABPosition(startFx + dx, startFy + dy);
+        setRawFABPosition(startFx + dx, startFy + dy);
+        pointerHistory.push({ x: p.clientX, y: p.clientY, t: typeof appleNowMs === 'function' ? appleNowMs() : Date.now() });
+        if (pointerHistory.length > 5) pointerHistory.shift();
       }
 
       function onUp(e) {
@@ -611,7 +663,16 @@ export function getUICode() {
         fab.classList.remove('dragging');
         if (moved) {
           const rect = fab.getBoundingClientRect();
-          saveFABPosition(rect.left, rect.top);
+          const vx = sampleAxisVelocity('x');
+          const vy = sampleAxisVelocity('y');
+          const target = clampFABPosition(rect.left, rect.top, fab.offsetWidth || 52, fab.offsetHeight || 52);
+          if (springX && springY && typeof applePrefersReducedMotion === 'function' && !applePrefersReducedMotion()) {
+            springX.to(target.x, { velocity: vx, dampingRatio: 0.84, response: 0.34 });
+            springY.to(target.y, { velocity: vy, dampingRatio: 0.84, response: 0.34 });
+          } else {
+            applyFABPosition(target.x, target.y);
+          }
+          saveFABPosition(target.x, target.y);
           // 触摸结束时阻止浏览器合成 click，避免拖完立刻弹菜单
           if (e && e.cancelable && e.type && e.type.indexOf('touch') === 0) {
             e.preventDefault();
@@ -667,6 +728,8 @@ export function getUICode() {
         moved = false;
         fab.classList.remove('dragging');
         if (dragClickSuppressTimer) clearTimeout(dragClickSuppressTimer);
+        springX?.stop();
+        springY?.stop();
         btn.removeEventListener('mousedown', onDown);
         document.removeEventListener('mousemove', onMove);
         document.removeEventListener('mouseup', onUp);
@@ -677,6 +740,11 @@ export function getUICode() {
         document.removeEventListener('click', onDragClick, true);
         window.removeEventListener('resize', onFABResize);
       };
+    }
+
+    // 启用移动端底部 Sheet 拖拽关闭手势
+    if (typeof initSheetGestures === 'function') {
+      initSheetGestures();
     }
 `;
 }

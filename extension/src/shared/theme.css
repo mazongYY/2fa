@@ -1,60 +1,89 @@
-/* Shared extension surfaces and semantic colors, aligned with the main workspace. */
+/* Shared extension surfaces and semantic colors, aligned with Apple HIG and WCAG AA (>= 4.5:1). */
 :root {
 	color-scheme: light dark;
-	--fontFamilyBase: 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei', sans-serif;
-	--fontFamilyNumeric: 'Segoe UI Variable Display', 'Segoe UI', 'Microsoft YaHei', sans-serif;
-	--colorNeutralBackgroundHover: #f0f0f0;
-	--colorNeutralBackgroundPressed: #e0e0e0;
-	--colorNeutralForegroundDisabled: #bdbdbd;
-	--colorNeutralBackgroundDisabled: #f0f0f0;
-	--colorBrandBackgroundHover: #115ea3;
-	--colorBrandBackgroundPressed: #0c3b5e;
+	--fontFamilyBase: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'PingFang SC', 'Helvetica Neue', system-ui, sans-serif;
+	--fontFamilyNumeric: 'SF Pro Rounded', 'SF Mono', ui-monospace, -apple-system, BlinkMacSystemFont, sans-serif;
+	--easeAppleSpring: cubic-bezier(0.32, 0.72, 0, 1);
+	--colorNeutralBackgroundHover: rgba(120, 120, 128, 0.14);
+	--colorNeutralBackgroundPressed: rgba(120, 120, 128, 0.22);
+	--colorNeutralForegroundDisabled: #8e8e93;
+	--colorNeutralBackgroundDisabled: rgba(120, 120, 128, 0.12);
+	--colorBrandBackgroundHover: #0062ce;
+	--colorBrandBackgroundPressed: #004ea5;
 	--colorNeutralBackground1: #ffffff;
-	--colorNeutralBackground2: #fafafa;
-	--colorNeutralForeground1: #242424;
-	--colorNeutralForeground2: #616161;
-	--colorNeutralStroke1: #d1d1d1;
-	--colorNeutralStroke2: #e0e0e0;
-	--colorNeutralStrokeAccessible: #8a8a8a;
-	--colorBrandForeground1: #0f6cbd;
-	--colorBrandBackground: #0f6cbd;
+	--colorNeutralBackground2: #f2f2f7;
+	--colorNeutralFill: rgba(120, 120, 128, 0.12);
+	--colorGlassSurface: rgba(255, 255, 255, 0.78);
+	--colorGlassBlur: blur(18px) saturate(180%);
+	--colorNeutralForeground1: #000000;
+	--colorNeutralForeground2: #48484f;
+	--colorNeutralStroke1: rgba(60, 60, 67, 0.22);
+	--colorNeutralStroke2: rgba(60, 60, 67, 0.14);
+	--colorNeutralStrokeAccessible: rgba(60, 60, 67, 0.36);
+	--colorBrandForeground1: #0062ce;
+	--colorBrandBackground: #0071ec;
+	--colorBrandFocusRing: #007aff;
 	--colorNeutralForegroundOnBrand: #ffffff;
-	--colorBrandBackground2: #eff6fc;
-	--colorStatusDangerForeground1: #b10e1c;
-	--colorStatusDangerBackground1: #fdf3f4;
-	--colorStatusSuccessForeground1: #0e700e;
-	--colorStatusSuccessBackground1: #f1faf1;
-	--colorStatusWarningForeground1: #8a3707;
-	--colorStatusWarningBackground1: #fff9f5;
-	--shadowCardHover: 0 2px 4px #00000008;
-	--shadowToast: 0 24px 64px #00000024, 0 2px 8px #00000012;
+	--colorBrandBackground2: #e8f2ff;
+	--colorStatusDangerForeground1: #d70015;
+	--colorStatusDangerBackground1: #ffecee;
+	--colorStatusSuccessForeground1: #1b7f37;
+	--colorStatusSuccessBackground1: #eaf7ee;
+	--colorStatusWarningForeground1: #9c4a00;
+	--colorStatusWarningBackground1: #fff4e6;
+	--shadowCardHover: 0 6px 18px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+	--shadowToast: 0 18px 48px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(60, 60, 67, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--colorNeutralBackgroundHover: #383838;
-		--colorNeutralBackgroundPressed: #4d4d4d;
-		--colorNeutralForegroundDisabled: #858585;
-		--colorNeutralBackgroundDisabled: #383838;
-		--colorBrandBackgroundHover: #0f6cbd;
-		--colorBrandBackgroundPressed: #0c3b5e;
-		--colorNeutralBackground1: #292929;
-		--colorNeutralBackground2: #1f1f1f;
+		--colorNeutralBackgroundHover: rgba(120, 120, 128, 0.28);
+		--colorNeutralBackgroundPressed: rgba(120, 120, 128, 0.38);
+		--colorNeutralForegroundDisabled: #636366;
+		--colorNeutralBackgroundDisabled: rgba(120, 120, 128, 0.2);
+		--colorBrandBackgroundHover: #1a84ee;
+		--colorBrandBackgroundPressed: #0062ce;
+		--colorNeutralBackground1: #1c1c1e;
+		--colorNeutralBackground2: #000000;
+		--colorNeutralFill: rgba(120, 120, 128, 0.24);
+		--colorGlassSurface: rgba(28, 28, 30, 0.8);
 		--colorNeutralForeground1: #ffffff;
-		--colorNeutralForeground2: #bdbdbd;
-		--colorNeutralStroke1: #666666;
-		--colorNeutralStroke2: #424242;
-		--colorBrandForeground1: #62abf5;
-		--colorBrandBackground: #115ea3;
-		--colorBrandBackground2: #20384c;
-		--colorStatusDangerForeground1: #ff9a9f;
-		--colorStatusDangerBackground1: #3b2529;
-		--colorStatusSuccessForeground1: #9fd89f;
-		--colorStatusSuccessBackground1: #052505;
-		--colorStatusWarningForeground1: #f5b894;
-		--colorStatusWarningBackground1: #4a1e04;
-		--shadowCardHover: 0 2px 4px #00000020;
-		--shadowToast: 0 24px 64px #0006, 0 2px 8px #0003;
+		--colorNeutralForeground2: #aeaeb2;
+		--colorNeutralStroke1: rgba(84, 84, 88, 0.72);
+		--colorNeutralStroke2: rgba(84, 84, 88, 0.52);
+		--colorNeutralStrokeAccessible: rgba(142, 142, 147, 0.65);
+		--colorBrandForeground1: #409cff;
+		--colorBrandBackground: #0974df;
+		--colorBrandFocusRing: #0a84ff;
+		--colorBrandBackground2: #132c47;
+		--colorStatusDangerForeground1: #ff6961;
+		--colorStatusDangerBackground1: #3a1c1e;
+		--colorStatusSuccessForeground1: #30d158;
+		--colorStatusSuccessBackground1: #132f1c;
+		--colorStatusWarningForeground1: #ff9f0a;
+		--colorStatusWarningBackground1: #36260e;
+		--shadowCardHover: 0 8px 22px rgba(0, 0, 0, 0.5);
+		--shadowToast: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+	}
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--colorNeutralForeground2: #2c2c2e;
+		--colorNeutralStroke2: rgba(60, 60, 67, 0.45);
+	}
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--colorNeutralForeground2: #e5e5ea;
+			--colorNeutralStroke2: rgba(235, 235, 245, 0.42);
+		}
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:root {
+		--colorGlassSurface: var(--colorNeutralBackground1);
+		--colorGlassBlur: none;
 	}
 }
 
@@ -62,6 +91,9 @@
 	:root {
 		--colorNeutralBackground1: Canvas;
 		--colorNeutralBackground2: Canvas;
+		--colorNeutralFill: Canvas;
+		--colorGlassSurface: Canvas;
+		--colorGlassBlur: none;
 		--colorNeutralForeground1: CanvasText;
 		--colorNeutralForeground2: CanvasText;
 		--colorNeutralStroke1: ButtonText;
@@ -71,6 +103,7 @@
 		--colorBrandBackground: Highlight;
 		--colorBrandBackgroundHover: Highlight;
 		--colorBrandBackgroundPressed: Highlight;
+		--colorBrandFocusRing: Highlight;
 		--colorNeutralForegroundOnBrand: HighlightText;
 		--colorBrandBackground2: Canvas;
 		--colorNeutralForegroundDisabled: GrayText;

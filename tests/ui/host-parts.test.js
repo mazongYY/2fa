@@ -184,8 +184,8 @@ describe('complete host component appearance', () => {
 				);
 			};
 			const baseline = inspected.map(read);
-			expect(h.style('#settingsModal .theme-option').borderRadius).toBe('4px');
-			expect(h.style('#encodedResult').borderRadius).toBe('6px');
+			expect(h.style('#settingsModal .theme-option').borderRadius).toBe('10px');
+			expect(h.style('#encodedResult').borderRadius).toBe('10px');
 			expect(h.style('#settingsModal .settings-tabs').width).toBe('164px');
 			h.scope.setAppearance({
 				surface: '#fcf5df',
@@ -237,7 +237,7 @@ describe('complete host component appearance', () => {
 		const style = (node) => h.window.getComputedStyle(node);
 		const lists = [...h.document.querySelectorAll('.dialog-transfer-list')];
 		expect(lists).toHaveLength(2);
-		expect(style(lists[0]).borderRadius).toBe('8px');
+		expect(style(lists[0]).borderRadius).toBe('12px');
 		scope.sdk.host.setAppearance({
 			radius: 0,
 			controlRadius: 0,

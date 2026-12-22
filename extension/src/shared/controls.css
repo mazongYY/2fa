@@ -1,4 +1,4 @@
-/* Common interaction states for popup and settings controls. */
+/* Common interaction states for popup and settings controls (Apple HIG). */
 .extension-icon {
 	display: block;
 	flex-shrink: 0;
@@ -13,7 +13,20 @@ select {
 }
 
 :is(.primary-button, .secondary-button, .delete-button, .quiet-button, .scope-button, .account-fill, .account-favorite) {
-	border-radius: 4px;
+	border-radius: 10px;
+	transition: background-color 0.14s ease, border-color 0.14s ease, transform 90ms ease-out;
+}
+
+:is(
+		.primary-button,
+		.secondary-button,
+		.delete-button,
+		.quiet-button,
+		.scope-button,
+		.account-fill,
+		.account-favorite
+	):not(:disabled):not([aria-disabled='true']):active {
+	transform: scale(0.97);
 }
 
 :is(
@@ -58,13 +71,14 @@ select {
 }
 
 .scope-button[aria-pressed='true'] {
-	background: var(--colorBrandBackground2);
-	border-color: var(--colorBrandForeground1);
+	background: var(--colorNeutralBackground1);
+	border-color: transparent;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.05);
 }
 
 :where(button, a[href], select, input, summary):focus-visible {
-	outline: 2px solid var(--colorBrandForeground1);
-	outline-offset: 3px;
+	outline: 2px solid var(--colorBrandFocusRing, var(--colorBrandForeground1));
+	outline-offset: 2px;
 }
 
 .search-clear:focus-visible {
@@ -87,8 +101,10 @@ select {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.search-input-wrapper {
+	.search-input-wrapper,
+	:is(.primary-button, .secondary-button, .delete-button, .quiet-button, .scope-button, .account-fill, .account-favorite) {
 		transition: none;
+		transform: none !important;
 	}
 }
 

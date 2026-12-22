@@ -51,8 +51,10 @@ button {
 	grid-template-columns: 32px minmax(0, 1fr) auto;
 	align-items: center;
 	gap: 10px;
-	padding: 8px 16px;
-	background: var(--colorNeutralBackground1);
+	padding: 10px 16px;
+	background: var(--colorGlassSurface);
+	-webkit-backdrop-filter: var(--colorGlassBlur);
+	backdrop-filter: var(--colorGlassBlur);
 	border-bottom: 1px solid var(--colorNeutralStroke2);
 }
 
@@ -126,9 +128,11 @@ main {
 	flex-shrink: 0;
 	margin: 0 0 8px;
 	min-height: 38px;
-	padding: 9px 10px;
-	border-left: 3px solid var(--colorBrandForeground1);
+	padding: 9px 12px;
+	border: 1px solid var(--colorNeutralStroke2);
+	border-radius: 10px;
 	background: var(--colorBrandBackground2);
+	color: var(--colorBrandForeground1);
 	line-height: 1.45;
 }
 
@@ -225,16 +229,16 @@ main {
 	position: relative;
 	display: flex;
 	align-items: center;
-	border: 1px solid var(--colorNeutralStroke1);
-	border-bottom-color: var(--colorNeutralStrokeAccessible);
-	border-radius: 4px;
-	background: var(--colorNeutralBackground1);
-	transition: border-color 0.2s ease;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: var(--colorNeutralFill);
+	transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .search-input-wrapper:focus-within {
-	border-color: var(--colorBrandForeground1);
-	box-shadow: inset 0 -1px var(--colorBrandForeground1);
+	background: var(--colorNeutralBackground1);
+	border-color: var(--colorBrandFocusRing, var(--colorBrandForeground1));
+	box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
 }
 
 .account-search {
@@ -307,24 +311,30 @@ main {
 
 .account-scopes {
 	display: flex;
-	gap: 6px;
+	gap: 2px;
+	padding: 2px;
+	border-radius: 9px;
+	background: var(--colorNeutralFill);
 }
 
 .scope-button {
 	min-height: 28px;
-	padding: 4px 8px;
-	border: 1px solid var(--colorNeutralStroke1);
-	border-radius: 5px;
+	padding: 4px 10px;
+	border: 1px solid transparent;
+	border-radius: 7px;
 	background: transparent;
-	color: inherit;
+	color: var(--colorNeutralForeground2);
 	font-size: 12px;
+	font-weight: 500;
 	line-height: 16px;
 }
 
 .scope-button[aria-pressed='true'] {
-	border-color: var(--colorBrandForeground1);
-	background: var(--colorBrandBackground2);
-	color: var(--colorBrandForeground1);
+	border-color: transparent;
+	background: var(--colorNeutralBackground1);
+	color: var(--colorNeutralForeground1);
+	font-weight: 600;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.05);
 }
 
 .account-summary,
@@ -428,23 +438,24 @@ main {
 	border: 1px solid var(--colorNeutralStroke2);
 	border-radius: var(--radius-lg);
 	background: var(--colorNeutralBackground1);
+	transition: border-color 0.14s ease, box-shadow 0.2s var(--easeAppleSpring, ease), transform 90ms ease-out, background-color 0.12s ease;
 }
 
 .account-row {
 	display: grid;
-	grid-template-columns: 32px minmax(0, 1fr) auto auto;
+	grid-template-columns: 34px minmax(0, 1fr) auto auto;
 	align-items: center;
 	gap: 8px;
-	padding: 4px 10px 0;
+	padding: 8px 12px 2px;
 }
 
 .service-icon {
 	display: grid;
 	place-items: center;
-	width: 32px;
-	height: 32px;
+	width: 34px;
+	height: 34px;
 	border: 1px solid var(--colorNeutralStroke2);
-	border-radius: 8px;
+	border-radius: 10px;
 	background: var(--colorNeutralBackground2);
 	font-size: 14px;
 	font-weight: 600;
@@ -472,6 +483,7 @@ main {
 
 .account-card:active {
 	background: var(--colorBrandBackground2);
+	transform: scale(0.985);
 }
 
 .account-card:active,
@@ -488,12 +500,13 @@ main {
 .account-fill {
 	min-width: 44px;
 	min-height: 28px;
-	padding: 4px 8px;
-	border: 1px solid var(--colorNeutralStroke2);
-	border-radius: 4px;
-	background: transparent;
+	padding: 4px 10px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--colorBrandBackground2);
 	color: var(--colorBrandForeground1);
 	font-size: 12px;
+	font-weight: 600;
 	line-height: 16px;
 }
 
@@ -531,7 +544,7 @@ main {
 .preview-code {
 	padding: 0;
 	border: 0;
-	border-radius: 4px;
+	border-radius: 8px;
 	background: transparent;
 	color: inherit;
 	font-family: var(--fontFamilyNumeric);
@@ -539,7 +552,7 @@ main {
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 	line-height: 36px;
-	letter-spacing: 1.5px;
+	letter-spacing: 0.04em;
 	white-space: nowrap;
 }
 
@@ -632,20 +645,21 @@ main {
 
 .primary-button,
 .secondary-button {
-	min-height: 34px;
-	padding: 7px 12px;
-	border-radius: 5px;
+	min-height: 36px;
+	padding: 7px 14px;
+	border-radius: 10px;
+	font-weight: 600;
 }
 
 .primary-button {
-	border: 1px solid var(--colorBrandForeground1);
+	border: 0;
 	background: var(--colorBrandBackground);
 	color: var(--colorNeutralForegroundOnBrand);
 }
 
 .secondary-button {
-	border: 1px solid var(--colorNeutralStroke1);
-	background: var(--colorNeutralBackground1);
+	border: 0;
+	background: var(--colorNeutralFill);
 	color: var(--colorNeutralForeground1);
 }
 
@@ -670,15 +684,18 @@ button:disabled {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	min-width: 200px;
+	min-width: 180px;
 	max-width: 90vw;
-	padding: 16px 24px;
+	padding: 14px 20px;
 	border: 1px solid var(--colorNeutralStroke2);
-	border-radius: 6px;
-	background: var(--colorNeutralBackground1);
+	border-radius: 16px;
+	background: var(--colorGlassSurface);
+	-webkit-backdrop-filter: var(--colorGlassBlur);
+	backdrop-filter: var(--colorGlassBlur);
 	color: var(--colorNeutralForeground1);
 	box-shadow: var(--shadowToast);
 	font-size: 14px;
+	font-weight: 500;
 	line-height: 1.5;
 	white-space: nowrap;
 }
@@ -701,8 +718,20 @@ button:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.copy-toast {
+	.copy-toast,
+	.account-card {
 		animation: none;
+		transition: none;
+		transform: none !important;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.topbar,
+	.toast-content {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		background: var(--colorNeutralBackground1);
 	}
 }
 

@@ -98,7 +98,8 @@ function getHTMLStart(safeMode = false) {
   <!-- PWA Meta Tags -->
   <meta name="application-name" content="2FA">
   <meta name="description" data-i18n-content="pageDescription" content="安全的两步验证密钥管理器，支持 TOTP、HOTP 验证码生成">
-  <meta name="theme-color" content="#2196F3">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -116,7 +117,7 @@ function getHTMLStart(safeMode = false) {
   <link rel="shortcut icon" href="/icon-192.png${recoveryQuery}">
   
   <!-- Microsoft Tiles -->
-  <meta name="msapplication-TileColor" content="#2196F3">
+  <meta name="msapplication-TileColor" content="#0071ec">
   <meta name="msapplication-TileImage" content="/icon-192.png${recoveryQuery}">
   <meta name="msapplication-config" content="none">
   
@@ -159,8 +160,8 @@ function getHTMLStart(safeMode = false) {
         if (!pos || !Number.isFinite(pos.x) || !Number.isFinite(pos.y)) return;
         const vw = window.innerWidth || document.documentElement.clientWidth;
         const vh = window.innerHeight || document.documentElement.clientHeight;
-        // 与 CSS 媒体查询保持一致：≤480px 时 FAB 为 40x40，其余 48x48
-        const size = vw <= 480 ? 40 : 48;
+        // 与 CSS 媒体查询保持一致：≤360px 为 44x44，≤480px 为 48x48，其余 52x52
+        const size = vw <= 360 ? 44 : vw <= 480 ? 48 : 52;
         const margin = 8;
         const maxX = Math.max(margin, vw - size - margin);
         const maxY = Math.max(margin, vh - size - margin);

@@ -1,6 +1,6 @@
 /** Shared by progress indicators in the main UI and standalone pages. */
-export const PROGRESS_HEIGHT = '1px';
-export const PROGRESS_GRADIENT = 'linear-gradient(90deg, #4CAF50, #2196F3)';
+export const PROGRESS_HEIGHT = '2px';
+export const PROGRESS_GRADIENT = 'linear-gradient(90deg, #007aff, #30d158)';
 
 /** Card countdown styles shared by the main UI and the browser extension. */
 export function getCardProgressStyles() {
@@ -18,8 +18,8 @@ export function getCardProgressStyles() {
     .progress-top-fill {
       height: 100%;
       background: var(--progress-fill);
-      border-radius: 0;
-      transition: width 1s linear, background-color 0.5s ease;
+      border-radius: 999px;
+      transition: width 1s linear, background-color 0.4s ease;
       width: 0%;
     }`;
 }
