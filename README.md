@@ -4,35 +4,37 @@ Self-host a TOTP, HOTP, and Steam Guard authenticator on Cloudflare Workers — 
 
 <!-- README_LANGUAGE_NAV_START -->
 
-**[English](README.md)** · **[简体中文](docs/zh-CN/README.md)** · [繁體中文](docs/zh-TW/README.md) · [日本語](docs/ja/README.md) · [한국어](docs/ko/README.md) ·
-[Deutsch](docs/de/README.md) · [Français](docs/fr/README.md) · [Español](docs/es/README.md) · [Português (Brasil)](docs/pt-BR/README.md) · [Italiano](docs/it/README.md) ·
-[Русский](docs/ru/README.md) · [Türkçe](docs/tr/README.md) · [Bahasa Indonesia](docs/id/README.md) · [Tiếng Việt](docs/vi/README.md) · [ไทย](docs/th/README.md)
+**[English](README.md)** · **[简体中文](docs/zh-CN/README.md)**
 
 <!-- README_LANGUAGE_NAV_END -->
 
-**[Deploy in one click](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [Quick deployment](#quick-deployment) · [Community themes](#community-themes) · [Contributing](#contributing)**
+**[Deploy in one click](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [Wiki (简体中文)](https://github.com/mazongYY/2fa/wiki) · [Quick deployment](#quick-deployment) · [Community themes](#community-themes) · [Contributing](#contributing)**
 
 ![Version](https://img.shields.io/badge/version-2.1.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Cloudflare%20Workers-orange)
 
-## ✨ What's New in This Edition
+> Documentation notice: This repository maintains **English** and **Simplified Chinese** READMEs only. For the full 20-page Simplified Chinese manual, see the [GitHub Wiki](https://github.com/mazongYY/2fa/wiki).
 
-- **Apple Design UI (Default Theme)**: Built-in default light and dark palettes aligned to Apple HIG tokens (`#f2f2f7` / `#000000` surfaces, `#0071ec` / `#0974df` accents, WCAG AA >= 4.5:1 contrast, `16px` card radius, translucent Liquid Glass surfaces).
-- **Fluid Motion & Responsive Sheets**: Zero-dependency spring physics (`src/ui/scripts/fluidMotion.js`) with rubber-band drag gestures and mobile bottom sheets, honoring `prefers-reduced-motion`.
-- **Browser Extension Alignment**: Popup, options, and shared controls restyled to match the main web app while preserving multi-browser compatibility (Chrome, Edge, Firefox).
-- **Controlled Upstream Maintenance**: Automatic fork syncing is disabled; upstream fixes from [`wuzf/2fa`](https://github.com/wuzf/2fa) are reviewed and merged manually.
-- **Standardized Contribution Workflow**: English Conventional Commits with Emoji prefixes ([`.github/COMMIT_CONVENTION.md`](.github/COMMIT_CONVENTION.md)), YAML Issue forms, and bilingual PR templates.
+## ✨ Highlights
+
+- **Apple Design UI (Default Theme)**: Built-in light and dark palettes aligned to Apple HIG tokens (`#f2f2f7` / `#000000` surfaces, `#0071ec` / `#0974df` accents, `16px` card radius, Liquid Glass surfaces, WCAG AA ≥ 4.5:1 contrast) across both web and extension.
+- **Fluid Motion & Responsive Layout**: Zero-dependency spring physics (`src/ui/scripts/fluidMotion.js`) with rubber-band drag gestures and mobile bottom sheets, honoring `prefers-reduced-motion`.
+- **Smart Website Logo & Auto-Discovery**: Expanded built-in catalog for self-hosted panels (1Panel, Baota, Qinglong, Nezha, Portainer, Coolify, Proxmox, fnOS, OpenWrt, AdGuard, Immich, Jellyfin, Memos, Obsidian, etc.), cloud providers, wallets, and Chinese contiguous prefix matching. Any public domain or URL in an account name triggers safe Worker-side icon discovery (`Direct-HTML` `<link rel="apple-touch-icon">` / `<link rel="icon">`, Google, Yandex, DuckDuckGo, standard paths) with strict SSRF/XSS protection.
+- **Controlled Upstream Maintenance**: Automatic fork sync (`fork-sync.yml`) is removed; upstream updates from [`wuzf/2fa`](https://github.com/wuzf/2fa) are reviewed and merged manually via Issue + PR.
+- **Issue-First & PR-Only Workflow**: Every change requires a linked GitHub Issue, a dedicated branch/PR, and English Conventional Commits + Emoji (enforced locally and in CI).
+
+<a name="key-features"></a>
 
 ## Key Features
 
 - **Add accounts** by scanning a QR code, pasting a screenshot, or dropping an image (TOTP and HOTP).
 - **Steam Guard** tokens (5 characters, 30-second period, SHA1) can be added directly or imported in bulk from Watt Toolkit (Steam++) `.mpo` and `.mafile` files.
-- **Autofill TOTP codes** via the browser extension on sites you approve.
+- **Browser extension autofill** for Chrome, Edge, and Firefox on sites you approve.
 - **Offline PWA support** on mobile after opening the installed web app once while online.
-- **Import & Export**: Migrate between Google Authenticator, Aegis, Ente Auth, 2FAS, and Bitwarden; export to TXT, JSON, CSV, HTML, or encrypted archives.
-- **Automated Backups**: Sync to WebDAV, S3, OneDrive, or Google Drive; configure `ENCRYPTION_KEY` to encrypt stored secrets and new backups with AES-256-GCM.
-- **15 Languages**: Web app and extension both support 15 languages; CSV and HTML backups work across languages.
+- **Import & Export**: Migrate between Google Authenticator, Aegis, Ente Auth, 2FAS, and Bitwarden; export to TXT, JSON, CSV, HTML, or password-encrypted backups.
+- **Automated Backups**: Sync to WebDAV, S3, OneDrive, or Google Drive; set `ENCRYPTION_KEY` to encrypt stored secrets and new backups with AES-256-GCM.
+- **15 UI Languages**: The web app and browser extension interfaces remain available in 15 languages (README is maintained in English and Simplified Chinese).
 
 <a name="community-themes"></a>
 
@@ -40,7 +42,7 @@ Self-host a TOTP, HOTP, and Steam Guard authenticator on Cloudflare Workers — 
 
 The **default built-in theme** uses the redesigned **Apple Design** palette (`src/themes/builtins.js`).
 
-You can also browse and install additional community themes directly from **Settings → Appearance and themes → Themes → Community themes**, powered by the official upstream catalog repository:
+You can also browse and install community themes from **Settings → Appearance and themes → Themes → Community themes**, backed by the official upstream catalog:
 
 - Official community catalog: [`wuzf/2fa-theme-mytheme`](https://github.com/wuzf/2fa-theme-mytheme)
 - Theme development guide: [docs/THEMES.md](docs/THEMES.md)
@@ -54,7 +56,7 @@ npm run build:extension
 npm run package:extension
 ```
 
-Read the [extension guide](docs/BROWSER_EXTENSION.md) and privacy policies for [Chrome & Edge](extension/PRIVACY.md) and [Firefox](extension/PRIVACY_FIREFOX.md) (Simplified Chinese).
+See the [extension guide](docs/BROWSER_EXTENSION.md) and privacy policies for [Chrome & Edge](extension/PRIVACY.md) and [Firefox](extension/PRIVACY_FIREFOX.md) (Simplified Chinese).
 
 ## 📸 Screenshots
 
@@ -70,11 +72,11 @@ Read the [extension guide](docs/BROWSER_EXTENSION.md) and privacy policies for [
 
 [![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa)
 
-> Already deployed? [Update your existing Worker](#version-updates) in place using **Sync Upstream**. Do not delete your Worker, KV namespace, or `ENCRYPTION_KEY`.
+> Already deployed? Update your existing Worker in place using **Sync Upstream**. Do not delete your Worker, KV namespace, or `ENCRYPTION_KEY`.
 
 1. Click **Deploy to Cloudflare Workers** above, sign in to GitHub, and authorize Cloudflare.
 2. Click **Deploy**. Cloudflare creates the `SECRETS_KV` namespace automatically from `wrangler.toml`.
-3. Open the Worker URL and **set your admin password**. Configure `ENCRYPTION_KEY` before adding real accounts.
+3. Open the Worker URL, **set your admin password**, and configure `ENCRYPTION_KEY` before adding real accounts.
 
 > If you connect this repository to Workers Builds manually, set the deploy command to **`npm run deploy`** (instead of `npx wrangler deploy`) so build-time version injection runs cleanly.
 
@@ -94,7 +96,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 #### Version Updates (Manual Sync Upstream)
 
-For repositories created via one-click deploy from `mazongYY/2fa`, trigger the **Sync Upstream** workflow manually in **Actions → Sync Upstream → Run workflow** (default branch `main`).
+For repositories created via one-click deploy from `mazongYY/2fa`, trigger **Actions → Sync Upstream → Run workflow** manually (default branch `main`).
 
 > **If Sync Upstream is missing**: One-click deploy does not copy `.github/workflows`. Replace `OWNER/REPO` in the link below with your repository (for example `alice/2fa`), open it in your browser, and click **Commit changes**:
 >
@@ -108,28 +110,30 @@ For repositories created via one-click deploy from `mazongYY/2fa`, trigger the *
 
 ```bash
 npm ci
-npm run dev          # Local Cloudflare Worker preview
-npm run lint         # ESLint (--max-warnings=0)
-npm run format:check # Prettier check
-npm run build        # Build Worker assets
-npm test -- --run    # Run Vitest suite
+npm run dev            # Local Cloudflare Worker preview
+npm run lint           # ESLint (--max-warnings=0)
+npm run format:check   # Prettier check
+npm run build          # Build Worker bundle
+npm run build:extension # Build Chrome & Edge extensions
+npm test -- --run      # Run Vitest suite
 ```
 
-More guides: [Deployment](docs/DEPLOYMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Security](.github/SECURITY.md)
+Documentation: [Chinese Wiki](https://github.com/mazongYY/2fa/wiki) · [Deployment](docs/DEPLOYMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Security](.github/SECURITY.md)
 
 <a name="contributing"></a>
 
-## 🤝 Contributing
+## 🤝 Contributing (Issue-First & PR-Only)
 
-Issues and Pull Requests are open on [`mazongYY/2fa`](https://github.com/mazongYY/2fa/issues):
+**Every modification to this repository must follow the Issue-First & PR-Only workflow** (see [`AGENTS.md`](AGENTS.md) and [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)):
 
-- Use the structured Issue forms (Bug Report, Feature Request, Security / Ops).
-- Fill in the bilingual Pull Request template and link the related Issue.
-- Follow **English Conventional Commits + Emoji** (≤ 108 chars, no Chinese/CJK) — see [`.github/COMMIT_CONVENTION.md`](.github/COMMIT_CONVENTION.md).
-- Read [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) before opening a PR.
+1. **Open a GitHub Issue first** using the YAML forms (`Bug Report`, `Feature Request`, or `Security / Ops`).
+2. **Create a branch** (`feat/...`, `fix/...`, `docs/...`, `chore/...`, `refactor/...`) — do not push directly to `main`.
+3. **Open a Pull Request** using the bilingual PR template and link the Issue (`Closes #N` / `Fixes #N` / `Resolves #N` / `Refs #N`).
+4. **Follow commit & PR title rules**: English Conventional Commits + Emoji prefix, header ≤ 108 chars, no Chinese/CJK characters (see [`.github/COMMIT_CONVENTION.md`](.github/COMMIT_CONVENTION.md)).
+5. **Pass all checks**: `Web checks` (including `commit-convention` and PR Issue-link check) and `Extension checks` must pass before merging.
 
 ## Attribution & License
 
-This repository is maintained independently by `mazongYY` and builds upon the open-source [`wuzf/2fa`](https://github.com/wuzf/2fa) project.
+Maintained independently by `mazongYY`, based on the open-source [`wuzf/2fa`](https://github.com/wuzf/2fa) project.
 
 Licensed under the [MIT License](LICENSE) — Copyright (c) 2024 wuzf, Copyright (c) 2026 mazongYY.

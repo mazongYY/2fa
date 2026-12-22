@@ -10,14 +10,12 @@ const GITHUB_REPO = 'mazongYY/2fa';
 // 检查结果缓存 24 小时，避免频繁请求 GitHub API（匿名限额 60 次/小时/IP）
 const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
-/** 简体中文使用 Wiki，英文打开根目录 README，其他语言使用 docs 下的译本。 */
+/** 简体中文使用 Wiki，英文及其他语言统一打开根目录英文 README（本仓库 README 仅维护中英双语）。 */
 export const DOCUMENTATION_LINKS = Object.freeze(
 	Object.fromEntries(
 		SUPPORTED_LANGUAGES.map((language) => [
 			language,
-			language === 'zh-CN'
-				? `https://github.com/${GITHUB_REPO}/wiki`
-				: `https://github.com/${GITHUB_REPO}/blob/main/${language === 'en' ? '' : `docs/${language}/`}README.md`,
+			language === 'zh-CN' ? `https://github.com/${GITHUB_REPO}/wiki` : `https://github.com/${GITHUB_REPO}/blob/main/README.md`,
 		]),
 	),
 );

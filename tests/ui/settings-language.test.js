@@ -259,7 +259,7 @@ describe('settings and installation language behavior', () => {
 		}
 	});
 
-	it('opens the wiki in Simplified Chinese and the README of the active language otherwise', () => {
+	it('opens the wiki in Simplified Chinese and the root English README otherwise', () => {
 		const h = harness();
 		const links = () => [...document.querySelectorAll('a[data-i18n="pageDocumentation"]')].map((link) => link.getAttribute('href'));
 		h.api.setLanguage('zh-CN');
@@ -270,9 +270,8 @@ describe('settings and installation language behavior', () => {
 		expect(links()).toEqual([english, english]);
 		expect(h.api.getAppAboutState().links.documentation).toBe(english);
 		h.api.setLanguage('ja');
-		const readme = 'https://github.com/mazongYY/2fa/blob/main/docs/ja/README.md';
-		expect(links()).toEqual([readme, readme]);
-		expect(h.api.getAppAboutState().links.documentation).toBe(readme);
+		expect(links()).toEqual([english, english]);
+		expect(h.api.getAppAboutState().links.documentation).toBe(english);
 	});
 
 	it('reports an up-to-date version once the check has run', async () => {

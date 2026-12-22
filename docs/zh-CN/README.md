@@ -1,38 +1,38 @@
 # 🔐 2FA
 
-在自己的 Cloudflare 账户中自托管 TOTP / HOTP / Steam Guard 两步验证器。本分支基于 **Apple Design** 设计规范全面重构了 Web 与浏览器扩展界面（Apple HIG 令牌、Liquid Glass 材质、流畅弹簧物理动效、WCAG AA 对比度），默认内置主题即为新设计的 Apple Design 配色。遵循 [MIT 协议](../../LICENSE)。
+在自己的 Cloudflare 账户中自托管 TOTP / HOTP / Steam Guard 两步验证器。本分支基于 **Apple Design** 设计规范全面重构了 Web 与浏览器扩展界面（Apple HIG 令牌、Liquid Glass 毛玻璃层次、流畅弹簧物理动效、WCAG AA 对比度），默认内置主题即为新设计的 Apple Design 配色。遵循 [MIT 协议](../../LICENSE)。
 
 <!-- README_LANGUAGE_NAV_START -->
 
-[English](../../README.md) · **[简体中文](README.md)** · [繁體中文](../zh-TW/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) ·
-[Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Italiano](../it/README.md) ·
-[Русский](../ru/README.md) · [Türkçe](../tr/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md)
+[English](../../README.md) · **[简体中文](README.md)**
 
 <!-- README_LANGUAGE_NAV_END -->
 
-**[一键部署](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [快速部署](#快速部署) · [主题系统](#主题系统与社区主题) · [参与贡献](#参与贡献)**
+**[一键部署](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [中文 Wiki（20 页完整手册）](https://github.com/mazongYY/2fa/wiki) · [快速部署](#快速部署) · [主题系统](#主题系统与社区主题) · [参与贡献](#参与贡献)**
 
 ![Version](https://img.shields.io/badge/version-2.1.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Cloudflare%20Workers-orange)
 
-## ✨ 本版本核心特性
+> 文档说明：本仓库 README 仅维护 **英文版** 与 **简体中文版**；完整的 20 页简体中文使用与开发手册请参阅 [GitHub Wiki](https://github.com/mazongYY/2fa/wiki)。
 
-- **Apple Design 默认主题**：内置默认亮/暗色板全面对齐 Apple HIG 规范（`#f2f2f7` / `#000000` 背景、`#0071ec` / `#0974df` 强调色、WCAG AA ≥ 4.5:1 对比度、`16px` 圆角、Liquid Glass 毛玻璃层次）。
-- **流畅物理动效与底部抽屉**：内置零依赖弹簧物理引擎（`src/ui/scripts/fluidMotion.js`），支持阻尼手势与移动端底部抽屉，自动尊重 `prefers-reduced-motion`。
-- **浏览器扩展视觉对齐**：同步重构扩展弹窗、设置页及共享控件样式，保持与 Web 端体验一致。
-- **可控的上游跟进策略**：已移除自动跟随上游同步任务（`fork-sync.yml`），上游 [`wuzf/2fa`](https://github.com/wuzf/2fa) 的修复与新功能经人工审查后按需合入。
-- **标准化协作规范**：启用 Issues 与 PR，提供 YAML Issue 表单、双语 PR 模板，并采用英文 Conventional Commits + Emoji 提交规范（详见 [`.github/COMMIT_CONVENTION.md`](../../.github/COMMIT_CONVENTION.md)）。
+## ✨ 核心亮点
+
+- **Apple Design 默认主题**：内置默认亮/暗色板对齐 Apple HIG 规范（`#f2f2f7` / `#000000` 背景、`#0071ec` / `#0974df` 强调色、`16px` 圆角、Liquid Glass 材质、WCAG AA ≥ 4.5:1 对比度），Web 端与扩展端视觉统一。
+- **流畅物理动效与响应式交互**：内置零依赖弹簧物理引擎（`src/ui/scripts/fluidMotion.js`），支持阻尼手势与移动端底部抽屉，自动尊重 `prefers-reduced-motion`。
+- **网站 Logo 扩充与自动发现**：内置高频品牌、国内云（阿里云/腾讯云/华为云）、自托管面板（1Panel/宝塔/青龙/哪吒/Portainer/Coolify/Proxmox/飞牛 NAS/OpenWrt/AdGuard/Immich/Jellyfin/Memos/Obsidian 等）及钱包交易所词典，支持中文连写前缀匹配；账户名含任意公网域名或 URL 时，自动通过 `/api/favicon/:domain` 安全解析目标站点 HTML `<link rel="apple-touch-icon">` / `<link rel="icon">`（严格拦截内网地址与 SVG，防 SSRF/XSS）。
+- **可控的上游维护策略**：已移除自动跟随上游定时同步（`fork-sync.yml`），上游 [`wuzf/2fa`](https://github.com/wuzf/2fa) 的修复与功能经人工审查后通过 Issue + PR 合入。
+- **先建 Issue 再提 PR 规范**：任何代码或文档变更均须先创建对应 Issue，并在独立分支发起 PR 关联该 Issue（详见 [`AGENTS.md`](../../AGENTS.md)）。
 
 ## 主要特性
 
 - **添加账号**：扫描二维码、粘贴截图或拖入图片，生成 TOTP 和 HOTP 验证码。
 - **Steam Guard**：支持 Steam 5 位令牌（30 秒周期、SHA1），支持直接添加或从 Watt Toolkit（Steam++）`.mpo` / `.mafile` 批量导入。
-- **浏览器扩展填码**：在授权网站通过浏览器扩展快速查看、复制和填充验证码。
+- **浏览器扩展填码**：支持 Chrome、Edge、Firefox，在授权网站快速查看、复制和填充验证码。
 - **移动端离线访问**：安装为 PWA 并在联网打开一次后支持离线查看验证码。
-- **导入导出**：兼容 Google Authenticator、Aegis、Ente Auth、2FAS、Bitwarden；支持 TXT、JSON、CSV、HTML 及加密备份导出。
+- **导入导出**：兼容 Google Authenticator、Aegis、Ente Auth、2FAS、Bitwarden；支持 TXT、JSON、CSV、HTML 及密码加密备份导出。
 - **自动远程备份**：支持 WebDAV、S3、OneDrive、Google Drive；配置 `ENCRYPTION_KEY` 后使用 AES-256-GCM 加密。
-- **15 种界面语言**：Web 端与扩展端均支持 15 种语言切换，跨语言 CSV/HTML 备份互通。
+- **15 种界面语言**：Web 端与扩展端界面仍保留 15 种语言切换（仓库 README 仅维护中英双语）。
 
 <a name="主题系统与社区主题"></a>
 
@@ -40,9 +40,9 @@
 
 **默认内置主题**即为重新设计的 **Apple Design** 主题（[`src/themes/builtins.js`](../../src/themes/builtins.js)）。
 
-如需更多社区主题，可在 **设置 → 外观与主题 → 主题 → 社区主题** 中浏览安装，官方主题目录指向原上游社区仓库以保持完整可用：
+如需更多社区主题，可在 **设置 → 外观与主题 → 主题 → 社区主题** 中浏览安装，官方主题目录指向原上游仓库保持完整可用：
 
-- 社区主题目录：[`wuzf/2fa-theme-mytheme`](https://github.com/wuzf/2fa-theme-mytheme)
+- 官方社区主题目录：[`wuzf/2fa-theme-mytheme`](https://github.com/wuzf/2fa-theme-mytheme)
 - 主题开发说明：[docs/THEMES.md](../THEMES.md)
 
 ## 🧩 浏览器扩展
@@ -86,7 +86,7 @@ openssl rand -base64 32
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
-在 **Cloudflare Dashboard → Worker → Settings → Variables and Secrets** 中添加 Secret `ENCRYPTION_KEY`，并提前在密码管理器中妥善保存原值。丢失该密钥将无法恢复已加密数据。
+在 **Cloudflare Dashboard → Worker → Settings → Variables and Secrets** 中添加 Secret `ENCRYPTION_KEY`，并提前妥善保存原值。丢失该密钥将无法恢复已加密数据。
 
 #### 版本更新（手动 Sync Upstream）
 
@@ -104,25 +104,27 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 ```bash
 npm ci
-npm run dev          # 本地 Worker 预览
-npm run lint         # ESLint 检查 (--max-warnings=0)
-npm run format:check # Prettier 格式检查
-npm run build        # 构建 Worker 产物
-npm test -- --run    # 运行单元测试
+npm run dev             # 本地 Worker 预览
+npm run lint            # ESLint 检查 (--max-warnings=0)
+npm run format:check    # Prettier 格式检查
+npm run build           # 构建 Worker 产物
+npm run build:extension # 构建 Chrome 与 Edge 扩展
+npm test -- --run       # 运行单元测试
 ```
 
-相关文档：[部署文档](../DEPLOYMENT.md) · [架构文档](../ARCHITECTURE.md) · [开发指南](../DEVELOPMENT.md) · [安全策略](../../.github/SECURITY.md)
+更多文档：[中文 Wiki](https://github.com/mazongYY/2fa/wiki) · [部署文档](../DEPLOYMENT.md) · [架构文档](../ARCHITECTURE.md) · [开发指南](../DEVELOPMENT.md) · [安全策略](../../.github/SECURITY.md)
 
 <a name="参与贡献"></a>
 
-## 🤝 参与贡献
+## 🤝 参与贡献（先建 Issue，再提 PR）
 
-欢迎通过 [`mazongYY/2fa`](https://github.com/mazongYY/2fa/issues) 提交 Issue 与 Pull Request：
+**任何对本仓库的修改都必须严格遵循 Issue → Branch → PR 流程**（详见 [`AGENTS.md`](../../AGENTS.md) 与 [贡献指南](../../.github/CONTRIBUTING.md)）：
 
-- 提交 Issue 请选择对应的 YAML 表单（Bug Report、Feature Request、Security / Ops）。
-- 提交 PR 请按双语模板填写摘要、关联 Issue、影响半径与验证清单。
-- 提交信息强制遵循 **英文 Conventional Commits + Emoji**（标题 ≤ 108 字符，禁止中文/CJK），详见 [`.github/COMMIT_CONVENTION.md`](../../.github/COMMIT_CONVENTION.md)。
-- 更多协作细节请参阅 [贡献指南](../../.github/CONTRIBUTING.md)。
+1. **先建 Issue**：通过 YAML 表单创建对应的 `Bug Report`、`Feature Request` 或 `Security / Ops` Issue。
+2. **创建独立分支**：使用 `feat/...`、`fix/...`、`docs/...`、`chore/...`、`refactor/...`，禁止直接向 `main` 推送日常改动。
+3. **发起 PR 并关联 Issue**：按双语 PR 模板填写摘要、中英 Release Notes、影响半径与验证清单，并包含 `Closes #N` / `Fixes #N` / `Resolves #N` / `Refs #N`。
+4. **提交规范**：PR 标题与提交信息遵循 **英文 Conventional Commits + Emoji**（标题 ≤ 108 字符，禁止中文/CJK），详见 [`.github/COMMIT_CONVENTION.md`](../../.github/COMMIT_CONVENTION.md)。
+5. **CI 门禁全绿**：`Web checks`（含 `commit-convention` 与 PR Issue 关联检查）和 `Extension checks` 全部通过后方可合并。
 
 ## 致谢与开源协议
 

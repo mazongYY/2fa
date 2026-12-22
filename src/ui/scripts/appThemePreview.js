@@ -139,11 +139,7 @@ export function createAppPreviewMockSdk({ config, call, report, now = Date.now, 
 					links: {
 						// This mock is serialized into an isolated frame. Keep it aligned with DOCUMENTATION_LINKS.
 						documentation:
-							config.language === 'zh-CN'
-								? 'https://github.com/mazongYY/2fa/wiki'
-								: config.language && config.language !== 'en'
-									? `https://github.com/mazongYY/2fa/blob/main/docs/${config.language}/README.md`
-									: 'https://github.com/mazongYY/2fa/blob/main/README.md',
+							config.language === 'zh-CN' ? 'https://github.com/mazongYY/2fa/wiki' : 'https://github.com/mazongYY/2fa/blob/main/README.md',
 						feedback: 'https://github.com/mazongYY/2fa/issues',
 						source: 'https://github.com/mazongYY/2fa',
 						releases: 'https://github.com/mazongYY/2fa/releases/latest',
