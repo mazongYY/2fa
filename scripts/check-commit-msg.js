@@ -52,7 +52,7 @@ export function validateCommitMessage(message) {
 		return {
 			valid: false,
 			header,
-			reason: 'Commit header does not match <type>(<scope>): [emoji] <subject>.',
+			reason: 'Commit header does not match <type>(<scope>)[!]: [emoji] <subject>.',
 		};
 	}
 	return { valid: true, header };
@@ -61,7 +61,7 @@ export function validateCommitMessage(message) {
 function printUsageError(reason) {
 	console.error(`Error: ${reason}`);
 	console.error('');
-	console.error(`Format: <type>(<scope>): <emoji> <subject>  (English only, header <= ${MAX_HEADER_LENGTH} chars)`);
+	console.error(`Format: <type>(<scope>)[!]: <emoji> <subject>  (English only, header <= ${MAX_HEADER_LENGTH} chars)`);
 	console.error(`Types:  ${ALLOWED_TYPES.join(', ')}`);
 	console.error('Docs:   .github/COMMIT_CONVENTION.md');
 	console.error('');
