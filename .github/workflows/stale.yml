@@ -1,0 +1,42 @@
+name: Stale Issues & PRs
+
+on:
+  schedule:
+    # Weekly check on Sunday 18:00 UTC (Monday 02:00 Asia/Shanghai)
+    - cron: '0 18 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stale:
+    name: Mark and close inactive items
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-issue-stale: 60
+          days-before-issue-close: 14
+          days-before-pr-stale: 30
+          days-before-pr-close: 14
+          stale-issue-label: stale
+          stale-pr-label: stale
+          exempt-issue-labels: 'security,pinned,enhancement,bug'
+          exempt-pr-labels: 'security,pinned,dependencies'
+          remove-stale-when-updated: true
+          stale-issue-message: >
+            This issue has been automatically marked as stale because it has not had recent activity.
+            It will be closed in 14 days if no further activity occurs. Thank you for your contribution.
+          stale-pr-message: >
+            This pull request has been automatically marked as stale because it has not had recent activity.
+            It will be closed in 14 days if no further activity occurs.
+          close-issue-message: >
+            This issue was closed due to inactivity. Feel free to reopen it or create a new issue if it is still relevant.
+          close-pr-message: >
+            This pull request was closed due to inactivity. Feel free to reopen it when ready to continue.
+          operations-per-run: 30
