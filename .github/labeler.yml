@@ -1,8 +1,11 @@
 ui:
-  - changed-files:
-      - any-glob-to-any-file:
-          - 'src/ui/**'
-          - '!src/ui/config/serviceLogos.js'
+  - all:
+      - changed-files:
+          - any-glob-to-any-file:
+              - 'src/ui/**'
+      - changed-files:
+          - all-globs-to-all-files:
+              - '!src/ui/config/serviceLogos.js'
 
 extension:
   - changed-files:
@@ -21,7 +24,7 @@ security:
   - changed-files:
       - any-glob-to-any-file:
           - 'src/utils/auth.js'
-          - 'src/utils/crypto.js'
+          - 'src/utils/encryption.js'
           - 'src/utils/security.js'
           - 'src/utils/rateLimit.js'
           - 'src/api/favicon.js'
