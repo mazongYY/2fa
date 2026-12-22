@@ -16,7 +16,7 @@
 
 ![桌面端默认主题与手机端 Cupertino 深色主题](../images/overview.webp)
 
-![Version](https://img.shields.io/badge/version-2.1.0-blue)
+![Version](https://img.shields.io/badge/version-2.1.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Cloudflare%20Workers-orange)
 
@@ -50,6 +50,8 @@
 请使用对应浏览器打开安装链接。安装后，在扩展设置中填写自己的 2FA 实例地址，并在同一浏览器中登录实例，即可查看、复制和填充 TOTP 验证码；自动填充按网站授权，可在首次填充时一并开启。Steam 账户会显示在「全部账户」中，可查看与复制 5 位 Steam Guard 验证码。扩展需配合已部署的本项目使用，界面支持上述 15 种语言。Firefox 桌面版与 Android 版均要求 153 及以上版本，并使用普通标签页；不支持桌面容器标签页和两端的隐私标签页。Firefox 附加组件商店自 1.2.0 版起支持 Android，尚未完成 Firefox Android 实机验证。Firefox Android 不提供扩展快捷键。Edge Android 已有用户实测可用。
 
 [安装与使用指南](../BROWSER_EXTENSION.md) · [Chrome / Edge 隐私政策](../../extension/PRIVACY.md) · [Firefox 隐私政策](../../extension/PRIVACY_FIREFOX.md)
+
+如果扩展对你有帮助，欢迎在 [Chrome 应用商店](https://chromewebstore.google.com/detail/lifeiloiefdlbohelpjajdbopeocalhl/reviews)、[Microsoft Edge 商店](https://microsoftedge.microsoft.com/addons/detail/kmchncmoddhdlbpfoejeahdjhieghklm) 或 [Firefox 附加组件商店](https://addons.mozilla.org/firefox/addon/2fa-%E9%AA%8C%E8%AF%81%E5%8A%A9%E6%89%8B/reviews/) 留下简短评分或评价，帮助更多自托管用户发现它。
 
 ## 📸 截图预览
 
@@ -159,21 +161,21 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 **兼容格式：**
 
-| 来源                    | 格式                                      |
-| ----------------------- | ----------------------------------------- |
-| 通用                    | `otpauth://` URI 文本（TXT）、CSV、HTML   |
-| Google Authenticator    | 迁移二维码（`otpauth-migration://`）      |
-| Aegis                   | JSON 导出文件                             |
-| 2FAS                    | `.2fas` 导出文件                          |
-| Bitwarden               | JSON、Authenticator CSV 导出文件          |
-| LastPass Authenticator  | JSON 导出文件                             |
-| andOTP                  | JSON 导出文件                             |
-| Ente Auth               | 导出文件                                  |
-| Watt Toolkit（Steam++） | `.mpo`（密码保护或旧版无密码）、`.mafile` |
+| 来源                    | 格式                                                                |
+| ----------------------- | ------------------------------------------------------------------- |
+| 通用                    | `otpauth://` URI 文本（TXT）、JSON、CSV、HTML（支持明文或密码加密） |
+| Google Authenticator    | 迁移二维码（`otpauth-migration://`）                                |
+| Aegis                   | JSON 导出文件                                                       |
+| 2FAS                    | `.2fas` 导出文件                                                    |
+| Bitwarden               | JSON、Authenticator CSV 导出文件                                    |
+| LastPass Authenticator  | JSON 导出文件                                                       |
+| andOTP                  | JSON 导出文件                                                       |
+| Ente Auth               | 导出文件                                                            |
+| Watt Toolkit（Steam++） | `.mpo`（密码保护或旧版无密码）、`.mafile`                           |
 
 ### 批量导出
 
-点击悬浮按钮 → **📤 批量导出**，支持 TXT、JSON、CSV、HTML 格式，以及生成 **Google Authenticator 迁移二维码**（可直接扫码导入）。
+点击悬浮按钮 → **📤 批量导出**，支持 TXT、JSON、CSV、HTML 及多种验证器应用格式，以及生成 **Google Authenticator 迁移二维码**（可直接扫码导入）。导出默认保持明文以便跨工具迁移；勾选顶部的可选密码加密开关（`AES-256-GCM + PBKDF2-SHA256`）即可对任意文件导出格式（含历史备份导出）加密保护，并可在批量导入中解密恢复或下载原文件。
 标准 TXT / JSON / CSV / HTML 导出在在线时优先使用统一后端格式；离线或请求体过大时会自动回退到本地兼容导出，继续保证 PWA 可用性。
 
 ### 备份与还原

@@ -10,6 +10,8 @@
 | Edge    | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/kmchncmoddhdlbpfoejeahdjhieghklm)                          |
 | Firefox | [Firefox 附加组件商店](https://addons.mozilla.org/zh-CN/firefox/addon/2fa-%E9%AA%8C%E8%AF%81%E5%8A%A9%E6%89%8B/)                      |
 
+如果这款扩展对你有帮助，欢迎在对应商店留下简短评分或评价：[Chrome 应用商店](https://chromewebstore.google.com/detail/lifeiloiefdlbohelpjajdbopeocalhl/reviews) · [Microsoft Edge 商店](https://microsoftedge.microsoft.com/addons/detail/kmchncmoddhdlbpfoejeahdjhieghklm) · [Firefox 附加组件商店](https://addons.mozilla.org/firefox/addon/2fa-%E9%AA%8C%E8%AF%81%E5%8A%A9%E6%89%8B/reviews/)。
+
 1. 使用对应浏览器打开商店页面，点击“添加至 Chrome”、“获取”或“添加到 Firefox”。桌面端可将扩展固定到工具栏；Android 从浏览器的扩展菜单打开。
 2. 在扩展设置中输入自己的 2FA 实例地址，点击“连接 2FA”，批准对该实例的访问权限。尚未部署实例时，请先阅读[部署指南](DEPLOYMENT.md)。
 3. 如提示登录，点击“去登录”，在同一浏览器的普通标签页中登录实例，再回到扩展设置完成连接。桌面 Firefox 请使用默认容器中的普通标签页。
@@ -145,7 +147,7 @@ Google 验证页面可根据明确显示的当前邮箱匹配账户；无法确�
 
 ## 版本与运行依赖
 
-扩展与主程序独立编号，不要求版本号相同。Chrome、Edge、Firefox 扩展版本均为 `1.4.0`，详见[本次扩展更新说明](releases/extension-v1.4.0.md)。使用扩展前需要部署本项目的 2FA 服务并添加账户；扩展版本可在设置页查看。
+扩展与主程序独立编号，不要求版本号相同。Chrome、Edge、Firefox 扩展版本均为 `1.4.1`，详见[本次扩展更新说明](releases/extension-v1.4.1.md)。使用扩展前需要部署本项目的 2FA 服务并添加账户；扩展版本可在设置页查看。
 
 ## 从 GitHub Release 手动安装
 

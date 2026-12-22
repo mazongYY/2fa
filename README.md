@@ -16,7 +16,7 @@ Demo password `2fa-Demo.` · Never enter real secrets on the demo site.
 
 ![Default desktop view and the dark Cupertino theme on mobile](docs/images/overview.webp)
 
-![Version](https://img.shields.io/badge/version-2.1.0-blue)
+![Version](https://img.shields.io/badge/version-2.1.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Cloudflare%20Workers-orange)
 
@@ -52,6 +52,8 @@ Install **2FA Authenticator Assistant** from the **[Chrome Web Store](https://ch
 Open the installation link in the corresponding browser. After installation, enter your self-hosted 2FA instance URL in the extension settings and sign in to that instance in the same browser to view, copy, and fill TOTP codes. Automatic filling requires permission for each website, which you can grant the first time you fill a code there. Steam accounts appear under "All accounts", where their 5-character Steam Guard codes can be viewed and copied. The extension requires a deployed instance of this project, and its interface supports the 15 languages listed above. Firefox desktop and Android require version 153 or later and normal tabs; desktop container tabs and private tabs on either platform are not supported. Firefox for Android is supported from version 1.2.0 in the add-on store, but has not yet been tested on a physical device. Firefox for Android does not provide extension keyboard shortcuts. A user has confirmed that the extension works in Edge for Android.
 
 Read the [installation guide](docs/BROWSER_EXTENSION.md) and privacy policies for [Chrome and Edge](extension/PRIVACY.md) and [Firefox](extension/PRIVACY_FIREFOX.md) in Simplified Chinese.
+
+If the extension saves you time, a short rating or review on the [Chrome Web Store](https://chromewebstore.google.com/detail/lifeiloiefdlbohelpjajdbopeocalhl/reviews), [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/kmchncmoddhdlbpfoejeahdjhieghklm), or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/2fa-%E9%AA%8C%E8%AF%81%E5%8A%A9%E6%89%8B/reviews/) helps others find it.
 
 ## 📸 Screenshots
 
@@ -157,23 +159,23 @@ Choose **+ → Batch Import** and upload a file or paste the exported text.
 
 **Compatible Formats:**
 
-| Source                 | Format                                                      |
-| ---------------------- | ----------------------------------------------------------- |
-| Universal              | `otpauth://` URI text (TXT), CSV, HTML                      |
-| Google Authenticator   | Migration QR code (`otpauth-migration://`)                  |
-| Aegis                  | JSON export file                                            |
-| 2FAS                   | `.2fas` export file                                         |
-| Bitwarden              | JSON or Authenticator CSV export                            |
-| LastPass Authenticator | JSON export file                                            |
-| andOTP                 | JSON export file                                            |
-| Ente Auth              | Export file                                                 |
-| Watt Toolkit (Steam++) | `.mpo` (password-protected or older unprotected), `.mafile` |
+| Source                 | Format                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| Universal              | `otpauth://` URI text (TXT), JSON, CSV, HTML (plaintext or password-encrypted) |
+| Google Authenticator   | Migration QR code (`otpauth-migration://`)                                     |
+| Aegis                  | JSON export file                                                               |
+| 2FAS                   | `.2fas` export file                                                            |
+| Bitwarden              | JSON or Authenticator CSV export                                               |
+| LastPass Authenticator | JSON export file                                                               |
+| andOTP                 | JSON export file                                                               |
+| Ente Auth              | Export file                                                                    |
+| Watt Toolkit (Steam++) | `.mpo` (password-protected or older unprotected), `.mafile`                    |
 
 <a name="bulk-export"></a>
 
 ### Batch Export
 
-Choose **+ → Batch Export** to save a TXT, JSON, CSV or HTML file, or generate a migration QR code that Google Authenticator can scan.
+Choose **+ → Batch Export** to save a TXT, JSON, CSV, HTML or third-party authenticator file, or generate a migration QR code that Google Authenticator can scan. Exports stay plaintext by default for easy migration; enable the optional password encryption checkbox (`AES-256-GCM + PBKDF2-SHA256`) to protect any exported file (including backup exports) and decrypt or download the original file on import.
 Standard TXT / JSON / CSV / HTML exports prefer the unified backend format while online, and automatically fall back to a compatible local export when offline or when the request body is too large.
 
 ### Backup & Restore
