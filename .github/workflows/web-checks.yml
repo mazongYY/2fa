@@ -62,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/check-commit-msg.js --message "$PR_TITLE"
-          if ! printf '%s\n' "$PR_BODY" | grep -Eiq '(closes|fixes|resolves|refs)[[:space:]]+#[0-9]+'; then
+          if ! grep -Ei '(^|[^[:alnum:]_])(closes|fixes|resolves|refs)[[:space:]]+#[0-9]+' <<< "$PR_BODY" >/dev/null; then
             echo "::error::Pull request body must link a corresponding Issue (e.g. 'Closes #12' or 'Refs #12'). See AGENTS.md."
             exit 1
           fi
