@@ -333,7 +333,7 @@ select {
 	border-radius: 10px;
 	background: var(--colorNeutralFill);
 	color: var(--colorNeutralForeground1);
-	transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+	transition: border-color 0.16s ease;
 }
 
 input::placeholder {
