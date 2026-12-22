@@ -2,9 +2,7 @@
 
 Tự lưu trữ ứng dụng xác thực trên Cloudflare Workers. Tự động điền mã trong trình duyệt và xem mã trên điện thoại ngay cả khi ngoại tuyến.
 
-**[Triển khai một lần nhấp](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [Dùng thử](https://2fa-dev.wzf.workers.dev) · [Hướng dẫn](#guide) · [Trải nghiệm giao diện trực tuyến](https://2fa-themes.pages.dev/)**
-
-Mật khẩu dùng thử `2fa-Demo.` · Không nhập khóa bí mật thật trên trang dùng thử.
+**[Triển khai một lần nhấp](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [Hướng dẫn](#guide) · [Trải nghiệm giao diện trực tuyến](https://2fa-themes.pages.dev/)**
 
 ![Giao diện mặc định trên máy tính và giao diện Cupertino tối trên điện thoại](../images/overview.webp)
 
@@ -24,15 +22,15 @@ Mật khẩu dùng thử `2fa-Demo.` · Không nhập khóa bí mật thật tr�
 
 ## Giao diện
 
-|                                           [Cupertino](https://github.com/mazongYY/2fa-theme-cupertino)                                            |                                          [Linear Slate](https://github.com/mazongYY/2fa-theme-linear)                                          |                                             [Glassmorphism](https://github.com/mazongYY/2fa-theme-glassmorphism)                                              |
-| :-----------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| [![Cupertino](https://raw.githubusercontent.com/mazongYY/2fa-theme-cupertino/main/preview.webp)](https://2fa-themes.pages.dev/#cupertino-for-2fa) | [![Linear Slate](https://raw.githubusercontent.com/mazongYY/2fa-theme-linear/main/preview.webp)](https://2fa-themes.pages.dev/#linear-for-2fa) | [![Glassmorphism](https://raw.githubusercontent.com/mazongYY/2fa-theme-glassmorphism/main/preview.webp)](https://2fa-themes.pages.dev/#glassmorphism-for-2fa) |
+|                                           [Cupertino](https://github.com/wuzf/2fa-theme-cupertino)                                            |                                          [Linear Slate](https://github.com/wuzf/2fa-theme-linear)                                          |                                             [Glassmorphism](https://github.com/wuzf/2fa-theme-glassmorphism)                                              |
+| :-------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| [![Cupertino](https://raw.githubusercontent.com/wuzf/2fa-theme-cupertino/main/preview.webp)](https://2fa-themes.pages.dev/#cupertino-for-2fa) | [![Linear Slate](https://raw.githubusercontent.com/wuzf/2fa-theme-linear/main/preview.webp)](https://2fa-themes.pages.dev/#linear-for-2fa) | [![Glassmorphism](https://raw.githubusercontent.com/wuzf/2fa-theme-glassmorphism/main/preview.webp)](https://2fa-themes.pages.dev/#glassmorphism-for-2fa) |
 
-|                                         [Pixel](https://github.com/mazongYY/2fa-theme-pixel)                                          |                                           [Neon Vault](https://github.com/mazongYY/2fa-theme-cyberpunk)                                            |                                          [Sketch](https://github.com/mazongYY/2fa-theme-sketch)                                          |
-| :-----------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------: |
-| [![Pixel](https://raw.githubusercontent.com/mazongYY/2fa-theme-pixel/main/preview.webp)](https://2fa-themes.pages.dev/#pixel-for-2fa) | [![Neon Vault](https://raw.githubusercontent.com/mazongYY/2fa-theme-cyberpunk/main/preview.webp)](https://2fa-themes.pages.dev/#cyberpunk-for-2fa) | [![Sketch](https://raw.githubusercontent.com/mazongYY/2fa-theme-sketch/main/preview.webp)](https://2fa-themes.pages.dev/#sketch-for-2fa) |
+|                                         [Pixel](https://github.com/wuzf/2fa-theme-pixel)                                          |                                           [Neon Vault](https://github.com/wuzf/2fa-theme-cyberpunk)                                            |                                          [Sketch](https://github.com/wuzf/2fa-theme-sketch)                                          |
+| :-------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------: |
+| [![Pixel](https://raw.githubusercontent.com/wuzf/2fa-theme-pixel/main/preview.webp)](https://2fa-themes.pages.dev/#pixel-for-2fa) | [![Neon Vault](https://raw.githubusercontent.com/wuzf/2fa-theme-cyberpunk/main/preview.webp)](https://2fa-themes.pages.dev/#cyberpunk-for-2fa) | [![Sketch](https://raw.githubusercontent.com/wuzf/2fa-theme-sketch/main/preview.webp)](https://2fa-themes.pages.dev/#sketch-for-2fa) |
 
-Đây chỉ là một vài chủ đề cộng đồng; xem tất cả trong [danh mục chủ đề cộng đồng](https://github.com/mazongYY/2fa-theme-mytheme).
+Đây chỉ là một vài chủ đề cộng đồng; xem tất cả trong [danh mục chủ đề cộng đồng](https://github.com/wuzf/2fa-theme-mytheme).
 
 ## Tính năng chính
 
@@ -215,7 +213,7 @@ Nhấp nút nổi → **⚙️ Cài đặt → Giao diện và chủ đề**:
 
 - **Đổi chủ đề** — Chọn chủ đề mặc định chính thức hoặc chủ đề cộng đồng, xem trước ở bên phải, rồi nhấp **Áp dụng giao diện** để sử dụng
 - **Nhập chủ đề** — Cài tệp ZIP chủ đề do bạn tự làm, hoặc thêm danh mục chủ đề của riêng bạn
-- **Tạo chủ đề** — Dùng v1 để chỉ thay đổi màu sắc và bố cục (không cần JavaScript); dùng v2 để tự thiết kế toàn bộ giao diện, bắt đầu từ [mẫu chủ đề](https://github.com/mazongYY/2fa-theme-template). Xem [Chủ đề tùy chỉnh](../THEMES.md) (hiện bằng tiếng Trung)
+- **Tạo chủ đề** — Dùng v1 để chỉ thay đổi màu sắc và bố cục (không cần JavaScript); dùng v2 để tự thiết kế toàn bộ giao diện, bắt đầu từ [mẫu chủ đề](https://github.com/wuzf/2fa-theme-template). Xem [Chủ đề tùy chỉnh](../THEMES.md) (hiện bằng tiếng Trung)
 
 Nếu chủ đề khiến trang không thể sử dụng được, hãy mở `https://tên-miền-của-bạn/?safeMode=1` để tạm thời tắt chủ đề.
 

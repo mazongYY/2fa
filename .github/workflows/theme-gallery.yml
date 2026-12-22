@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'mazongYY/2fa' && github.ref == 'refs/heads/main'
+    if: github.repository == 'wuzf/2fa' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -46,7 +46,7 @@ jobs:
       - run: node node_modules/vitest/vitest.mjs run tests/scripts/theme-gallery.test.js
       - uses: actions/checkout@v7
         with:
-          repository: mazongYY/2fa-theme-mytheme
+          repository: wuzf/2fa-theme-mytheme
           ref: main
           path: catalog
           persist-credentials: false

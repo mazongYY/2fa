@@ -39,19 +39,20 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$EVENT_NAME" = "pull_request" ]; then
-            RANGE="${PR_BASE}..${PR_HEAD}"
-          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then
-            RANGE="${PUSH_BEFORE}..${PUSH_AFTER}"
+            range_args=("${PR_BASE}..${PR_HEAD}")
+          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+            range_args=("${PUSH_BEFORE}..${PUSH_AFTER}")
           else
-            RANGE="-n 1 ${PUSH_AFTER}"
+            range_args=(-n 1 "${PUSH_AFTER}")
           fi
+          subjects="$(git log --no-merges --format=%s "${range_args[@]}")"
           while IFS= read -r subject; do
             [ -z "$subject" ] && continue
             case "$subject" in
               Merge\ *) continue ;;
             esac
             node scripts/check-commit-msg.js --message "$subject"
-          done < <(git log --no-merges --format=%s $RANGE)
+          done <<< "$subjects"
 
   offline-queue-e2e:
     runs-on: ubuntu-latest

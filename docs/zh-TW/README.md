@@ -2,9 +2,7 @@
 
 在自己的 Cloudflare Workers 上架設兩步驟驗證器。電腦上用瀏覽器擴充功能自動填入驗證碼，手機離線也能查看驗證碼。
 
-**[一鍵部署](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [線上體驗](https://2fa-dev.wzf.workers.dev) · [使用指南](#guide) · [線上體驗主題](https://2fa-themes.pages.dev/)**
-
-示範密碼 `2fa-Demo.` · 請勿在示範網站輸入真實金鑰。
+**[一鍵部署](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [使用指南](#guide) · [線上體驗主題](https://2fa-themes.pages.dev/)**
 
 ![桌面版預設主題與手機版 Cupertino 深色主題](../images/overview.webp)
 
@@ -24,15 +22,15 @@
 
 ## 主題預覽
 
-|                                           [Cupertino](https://github.com/mazongYY/2fa-theme-cupertino)                                            |                                          [Linear Slate](https://github.com/mazongYY/2fa-theme-linear)                                          |                                             [Glassmorphism](https://github.com/mazongYY/2fa-theme-glassmorphism)                                              |
-| :-----------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| [![Cupertino](https://raw.githubusercontent.com/mazongYY/2fa-theme-cupertino/main/preview.webp)](https://2fa-themes.pages.dev/#cupertino-for-2fa) | [![Linear Slate](https://raw.githubusercontent.com/mazongYY/2fa-theme-linear/main/preview.webp)](https://2fa-themes.pages.dev/#linear-for-2fa) | [![Glassmorphism](https://raw.githubusercontent.com/mazongYY/2fa-theme-glassmorphism/main/preview.webp)](https://2fa-themes.pages.dev/#glassmorphism-for-2fa) |
+|                                           [Cupertino](https://github.com/wuzf/2fa-theme-cupertino)                                            |                                          [Linear Slate](https://github.com/wuzf/2fa-theme-linear)                                          |                                             [Glassmorphism](https://github.com/wuzf/2fa-theme-glassmorphism)                                              |
+| :-------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| [![Cupertino](https://raw.githubusercontent.com/wuzf/2fa-theme-cupertino/main/preview.webp)](https://2fa-themes.pages.dev/#cupertino-for-2fa) | [![Linear Slate](https://raw.githubusercontent.com/wuzf/2fa-theme-linear/main/preview.webp)](https://2fa-themes.pages.dev/#linear-for-2fa) | [![Glassmorphism](https://raw.githubusercontent.com/wuzf/2fa-theme-glassmorphism/main/preview.webp)](https://2fa-themes.pages.dev/#glassmorphism-for-2fa) |
 
-|                                         [Pixel](https://github.com/mazongYY/2fa-theme-pixel)                                          |                                           [Neon Vault](https://github.com/mazongYY/2fa-theme-cyberpunk)                                            |                                          [Sketch](https://github.com/mazongYY/2fa-theme-sketch)                                          |
-| :-----------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------: |
-| [![Pixel](https://raw.githubusercontent.com/mazongYY/2fa-theme-pixel/main/preview.webp)](https://2fa-themes.pages.dev/#pixel-for-2fa) | [![Neon Vault](https://raw.githubusercontent.com/mazongYY/2fa-theme-cyberpunk/main/preview.webp)](https://2fa-themes.pages.dev/#cyberpunk-for-2fa) | [![Sketch](https://raw.githubusercontent.com/mazongYY/2fa-theme-sketch/main/preview.webp)](https://2fa-themes.pages.dev/#sketch-for-2fa) |
+|                                         [Pixel](https://github.com/wuzf/2fa-theme-pixel)                                          |                                           [Neon Vault](https://github.com/wuzf/2fa-theme-cyberpunk)                                            |                                          [Sketch](https://github.com/wuzf/2fa-theme-sketch)                                          |
+| :-------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------: |
+| [![Pixel](https://raw.githubusercontent.com/wuzf/2fa-theme-pixel/main/preview.webp)](https://2fa-themes.pages.dev/#pixel-for-2fa) | [![Neon Vault](https://raw.githubusercontent.com/wuzf/2fa-theme-cyberpunk/main/preview.webp)](https://2fa-themes.pages.dev/#cyberpunk-for-2fa) | [![Sketch](https://raw.githubusercontent.com/wuzf/2fa-theme-sketch/main/preview.webp)](https://2fa-themes.pages.dev/#sketch-for-2fa) |
 
-以上是部分社群主題，全部主題見 [社群主題目錄](https://github.com/mazongYY/2fa-theme-mytheme)。
+以上是部分社群主題，全部主題見 [社群主題目錄](https://github.com/wuzf/2fa-theme-mytheme)。
 
 ## 主要特色
 
@@ -182,7 +180,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 - **更換主題** — 選擇官方預設主題或社群主題，在右側預覽，點選 **套用外觀** 後生效
 - **匯入主題** — 安裝自己做好的主題 ZIP，或新增自己的主題目錄
-- **製作主題** — 只換配色和版面用 v1（不寫 JavaScript）；自行設計整個介面用 v2，從 [主題範本](https://github.com/mazongYY/2fa-theme-template) 開始。詳見 [自訂主題](../THEMES.md) 與 [主題 SDK](../THEME_APP_SDK.md)（簡體中文）
+- **製作主題** — 只換配色和版面用 v1（不寫 JavaScript）；自行設計整個介面用 v2，從 [主題範本](https://github.com/wuzf/2fa-theme-template) 開始。詳見 [自訂主題](../THEMES.md) 與 [主題 SDK](../THEME_APP_SDK.md)（簡體中文）
 
 主題導致頁面無法操作時，造訪 `https://你的網域/?safeMode=1` 暫時停用主題。
 

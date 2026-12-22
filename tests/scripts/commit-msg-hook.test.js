@@ -36,6 +36,7 @@ describe('commit-msg convention validator', () => {
 		'refactor(ui): ♻️ rebuild web and extension UI with Apple Design\n\nLonger explanation in the body.\n',
 		`docs: ${'a'.repeat(MAX_HEADER_LENGTH - 'docs: '.length)}\n`,
 		'security(auth): 🔒 enforce strict origin check\n',
+		'feat(api)!: ✨ drop legacy endpoint\n',
 	])('accepts %j', (message) => {
 		expect(validateCommitMessage(message).valid).toBe(true);
 		expect(checkCli(message)).toBe(0);

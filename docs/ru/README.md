@@ -2,9 +2,7 @@
 
 Разверните собственный аутентификатор на Cloudflare Workers. Заполняйте коды в браузере автоматически и просматривайте их на телефоне без интернета.
 
-**[Развернуть в один клик](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [Демо](https://2fa-dev.wzf.workers.dev) · [Руководство](#guide) · [Попробовать темы онлайн](https://2fa-themes.pages.dev/)**
-
-Пароль для демо `2fa-Demo.` · Не вводите настоящие секретные ключи на демосайте.
+**[Развернуть в один клик](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [Руководство](#guide) · [Попробовать темы онлайн](https://2fa-themes.pages.dev/)**
 
 ![Стандартная тема на компьютере и тёмная тема Cupertino на телефоне](../images/overview.webp)
 
@@ -24,15 +22,15 @@
 
 ## Темы
 
-|                                           [Cupertino](https://github.com/mazongYY/2fa-theme-cupertino)                                            |                                          [Linear Slate](https://github.com/mazongYY/2fa-theme-linear)                                          |                                             [Glassmorphism](https://github.com/mazongYY/2fa-theme-glassmorphism)                                              |
-| :-----------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| [![Cupertino](https://raw.githubusercontent.com/mazongYY/2fa-theme-cupertino/main/preview.webp)](https://2fa-themes.pages.dev/#cupertino-for-2fa) | [![Linear Slate](https://raw.githubusercontent.com/mazongYY/2fa-theme-linear/main/preview.webp)](https://2fa-themes.pages.dev/#linear-for-2fa) | [![Glassmorphism](https://raw.githubusercontent.com/mazongYY/2fa-theme-glassmorphism/main/preview.webp)](https://2fa-themes.pages.dev/#glassmorphism-for-2fa) |
+|                                           [Cupertino](https://github.com/wuzf/2fa-theme-cupertino)                                            |                                          [Linear Slate](https://github.com/wuzf/2fa-theme-linear)                                          |                                             [Glassmorphism](https://github.com/wuzf/2fa-theme-glassmorphism)                                              |
+| :-------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| [![Cupertino](https://raw.githubusercontent.com/wuzf/2fa-theme-cupertino/main/preview.webp)](https://2fa-themes.pages.dev/#cupertino-for-2fa) | [![Linear Slate](https://raw.githubusercontent.com/wuzf/2fa-theme-linear/main/preview.webp)](https://2fa-themes.pages.dev/#linear-for-2fa) | [![Glassmorphism](https://raw.githubusercontent.com/wuzf/2fa-theme-glassmorphism/main/preview.webp)](https://2fa-themes.pages.dev/#glassmorphism-for-2fa) |
 
-|                                         [Pixel](https://github.com/mazongYY/2fa-theme-pixel)                                          |                                           [Neon Vault](https://github.com/mazongYY/2fa-theme-cyberpunk)                                            |                                          [Sketch](https://github.com/mazongYY/2fa-theme-sketch)                                          |
-| :-----------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------: |
-| [![Pixel](https://raw.githubusercontent.com/mazongYY/2fa-theme-pixel/main/preview.webp)](https://2fa-themes.pages.dev/#pixel-for-2fa) | [![Neon Vault](https://raw.githubusercontent.com/mazongYY/2fa-theme-cyberpunk/main/preview.webp)](https://2fa-themes.pages.dev/#cyberpunk-for-2fa) | [![Sketch](https://raw.githubusercontent.com/mazongYY/2fa-theme-sketch/main/preview.webp)](https://2fa-themes.pages.dev/#sketch-for-2fa) |
+|                                         [Pixel](https://github.com/wuzf/2fa-theme-pixel)                                          |                                           [Neon Vault](https://github.com/wuzf/2fa-theme-cyberpunk)                                            |                                          [Sketch](https://github.com/wuzf/2fa-theme-sketch)                                          |
+| :-------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------: |
+| [![Pixel](https://raw.githubusercontent.com/wuzf/2fa-theme-pixel/main/preview.webp)](https://2fa-themes.pages.dev/#pixel-for-2fa) | [![Neon Vault](https://raw.githubusercontent.com/wuzf/2fa-theme-cyberpunk/main/preview.webp)](https://2fa-themes.pages.dev/#cyberpunk-for-2fa) | [![Sketch](https://raw.githubusercontent.com/wuzf/2fa-theme-sketch/main/preview.webp)](https://2fa-themes.pages.dev/#sketch-for-2fa) |
 
-Это лишь некоторые темы сообщества; все темы — в [каталоге тем сообщества](https://github.com/mazongYY/2fa-theme-mytheme).
+Это лишь некоторые темы сообщества; все темы — в [каталоге тем сообщества](https://github.com/wuzf/2fa-theme-mytheme).
 
 ## Основные возможности
 
@@ -215,7 +213,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 - **Сменить тему** — Выбор официальной темы по умолчанию или темы сообщества, предварительный просмотр справа и применение кнопкой **Применить оформление**
 - **Импортировать тему** — Установка собственной темы из архива ZIP или добавление своего каталога тем
-- **Создать тему** — v1 меняет только цвета и макет (без JavaScript), v2 позволяет самостоятельно спроектировать весь интерфейс на основе [шаблона темы](https://github.com/mazongYY/2fa-theme-template). Подробнее: [Пользовательские темы](../THEMES.md) (пока на китайском языке)
+- **Создать тему** — v1 меняет только цвета и макет (без JavaScript), v2 позволяет самостоятельно спроектировать весь интерфейс на основе [шаблона темы](https://github.com/wuzf/2fa-theme-template). Подробнее: [Пользовательские темы](../THEMES.md) (пока на китайском языке)
 
 Если из-за темы страницей невозможно пользоваться, откройте `https://ваш-домен/?safeMode=1`, чтобы временно отключить темы.
 

@@ -22,7 +22,7 @@ export const ALLOWED_TYPES = [
 
 const CJK_PATTERN = /[\u3400-\u9FFF\uF900-\uFAFF\u3000-\u303F\uFF00-\uFFEF]/;
 const HEADER_PATTERN = new RegExp(
-	`^(${ALLOWED_TYPES.join('|')})(\\([a-z0-9._/-]+\\))?: (?:\\p{Extended_Pictographic}(?:\\uFE0F|\\u200D\\p{Extended_Pictographic})*\\s+)?\\S.*$`,
+	`^(${ALLOWED_TYPES.join('|')})(\\([a-z0-9._/-]+\\))?!?: (?:\\p{Extended_Pictographic}(?:\\uFE0F|\\u200D\\p{Extended_Pictographic})*\\s+)?\\S.*$`,
 	'u',
 );
 
