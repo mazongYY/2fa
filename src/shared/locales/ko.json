@@ -1700,7 +1700,7 @@
 	"Offline: this resource is unavailable": "오프라인: 이 리소스를 사용할 수 없습니다.",
 	"You have a new notification": "새로운 알림이 왔습니다",
 	"Unable to process this request. Check that you are logged in and retry.": "이 요청을 처리할 수 없습니다. 로그인했는지 확인하고 다시 시도하세요.",
-	"Companion to github.com/mazongYY/2fa. Deploy your 2FA instance to view, copy and autofill two-factor authentication codes.": "github.com/mazongYY/2fa용 확장. 직접 배포한 2FA 인스턴스에 연결해 2단계 인증 코드를 보고 복사하거나 자동 입력하세요.",
+	"Companion to github.com/mazongYY/2fa. Deploy your 2FA instance to view, copy and autofill two-factor authentication codes.": "github.com/mazongYY/2fa용 확장. 2FA 인스턴스를 배포해 2단계 인증 코드를 보고 복사하거나 자동 입력할 수 있습니다.",
 	"Fill the verification code for the account linked to this website": "이 웹사이트에 연결된 계정의 인증 코드 입력",
 	"Discard unsaved changes?": "저장하지 않은 변경 사항을 버릴까요?",
 	"You have unsaved changes. Closing will discard them.": "저장하지 않은 변경 사항이 있습니다. 닫으면 변경 사항이 사라집니다.",

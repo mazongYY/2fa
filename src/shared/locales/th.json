@@ -1700,7 +1700,7 @@
 	"Offline: this resource is unavailable": "ออฟไลน์: ทรัพยากรนี้ไม่พร้อมใช้งาน",
 	"You have a new notification": "คุณมีการแจ้งเตือนใหม่",
 	"Unable to process this request. Check that you are logged in and retry.": "ไม่สามารถดำเนินการตามคำขอนี้ได้ ตรวจสอบว่าคุณเข้าสู่ระบบแล้วลองอีกครั้ง",
-	"Companion to github.com/mazongYY/2fa. Deploy your 2FA instance to view, copy and autofill two-factor authentication codes.": "ส่วนเสริม github.com/mazongYY/2fa เชื่อมต่อ 2FA ที่ติดตั้งเองเพื่อดู คัดลอก และกรอกรหัสยืนยันอัตโนมัติ",
+	"Companion to github.com/mazongYY/2fa. Deploy your 2FA instance to view, copy and autofill two-factor authentication codes.": "ส่วนเสริม github.com/mazongYY/2fa ติดตั้งอินสแตนซ์ 2FA ของคุณเพื่อดู คัดลอก และกรอกรหัสอัตโนมัติ",
 	"Fill the verification code for the account linked to this website": "กรอกรหัสยืนยันของบัญชีที่เชื่อมโยงกับเว็บไซต์นี้",
 	"Discard unsaved changes?": "ละทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกหรือไม่?",
 	"You have unsaved changes. Closing will discard them.": "มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก หากปิด การเปลี่ยนแปลงเหล่านี้จะหายไป",
