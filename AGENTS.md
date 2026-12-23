@@ -6,7 +6,7 @@ These rules apply to all changes inside `2fa/` and take precedence over parent w
 
 1. **Issue First**: Before modifying any code, styles, docs, tests, workflows, or config in this repository, create or confirm an existing GitHub Issue using `.github/ISSUE_TEMPLATE/` (`bug-report.yml`, `feature-request.yml`, or `security-ops.yml`).
 2. **Branch & PR Required**: Make all changes on a dedicated branch (`feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`, `refactor/<topic>`) and submit a Pull Request using `.github/pull_request_template.md`.
-3. **Explicit Issue Link**: Every non-bot PR description MUST link its corresponding Issue using one of `Closes #N`, `Fixes #N`, `Resolves #N`, or `Refs #N` (enforced by `.github/workflows/web-checks.yml`).
+3. **Strict 1:1 PR-to-Issue Mapping (`1 PR ↔ 1 Issue`)**: Every PR MUST correspond to one dedicated Issue (`Closes #N`, `Fixes #N`, `Resolves #N`, or `Refs #N`; enforced for non-bot PRs by `.github/workflows/web-checks.yml`). Do not bundle multiple unrelated PRs or separate Dependabot PRs into a single Issue/PR; before merging an accepted Dependabot PR, open a dedicated 1:1 Issue and link `Closes #N` in that PR's description.
 4. **No Direct Pushes to `main`**: Do not push routine changes directly to `main` unless the repository owner explicitly authorizes an emergency or bootstrap exception.
 
 ## Commit & PR Title Convention
