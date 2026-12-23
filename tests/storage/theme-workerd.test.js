@@ -1,6 +1,6 @@
 import { beforeAll, afterAll, describe, expect, it } from 'vitest';
 import { build } from 'esbuild';
-import { Miniflare } from 'miniflare';
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 import { zipSync } from 'fflate';
 import { appThemeFixture, appPng } from '../helpers/app-theme.js';
 
@@ -80,13 +80,15 @@ export default {fetch(request,env) {
 		write: false,
 		target: 'es2022',
 	});
-	runtime = new Miniflare({
-		modules: true,
-		script: bundle.outputFiles[0].text,
-		compatibilityDate: '2025-10-01',
-		durableObjects: { SECRETS_STORE: { className: 'SecretsStore', useSQLite: true } },
-		kvNamespaces: ['SECRETS_KV'],
-	});
+	runtime = new Miniflare(
+		convertV4MiniflareOptions({
+			modules: true,
+			script: bundle.outputFiles[0].text,
+			compatibilityDate: '2025-10-01',
+			durableObjects: { SECRETS_STORE: { className: 'SecretsStore', useSQLite: true } },
+			kvNamespaces: ['SECRETS_KV'],
+		}),
+	);
 	await runtime.ready;
 	await (await runtime.getKVNamespace('SECRETS_KV')).put('user_password', 'preview-owner-fixture');
 }, 60000);
