@@ -1700,7 +1700,7 @@
 	"Offline: this resource is unavailable": "Sin conexión: este recurso no está disponible",
 	"You have a new notification": "Tienes una nueva notificación",
 	"Unable to process this request. Check that you are logged in and retry.": "No se puede procesar esta solicitud. Comprueba que has iniciado sesión y vuelve a intentarlo.",
-	"Companion to github.com/mazongYY/2fa. Deploy a 2FA instance, then connect to view, copy and autofill two-factor authentication codes.": "Para github.com/mazongYY/2fa: despliega tu instancia y conéctala para ver, copiar y autocompletar códigos 2FA.",
+	"Companion to github.com/mazongYY/2fa. Deploy your 2FA instance to view, copy and autofill two-factor authentication codes.": "Para github.com/mazongYY/2fa: despliega tu instancia y conéctala para ver, copiar y autocompletar códigos 2FA.",
 	"Fill the verification code for the account linked to this website": "Complete el código de verificación de la cuenta vinculada a este sitio web",
 	"Discard unsaved changes?": "¿Descartar los cambios sin guardar?",
 	"You have unsaved changes. Closing will discard them.": "Hay cambios sin guardar. Se descartarán al cerrar.",
