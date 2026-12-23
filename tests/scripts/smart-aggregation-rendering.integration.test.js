@@ -297,7 +297,9 @@ describe('smart aggregation rendering integration', () => {
 		expect(api.getServiceLogo('minimax.chat')).toBe('/api/favicon/minimax.io');
 		expect(api.getServiceLogo('www.qqmail.com')).toBe('/api/favicon/mail.qq.com');
 		expect(api.getServiceLogo('baidubce.com')).toBe('/api/favicon/cloud.baidu.com');
-		for (const label of ['tenant.eu.org', 'Gemini@example.com', 'name@gemini.google.com', 'https://user@www.eu.org', 'Cursor Labs']) {
+		expect(api.getServiceLogo('tenant.eu.org')).toBe('/api/favicon/tenant.eu.org');
+		expect(api.getServiceLogo('Cursor Labs')).toBe('/api/favicon/cursor.com');
+		for (const label of ['Gemini@example.com', 'name@gemini.google.com', 'https://user@www.eu.org']) {
 			expect(api.getServiceLogo(label)).toBeNull();
 		}
 	});

@@ -1700,7 +1700,7 @@
 	"Offline: this resource is unavailable": "Ngoại tuyến: tài nguyên này không khả dụng",
 	"You have a new notification": "Bạn có thông báo mới",
 	"Unable to process this request. Check that you are logged in and retry.": "Không thể xử lý yêu cầu này. Kiểm tra xem bạn đã đăng nhập chưa và thử lại.",
-	"Companion to github.com/mazongYY/2fa. Deploy a 2FA instance, then connect to view, copy and autofill two-factor authentication codes.": "Dành cho github.com/mazongYY/2fa. Kết nối máy chủ 2FA tự triển khai để xem, sao chép và tự động điền mã xác thực.",
+	"Companion to github.com/mazongYY/2fa. Deploy your 2FA instance to view, copy and autofill two-factor authentication codes.": "Dành cho github.com/mazongYY/2fa. Kết nối máy chủ 2FA tự triển khai để xem, sao chép và tự động điền mã xác thực.",
 	"Fill the verification code for the account linked to this website": "Điền mã xác minh của tài khoản liên kết với trang web này",
 	"Discard unsaved changes?": "Bỏ các thay đổi chưa lưu?",
 	"You have unsaved changes. Closing will discard them.": "Bạn có các thay đổi chưa lưu. Đóng sẽ làm mất các thay đổi này.",

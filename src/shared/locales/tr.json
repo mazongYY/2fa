@@ -1700,7 +1700,7 @@
 	"Offline: this resource is unavailable": "Çevrimdışı: bu kaynak kullanılamıyor",
 	"You have a new notification": "Yeni bir bildiriminiz var",
 	"Unable to process this request. Check that you are logged in and retry.": "Bu istek işlenemiyor. Giriş yaptığınızı kontrol edin ve tekrar deneyin.",
-	"Companion to github.com/mazongYY/2fa. Deploy a 2FA instance, then connect to view, copy and autofill two-factor authentication codes.": "github.com/mazongYY/2fa için: 2FA sunucunuzu kurup bağlanın; kodları görüntüleyin, kopyalayın ve otomatik doldurun.",
+	"Companion to github.com/mazongYY/2fa. Deploy your 2FA instance to view, copy and autofill two-factor authentication codes.": "github.com/mazongYY/2fa için: 2FA sunucunuzu kurup bağlanın; kodları görüntüleyin, kopyalayın ve otomatik doldurun.",
 	"Fill the verification code for the account linked to this website": "Bu web sitesine bağlı hesap için doğrulama kodunu doldurun",
 	"Discard unsaved changes?": "Kaydedilmemiş değişiklikler silinsin mi?",
 	"You have unsaved changes. Closing will discard them.": "Kaydedilmemiş değişiklikler var. Kapatırsanız bu değişiklikler silinir.",

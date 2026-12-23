@@ -1704,7 +1704,7 @@
 	"Offline: this resource is unavailable": "オフライン: このリソースは使用できません",
 	"You have a new notification": "新しい通知があります",
 	"Unable to process this request. Check that you are logged in and retry.": "このリクエストを処理できません。ログインしていることを確認して、再試行してください。",
-	"Companion to github.com/mazongYY/2fa. Deploy a 2FA instance, then connect to view, copy and autofill two-factor authentication codes.": "github.com/mazongYY/2fa 用。自分でデプロイした 2FA に接続し、2段階認証コードを表示・コピー・自動入力できます。",
+	"Companion to github.com/mazongYY/2fa. Deploy your 2FA instance to view, copy and autofill two-factor authentication codes.": "github.com/mazongYY/2fa 用。自分でデプロイした 2FA に接続し、2段階認証コードを表示・コピー・自動入力できます。",
 	"Fill the verification code for the account linked to this website": "このサイトに連携したアカウントの認証コードを入力",
 	"Discard unsaved changes?": "未保存の変更を破棄しますか？",
 	"You have unsaved changes. Closing will discard them.": "未保存の変更があります。閉じると変更は失われます。",
