@@ -1563,6 +1563,7 @@ describe('authorized automatic content runner', () => {
 
 	it('fills accessible same-origin iframe fields', async () => {
 		const frame = document.createElement('iframe');
+		frame.srcdoc = '<!doctype html><html><body></body></html>';
 		// Happy DOM has no layout; model a visible frame viewport explicitly.
 		Object.defineProperties(frame, {
 			clientWidth: { value: 300 },

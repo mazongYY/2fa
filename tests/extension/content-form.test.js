@@ -1488,6 +1488,7 @@ describe('open shadow roots and same-origin frames', () => {
 		document.body.append(host);
 		appendInput({ autocomplete: 'one-time-code' }, host.attachShadow({ mode: 'closed' }));
 		const frame = document.createElement('iframe');
+		frame.srcdoc = '<!doctype html><html><body></body></html>';
 		document.body.append(frame);
 		Object.defineProperty(frame, 'contentDocument', {
 			get: () => {

@@ -35,6 +35,7 @@ function modal(parent = document.body) {
 
 function frame(parent = document.body) {
 	const element = parent.ownerDocument.createElement('iframe');
+	element.srcdoc = '<!doctype html><html><body></body></html>';
 	parent.append(element);
 	// Happy DOM does not expose the browser's child-window frameElement link.
 	if (element.contentWindow.frameElement !== element) {
