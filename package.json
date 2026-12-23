@@ -72,13 +72,13 @@
     "happy-dom": "^20.14.5",
     "husky": "^9.1.7",
     "lint-staged": "^15.3.0",
-    "miniflare": "4.20260317.3",
+    "miniflare": "5.20261217.1",
     "prettier": "^3.4.2",
     "smol-toml": "^1.9.0",
     "undici": "^7.30.1",
     "vite": "^7.3.8",
     "vitest": "^4.0.5",
-    "wrangler": "^4.78.0"
+    "wrangler": "^4.177.0"
   },
   "keywords": [
     "2fa",
