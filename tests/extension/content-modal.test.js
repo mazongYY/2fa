@@ -30,6 +30,7 @@ function showModal(element, focused = element) {
 
 function frame(parent = document.body) {
 	const element = document.createElement('iframe');
+	element.srcdoc = '<!doctype html><html><body></body></html>';
 	parent.append(element);
 	Object.defineProperty(element.contentWindow, 'frameElement', { configurable: true, value: element });
 	Object.defineProperties(element, {

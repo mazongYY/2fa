@@ -13,9 +13,6 @@ updates:
       - dependencies
       - infra
     ignore:
-      # happy-dom v21 breaks 6 iframe unit tests (see #22)
-      - dependency-name: "happy-dom"
-        update-types: ["version-update:semver-major"]
       # vitest v5 major upgrade requires a coordinated migration & lockfile sync (see #28)
       - dependency-name: "vitest"
         update-types: ["version-update:semver-major"]
