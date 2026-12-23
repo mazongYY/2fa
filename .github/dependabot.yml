@@ -21,6 +21,12 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitest/*"
         update-types: ["version-update:semver-major"]
+      # vite v8 major conflicts with root esbuild ^0.25.0 and vitest v4 (see #39)
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      # miniflare v5 major breaks npm ci lockfile resolution with current wrangler/vitest stack (see #38)
+      - dependency-name: "miniflare"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types:

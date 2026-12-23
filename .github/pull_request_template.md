@@ -4,7 +4,7 @@
 
 ## Related Issue / 关联 Issue（必填）
 
-<!-- Required for non-bot PRs, e.g. Closes #12 -->
+<!-- Strict 1:1 mapping (1 PR <-> 1 Issue): required for every PR before merge, e.g. Closes #12 -->
 
 ## Release Notes (Bilingual / 中英双语更新说明)
 
@@ -19,7 +19,7 @@
 
 ## Verification Checklist / 验证清单
 
-- [ ] Linked to an existing Issue (`Closes #N` / `Refs #N`)
+- [ ] Strictly 1 PR <-> 1 Issue linked (`Closes #N` / `Fixes #N` / `Resolves #N` / `Refs #N`)
 - [ ] PR title and commits follow English Conventional Commits + Emoji (no Chinese/CJK characters; see `.github/COMMIT_CONVENTION.md`)
 - [ ] No secrets, `ENCRYPTION_KEY`, real TOTP tokens, or backup credentials committed
 - [ ] `npm run lint` and `npm run format:check` pass
