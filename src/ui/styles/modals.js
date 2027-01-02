@@ -2683,6 +2683,11 @@ export function getModalStyles() {
       gap: 8px;
     }
 
+    .agent-settings-panel [hidden],
+    .agent-reveal-box[hidden] {
+      display: none;
+    }
+
     .agent-reveal-title {
       margin: 0;
       font-size: 14px;

@@ -2,6 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createRuntimeFixture } from '../helpers/theme-runtime.js';
 import { getModuleCode } from '../../src/ui/scripts/index.js';
+import { getModalStyles } from '../../src/ui/styles/modals.js';
 import { AGENT_EXTENSION_ID } from '../../src/shared/agent-extension.js';
 
 describe('Lazy Settings Agent / API module (/modules/agent.js)', () => {
@@ -157,6 +158,72 @@ describe('Lazy Settings Agent / API module (/modules/agent.js)', () => {
 				expect(requests.some((r) => r.method === 'POST' && r.url.endsWith('/api/agent/tokens'))).toBe(true);
 			});
 			expect(requests.some((r) => r.method === 'PUT')).toBe(false);
+		} finally {
+			await fixture.dispose();
+		}
+	});
+
+	it('hides empty reveal boxes and the edit cancel button when [hidden] is set despite display: flex rules', async () => {
+		const modalCss = getModalStyles();
+		expect(modalCss).toContain('.agent-settings-panel [hidden]');
+		expect(modalCss).toContain('.agent-reveal-box[hidden]');
+
+		const fetchMock = vi.fn(async (input, init = {}) => {
+			const url = typeof input === 'string' ? input : input.url;
+			if (url.endsWith('/api/agent/tokens') && (!init.method || init.method === 'GET')) {
+				return new Response(
+					JSON.stringify({
+						ok: true,
+						tokens: [
+							{
+								id: 'tok-css',
+								name: 'CssCheck',
+								tokenPrefix: '2fa_at_cssc...1234',
+								allowedAccountIds: null,
+								allowHotpAdvance: false,
+								expiresAt: null,
+								expired: false,
+							},
+						],
+					}),
+					{ status: 200 },
+				);
+			}
+			return new Response(JSON.stringify({ ok: true }), { status: 200 });
+		});
+
+		const fixture = await createRuntimeFixture({ full: true, fetch: fetchMock });
+		try {
+			const style = fixture.document.createElement('style');
+			style.textContent = modalCss;
+			fixture.document.head.appendChild(style);
+
+			await fixture.window.initAgentSettingsPanel();
+
+			const tokenBox = fixture.document.getElementById('agentTokenRevealBox');
+			const pairingBox = fixture.document.getElementById('agentPairingRevealBox');
+			const cancelBtn = fixture.document.getElementById('agentTokenCancelEditBtn');
+
+			expect(tokenBox.hidden).toBe(true);
+			expect(pairingBox.hidden).toBe(true);
+			expect(cancelBtn.hidden).toBe(true);
+			expect(fixture.window.getComputedStyle(tokenBox).display).toBe('none');
+			expect(fixture.window.getComputedStyle(pairingBox).display).toBe('none');
+			expect(fixture.window.getComputedStyle(cancelBtn).display).toBe('none');
+
+			const editBtn = fixture.document.querySelector('#agentTokenList button.btn-secondary');
+			editBtn.click();
+			expect(cancelBtn.hidden).toBe(false);
+			expect(fixture.window.getComputedStyle(cancelBtn).display).toBe('flex');
+
+			cancelBtn.click();
+			expect(cancelBtn.hidden).toBe(true);
+			expect(fixture.window.getComputedStyle(cancelBtn).display).toBe('none');
+
+			tokenBox.hidden = false;
+			pairingBox.hidden = false;
+			expect(fixture.window.getComputedStyle(tokenBox).display).toBe('flex');
+			expect(fixture.window.getComputedStyle(pairingBox).display).toBe('flex');
 		} finally {
 			await fixture.dispose();
 		}
