@@ -8,6 +8,7 @@ import { LOCALES } from '../../src/ui/locales/index.js';
 
 const windows = [];
 const timers = new Set();
+const ports = new Set();
 export const flush = async () => {
 	for (let i = 0; i < 10; i++) {
 		await new Promise(setImmediate);
@@ -51,6 +52,17 @@ export function harness({
 } = {}) {
 	const window = new Window({ url: 'https://example.com', settings: { disableJavaScriptEvaluation: true } });
 	windows.push(window);
+	if (typeof globalThis.MessageChannel === 'function') {
+		window.MessageChannel = class TrackedMessageChannel {
+			constructor() {
+				const channel = new globalThis.MessageChannel();
+				this.port1 = channel.port1;
+				this.port2 = channel.port2;
+				ports.add(this.port1);
+				ports.add(this.port2);
+			}
+		};
+	}
 	window.document.documentElement.lang = 'zh-CN';
 	const initial = { ...createAppearanceDraft(theme).draft, revision: 1 };
 	window.t = (key, params = {}) =>
@@ -104,5 +116,9 @@ afterEach(async () => {
 		clearTimeout(timer);
 	}
 	timers.clear();
+	for (const port of ports) {
+		port.close?.();
+	}
+	ports.clear();
 	await Promise.all(windows.splice(0).map((window) => window.happyDOM.close()));
 });

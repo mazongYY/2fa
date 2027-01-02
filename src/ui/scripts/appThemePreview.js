@@ -993,5 +993,5 @@ export function createAppThemePreview(ports) {
 export function getAppThemePreviewCode() {
 	return `window.createAppThemePreview = function(options) { return (${serializeBrowserFunction(createAppThemePreview)})({ ...options, window, document,
     subscribeSession: options.subscribeSession || (listener => { if (typeof getThemeRuntime !== 'function') return () => {}; const accounts = getThemeRuntime().accounts; let generation = accounts.getSessionGeneration(); return accounts.subscribe(() => { const next = accounts.getState(); if (next.sessionGeneration !== generation || next.blocked) { generation = next.sessionGeneration; listener(); } }); }),
-    createDocument: config => (${serializeBrowserFunction(createAppThemePreviewDocument)})(config, ${JSON.stringify(serializeBrowserFunction(appThemePreviewFrame))}, ${JSON.stringify(serializeBrowserFunction(createAppPreviewMockSdk))}, ${JSON.stringify(serializeBrowserFunction(normalizeHostAppearance))}) }); };`;
+    createDocument: config => (${serializeBrowserFunction(createAppThemePreviewDocument)})(config, ${JSON.stringify(serializeBrowserFunction(appThemePreviewFrame)).replace(/</g, '\\u003c')}, ${JSON.stringify(serializeBrowserFunction(createAppPreviewMockSdk)).replace(/</g, '\\u003c')}, ${JSON.stringify(serializeBrowserFunction(normalizeHostAppearance)).replace(/</g, '\\u003c')}) }); };`;
 }

@@ -16,7 +16,7 @@ import {
 	methods,
 	putBodies,
 } from '../helpers/appearance-editor.js';
-import { createAppearanceDraft } from '../../src/ui/scripts/appearanceEditor.js';
+import { createAppearanceDraft, getAppearanceEditorCode } from '../../src/ui/scripts/appearanceEditor.js';
 import { appearanceErrorKey, localizeAppearanceError } from '../../src/ui/scripts/appearanceMessages.js';
 import { getBuiltinTheme } from '../../src/themes/builtins.js';
 import { validateAppearance } from '../../src/themes/schema.js';
@@ -261,6 +261,12 @@ describe('appearance editor controls', () => {
 		expect(control(h, 'apply').disabled).toBe(true);
 	});
 
+	it('escapes "<" in serialized values inside getAppearanceEditorCode', () => {
+		const code = getAppearanceEditorCode();
+		expect(code).not.toContain('</script>');
+		expect(code).toContain('\\u003c');
+	});
+
 	it('previews an offline scene from immutable cached resources and sends translated labels', async () => {
 		const h = harness({ online: false });
 		const hash = 'c'.repeat(64);
@@ -277,7 +283,17 @@ describe('appearance editor controls', () => {
 		scenes.value = 'offline';
 		scenes.dispatchEvent(new h.window.Event('change'));
 		await tickPreview();
-		const message = frame.contentWindow.postMessage.mock.calls.at(-1)[0];
+		const connectCall = frame.contentWindow.postMessage.mock.calls[0];
+		expect(connectCall[0]).toMatchObject({ type: 'appearance-preview-connect' });
+		expect(connectCall[1]).toBe('*');
+		expect(frame.contentWindow.postMessage.mock.calls.every(([payload]) => payload.type === 'appearance-preview-connect')).toBe(true);
+		const previewPort = connectCall[2]?.[0];
+		expect(previewPort).toBeDefined();
+		const received = [];
+		previewPort.onmessage = (event) => received.push(event.data);
+		previewPort.start?.();
+		await vi.waitFor(() => expect(received.length).toBeGreaterThan(0));
+		const message = received.at(-1);
 		expect(message).toMatchObject({ type: 'appearance-preview', scene: 'offline', mode: 'dark', language: 'zh-CN' });
 		expect(message.labels.cardMenuEdit).toBe(zh.cardMenuEdit);
 		expect(message.resources[0].hash).toBe(hash);

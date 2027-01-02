@@ -633,9 +633,9 @@ export function getAppearancePreviewDocument({ nonce = 'appearance-preview', bas
     }, true);
     document.getElementById('mainActionBtn').addEventListener('click', () => document.querySelector('.action-submenu').classList.toggle('show'));
     for (const id of ['previewAdd', 'previewSettings']) document.getElementById(id).addEventListener('click', () => document.getElementById('previewFeedback').textContent = labels.appearancePreviewAction || 'Example action');
-    window.addEventListener('message', event => {
-      const message = event.data;
-      if (event.source !== parent || !message || message.type !== 'appearance-preview' || message.nonce !== nonce) return;
+    let previewPort = null;
+    function applyPreviewMessage(message) {
+      if (!message || message.type !== 'appearance-preview' || message.nonce !== nonce) return;
       if (message.sequence && message.sequence < lastSequence) return;
       lastSequence = message.sequence || lastSequence + 1;
       labels = message.labels || {};
@@ -680,6 +680,20 @@ export function getAppearancePreviewDocument({ nonce = 'appearance-preview', bas
       document.getElementById('previewSettings').textContent = labels.fabSettings || 'Settings';
       document.querySelector('.container').hidden = message.scene === 'login';
       document.getElementById('previewLogin').hidden = message.scene !== 'login';
+    }
+    window.addEventListener('message', event => {
+      const message = event.data;
+      if (event.source !== parent || !message || message.nonce !== nonce) return;
+      if (message.type === 'appearance-preview-connect') {
+        const port = event.ports?.[0];
+        if (!port) return;
+        previewPort?.close?.();
+        previewPort = port;
+        previewPort.onmessage = portEvent => applyPreviewMessage(portEvent.data);
+        previewPort.start?.();
+        return;
+      }
+      applyPreviewMessage(message);
     });
     parent.postMessage({type:'appearance-preview-ready',nonce}, '*');
   `;

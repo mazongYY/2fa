@@ -715,6 +715,54 @@ describe('appearance runtime', () => {
 		expect(link.dispatchEvent(new window.MouseEvent('click', { cancelable: true, bubbles: true }))).toBe(false);
 	});
 
+	it('accepts preview payloads over a connected MessagePort only with a matching nonce', () => {
+		const window = page();
+		const html = getAppearancePreviewDocument({ nonce: 'session_port' });
+		const script = html.match(/<script nonce="session_port">([\s\S]*)<\/script>/)[1];
+		window.document.write(html.replace(/<script[\s\S]*?<\/script>/g, ''));
+		const parent = { postMessage: vi.fn() };
+		const createObjectURL = vi.fn(() => 'blob:https://example.com/port-image');
+		const context = vm.createContext({
+			window,
+			document: window.document,
+			parent,
+			ArrayBuffer,
+			Blob,
+			URL: { createObjectURL, revokeObjectURL: vi.fn() },
+			structuredClone: global.structuredClone,
+		});
+		vm.runInContext(script, context);
+		const badPort = { onmessage: null, start: vi.fn(), close: vi.fn() };
+		window.dispatchEvent(
+			new window.MessageEvent('message', {
+				source: parent,
+				data: { type: 'appearance-preview-connect', nonce: 'wrong-nonce' },
+				ports: [badPort],
+			}),
+		);
+		expect(badPort.onmessage).toBeNull();
+		expect(badPort.start).not.toHaveBeenCalled();
+
+		const port = { onmessage: null, start: vi.fn(), close: vi.fn() };
+		window.dispatchEvent(
+			new window.MessageEvent('message', {
+				source: parent,
+				data: { type: 'appearance-preview-connect', nonce: 'session_port' },
+				ports: [port],
+			}),
+		);
+		expect(typeof port.onmessage).toBe('function');
+		expect(port.start).toHaveBeenCalledOnce();
+		port.onmessage({
+			data: { type: 'appearance-preview', nonce: 'wrong-nonce', mode: 'dark', snapshot: { manifest: { layout } } },
+		});
+		expect(window.document.documentElement.dataset.theme).toBe('light');
+		port.onmessage({
+			data: { type: 'appearance-preview', nonce: 'session_port', mode: 'dark', snapshot: { manifest: { layout } } },
+		});
+		expect(window.document.documentElement.dataset.theme).toBe('dark');
+	});
+
 	it('keeps Apple accent FAB, preserves legacy Monospace values, and keeps button foreground accessible across surfaces', () => {
 		const html = getStyles();
 		const window = page();

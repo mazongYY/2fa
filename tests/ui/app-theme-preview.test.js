@@ -526,5 +526,12 @@ describe('opaque app preview client', () => {
 		expect(html).not.toContain('allow-same-origin');
 		expect(getAppThemePreviewCode()).toContain('accounts.subscribe');
 		expect(getAppThemePreviewCode()).not.toContain('getPrivateRecords');
+		const previewFactoryCode = getAppThemePreviewCode();
+		const callMarker = ')(config, "';
+		const markerIndex = previewFactoryCode.lastIndexOf(callMarker);
+		expect(markerIndex).toBeGreaterThan(-1);
+		const injectedArgs = previewFactoryCode.slice(markerIndex + callMarker.length);
+		expect(injectedArgs).not.toContain('<');
+		expect(injectedArgs).toContain('\\u003c');
 	});
 });
