@@ -26,7 +26,15 @@ import { getPublicAppearanceHead } from './publicAppearance.js';
  * @returns {Response} HTML响应
  */
 export async function createMainPage(options = {}) {
-	const { lazyLoad = true, customCode = '', customCodes, appearance = null, safeMode = false, buildId = getBuildId() } = options;
+	const {
+		lazyLoad = true,
+		customCode = '',
+		customCodes,
+		appearance = null,
+		safeMode = false,
+		buildId = getBuildId(),
+		agentStoreBound = true,
+	} = options;
 
 	// 构建完整的HTML内容
 	const enabledCode = customCodes === undefined ? sanitizeCustomCode(customCode) : getEnabledCustomCode({ customCodes });
@@ -40,6 +48,7 @@ export async function createMainPage(options = {}) {
 		shellConfigId,
 		adminCodeId,
 		recoveryConfigId,
+		agentStoreBound,
 	});
 
 	return new Response(html, {
@@ -73,7 +82,7 @@ function buildCompleteHTML(lazyLoad = true, customCode = '', appearance = null, 
 			/<\/head>$/,
 			() => getPublicAppearanceHead(appearance, { surface: 'host', safeMode: context.safeMode }) + '</head>',
 		) +
-		getHTMLBody(appearance) +
+		getHTMLBody(appearance, context) +
 		getHTMLScripts(lazyLoad) +
 		customCode +
 		getHTMLEnd()
@@ -158,11 +167,16 @@ function getHTMLStart(safeMode = false) {
         if (!raw) return;
         const pos = JSON.parse(raw);
         if (!pos || !Number.isFinite(pos.x) || !Number.isFinite(pos.y)) return;
+        if (pos.v !== 2 && pos.x <= 8 && pos.y <= 8) {
+          localStorage.removeItem('2fa-fab-position');
+          return;
+        }
         const vw = window.innerWidth || document.documentElement.clientWidth;
         const vh = window.innerHeight || document.documentElement.clientHeight;
         // 与 CSS 媒体查询保持一致：≤360px 为 44x44，≤480px 为 48x48，其余 52x52
         const size = vw <= 360 ? 44 : vw <= 480 ? 48 : 52;
         const margin = 8;
+        if (!vw || !vh || vw < size + margin * 2 || vh < size + margin * 2) return;
         const maxX = Math.max(margin, vw - size - margin);
         const maxY = Math.max(margin, vh - size - margin);
         const x = Math.min(Math.max(pos.x, margin), maxX);
@@ -179,8 +193,9 @@ function getHTMLStart(safeMode = false) {
 /**
  * HTML样式部分 - 包含所有原版样式
  */
-function getHTMLBody(appearance = null) {
+function getHTMLBody(appearance = null, context = {}) {
 	const appTheme = appearance?.kind === 'app' || appearance?.manifest?.themeApiVersion === 2;
+	const agentStoreBound = context.agentStoreBound !== false;
 	return `
 <body class="fluent-app">
   ${
@@ -1183,6 +1198,10 @@ function getHTMLBody(appearance = null) {
             <span class="settings-tab-icon">${dialogIcon('code')}</span>
             <span class="settings-tab-text" data-i18n="settingsTabCustomCode">自定义代码</span>
           </button>
+          <button type="button" class="settings-tab" data-tab="agent" onclick="switchSettingsTab('agent')">
+            <span class="settings-tab-icon">${dialogIcon('key')}</span>
+            <span class="settings-tab-text" data-i18n="settingsTabAgent">Agent / API</span>
+          </button>
           <button type="button" class="settings-tab" onclick="showAppearanceEditor()">
             <span class="settings-tab-icon">${dialogIcon('sliders')}</span>
             <span class="settings-tab-text" data-i18n="appearanceTitle">外观与主题</span>
@@ -1231,6 +1250,10 @@ function getHTMLBody(appearance = null) {
                   <label for="settingsConfirmPassword" data-i18n="confirmPasswordLabel">确认新密码</label>
                   <input type="password" id="settingsConfirmPassword" placeholder="请再次输入新密码" data-i18n-placeholder="confirmPasswordPlaceholder" autocomplete="new-password" />
                 </div>
+                <label class="settings-checkbox-field" for="revokeAgentTokensOnPasswordChange">
+                  <input type="checkbox" id="revokeAgentTokensOnPasswordChange" ${agentStoreBound ? 'checked' : ''} data-default-checked="${agentStoreBound ? 'true' : 'false'}" />
+                  <span data-i18n="changePasswordRevokeAgentTokens">同时吊销所有 Agent Token</span>
+                </label>
                 <div id="changePasswordResult" class="change-password-result" style="display: none;"></div>
                 <button class="btn btn-primary" id="changePasswordBtn" onclick="changePassword()" style="width: 100%;" data-i18n="changePasswordBtn">修改密码</button>
               </div>
@@ -1389,6 +1412,11 @@ function getHTMLBody(appearance = null) {
               <h3 class="settings-section-title" data-i18n="pwaInstallBtn">安装到桌面</h3>
               <p class="settings-desc" data-i18n="pwaSectionDesc">以应用形式将 2FA Manager 添加到主屏幕或桌面，支持离线访问。</p>
               <button class="btn btn-primary btn-sm" id="settingsPwaInstallBtn" onclick="triggerPwaInstallFromSettings()" title="暂不可用（浏览器未触发安装提示）" disabled data-i18n-title="pwaUnavailable" data-i18n="pwaInstallBtn">安装到桌面</button>
+            </div>
+          </div>
+          <div class="settings-panel" data-panel="agent">
+            <div id="agentSettingsPanel" class="agent-settings-panel">
+              <p class="settings-desc" data-i18n="loading">加载中...</p>
             </div>
           </div>
           <div class="settings-panel" data-panel="about">

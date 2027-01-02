@@ -6,8 +6,9 @@
 import { createErrorResponse } from './response.js';
 import { getLanguageHeaders, localizeResponseData } from './i18n.js';
 import { checkRateLimit, scopedRateLimitKey, createRateLimitResponse, getClientIdentifier, RATE_LIMIT_PRESETS } from './rateLimit.js';
-import { getAllowedOrigin, getSecurityHeaders } from './security.js';
+import { getSecurityHeaders, isExactSameOrigin } from './security.js';
 import { getLogger } from './logger.js';
+import { SECURITY } from './constants.js';
 import { KV_SETTINGS_KEY, sanitizeLanguage, VALID_LANGUAGES } from './settings.js';
 import {
 	ValidationError,
@@ -58,20 +59,21 @@ async function getJwtExpiryDays(env) {
 
 /**
  * 获取 JWT 自动续期阈值天数
- * 默认为过期天数的 1/4，至少 1 天
+ * 始终不超过总有效期的 1/4（4 天及以上按整天向下取整，短于 4 天按 1/4 天数比例，避免 1 天有效期刚登录即持续触发续期）
  * @param {Object} env - 环境变量对象
  * @returns {Promise<number>} 自动续期阈值天数
  */
 async function getJwtRefreshThresholdDays(env) {
 	const expiryDays = await getJwtExpiryDays(env);
-	return Math.max(1, Math.floor(expiryDays / 4));
+	return expiryDays < 4 ? expiryDays / 4 : Math.floor(expiryDays / 4);
 }
 
 // 密码配置
-const PASSWORD_MIN_LENGTH = 8;
+export const PASSWORD_MIN_LENGTH = SECURITY.PASSWORD_MIN_LENGTH;
+export const PASSWORD_MAX_LENGTH = SECURITY.PASSWORD_MAX_LENGTH;
 const PBKDF2_ITERATIONS = 100000; // PBKDF2 迭代次数
 
-function timingSafeEqualBytes(a, b) {
+export function timingSafeEqualBytes(a, b) {
 	if (!(a instanceof Uint8Array) || !(b instanceof Uint8Array) || a.length !== b.length) {
 		return false;
 	}
@@ -83,6 +85,35 @@ function timingSafeEqualBytes(a, b) {
 		diff |= a[i] ^ b[i];
 	}
 	return diff === 0;
+}
+
+export const AGENT_TOKEN_PREFIX = '2fa_at_';
+export const AGENT_PAIRING_PREFIX = '2fa_pair_';
+
+/**
+ * 检查 Authorization 请求头是否携带 Agent 凭证（无论是否同时带管理员 Cookie）
+ * @param {Request} request
+ * @returns {boolean}
+ */
+export function isAgentBearerHeader(request) {
+	const authHeader = request?.headers?.get?.('Authorization');
+	if (typeof authHeader !== 'string') {
+		return false;
+	}
+	const trimmed = authHeader.trim();
+	const token = /^Bearer\s+/i.test(trimmed) ? trimmed.replace(/^Bearer\s+/i, '').trim() : trimmed;
+	return token.startsWith(AGENT_TOKEN_PREFIX);
+}
+
+/**
+ * 计算文本的 SHA-256 十六进制摘要
+ * @param {string} value
+ * @returns {Promise<string>}
+ */
+export async function sha256Hex(value) {
+	const bytes = new TextEncoder().encode(String(value ?? ''));
+	const digest = await crypto.subtle.digest('SHA-256', bytes);
+	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 async function parseJsonObjectBody(request) {
@@ -114,10 +145,17 @@ export function validatePasswordStrength(password) {
 		};
 	}
 
+	if (password.length > PASSWORD_MAX_LENGTH) {
+		return {
+			valid: false,
+			message: `密码长度不能超过 ${PASSWORD_MAX_LENGTH} 位`,
+		};
+	}
+
 	const hasUpperCase = /[A-Z]/.test(password);
 	const hasLowerCase = /[a-z]/.test(password);
 	const hasNumber = /[0-9]/.test(password);
-	const hasSymbol = /[^A-Za-z0-9]/.test(password);
+	const hasSymbol = /[^A-Za-z0-9\s]/.test(password);
 
 	if (!hasUpperCase) {
 		return { valid: false, message: '密码必须包含至少一个大写字母' };
@@ -398,22 +436,26 @@ function createClearCookieHeader() {
  * @param {Request} request - HTTP 请求对象
  * @returns {boolean} 是否允许处理退出登录
  */
-function isLogoutRequestAllowed(request) {
+export function isAdminSameOriginRequest(request) {
 	if (request.headers.get('X-Requested-With') !== 'XMLHttpRequest') {
 		return false;
 	}
 
 	const origin = request.headers.get('Origin');
-	if (origin && getAllowedOrigin(request) !== origin) {
+	if (origin !== null && !isExactSameOrigin(origin, request)) {
 		return false;
 	}
 
 	const fetchSite = request.headers.get('Sec-Fetch-Site');
-	if (fetchSite && !['same-origin', 'same-site', 'none'].includes(fetchSite)) {
+	if (fetchSite && fetchSite !== 'same-origin') {
 		return false;
 	}
 
 	return true;
+}
+
+function isLogoutRequestAllowed(request) {
+	return isAdminSameOriginRequest(request);
 }
 
 /**
@@ -445,6 +487,11 @@ function getTokenFromCookie(request) {
  */
 export async function verifyAuth(request, env) {
 	const logger = getLogger(env);
+
+	// 混合凭证一票否决：管理端禁止携带 Agent 凭证（即使同时带管理员 Cookie）
+	if (isAgentBearerHeader(request)) {
+		return false;
+	}
 
 	// 🔑 检查 KV 中的用户密码
 	if (env.SECRETS_KV) {
@@ -497,6 +544,11 @@ export async function verifyAuth(request, env) {
 export async function verifyAuthWithDetails(request, env) {
 	const logger = getLogger(env);
 
+	// 混合凭证一票否决：管理端禁止携带 Agent 凭证（即使同时带管理员 Cookie）
+	if (isAgentBearerHeader(request)) {
+		return null;
+	}
+
 	// 🔑 检查 KV 中的用户密码
 	if (!env.SECRETS_KV) {
 		logger.error('未配置 KV 存储，拒绝访问');
@@ -544,6 +596,7 @@ export async function verifyAuthWithDetails(request, env) {
 				remainingDays,
 				needsRefresh,
 				token,
+				verifiedPasswordDigest: await sha256Hex(storedPasswordHash),
 			};
 		}
 	}
@@ -690,6 +743,7 @@ export async function handleFirstTimeSetup(request, env) {
 				headers: {
 					...securityHeaders,
 					'Content-Type': 'application/json',
+					'Cache-Control': 'no-store',
 					...getLanguageHeaders(request),
 					'Set-Cookie': createSetCookieHeader(jwtToken, jwtExpiryDays * 24 * 60 * 60),
 					'X-RateLimit-Limit': rateLimitInfo.limit.toString(),
@@ -816,6 +870,7 @@ export async function handleLogin(request, env) {
 				headers: {
 					...securityHeaders,
 					'Content-Type': 'application/json',
+					'Cache-Control': 'no-store',
 					...getLanguageHeaders(request),
 					'Set-Cookie': createSetCookieHeader(jwtToken, jwtExpiryDays * 24 * 60 * 60),
 					'X-RateLimit-Limit': rateLimitInfo.limit.toString(),
@@ -858,6 +913,28 @@ export async function handleRefreshToken(request, env) {
 	const logger = getLogger(env);
 
 	try {
+		// 混合凭证一票否决：禁止携带 Agent 凭证刷新管理员 JWT
+		if (isAgentBearerHeader(request)) {
+			throw ErrorFactory.jwtInvalid({
+				operation: 'refresh_token',
+			});
+		}
+
+		// 🛡️ Rate Limiting: 为令牌刷新设置独立配额（sensitive: 10 次/分钟），不占用登录/登出配额
+		let rateLimitInfo = null;
+		if (env && env.SECRETS_KV) {
+			const clientIP = getClientIdentifier(request, 'ip');
+			rateLimitInfo = await checkRateLimit(scopedRateLimitKey('refresh', clientIP), env, RATE_LIMIT_PRESETS.sensitive);
+			if (!rateLimitInfo.allowed) {
+				logger.warn('令牌刷新速率限制超出', {
+					clientIP,
+					limit: rateLimitInfo.limit,
+					resetAt: rateLimitInfo.resetAt,
+				});
+				return createRateLimitResponse(rateLimitInfo, request);
+			}
+		}
+
 		// 优先从 Cookie 获取 token，向后兼容 Authorization header
 		let token = getTokenFromCookie(request);
 
@@ -930,9 +1007,17 @@ export async function handleRefreshToken(request, env) {
 				headers: {
 					...securityHeaders, // 🔒 包含 CORS, CSP 等安全头
 					'Content-Type': 'application/json',
+					'Cache-Control': 'no-store',
 					...getLanguageHeaders(request),
 					// 🍪 设置新的 HttpOnly Cookie
 					'Set-Cookie': createSetCookieHeader(newToken, jwtExpiryDays * 24 * 60 * 60),
+					...(rateLimitInfo
+						? {
+								'X-RateLimit-Limit': rateLimitInfo.limit.toString(),
+								'X-RateLimit-Remaining': rateLimitInfo.remaining.toString(),
+								'X-RateLimit-Reset': rateLimitInfo.resetAt.toString(),
+							}
+						: {}),
 				},
 			},
 		);
@@ -1030,8 +1115,31 @@ export function requiresAuth(pathname) {
 		'/api/gdrive/oauth/callback',
 	];
 
+	// 精确匹配公开或独立 Agent Bearer 鉴权路径（管理端 Cookie 与 Agent Bearer 混用仍在入口强拒绝）
+	const agentIndependentPaths = [
+		'/api/agent/accounts',
+		'/api/agent/accounts/batch',
+		'/api/agent/backups',
+		'/api/agent/export',
+		'/api/agent/otp',
+		'/api/agent/otp/hotp',
+		'/api/agent/pairings/exchange',
+		'/mcp',
+	];
+
 	// 精确匹配公开路径
-	if (publicPaths.includes(pathname)) {
+	if (publicPaths.includes(pathname) || agentIndependentPaths.includes(pathname)) {
+		return false;
+	}
+
+	// 支持 /api/agent/accounts/{id} 与 /api/agent/accounts/{id}/secret 走独立 Bearer 鉴权
+	if (pathname.startsWith('/api/agent/accounts/')) {
+		return false;
+	}
+
+	// /api/agent/tokens* 与 /api/agent/pairings：在 handler 内区分纯管理员 Cookie 或纯 allowTokenManage Bearer；
+	// 混用 Cookie + Bearer 一票否决 401。
+	if (pathname === '/api/agent/tokens' || pathname.startsWith('/api/agent/tokens/') || pathname === '/api/agent/pairings') {
 		return false;
 	}
 

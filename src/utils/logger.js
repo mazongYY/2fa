@@ -75,24 +75,25 @@ class Logger {
 		const levelName = LogLevelNames[level];
 		const icon = LogLevelIcons[level];
 
+		const safeData = sanitizeLogData(data);
 		const logEntry = {
 			timestamp,
 			level: levelName,
 			service: this.serviceName,
 			version: this.version,
 			environment: this.environment,
-			message,
-			...this.context,
-			...data,
+			message: redactSensitiveString(message),
+			...sanitizeLogData(this.context),
+			...(safeData && typeof safeData === 'object' ? safeData : {}),
 		};
 
 		// 添加错误信息
 		if (error) {
 			logEntry.error = {
 				name: error.name,
-				message: error.message,
-				stack: error.stack,
-				cause: error.cause,
+				message: redactSensitiveString(error.message),
+				stack: redactSensitiveString(error.stack),
+				cause: sanitizeLogValue(error.cause, 0),
 			};
 		}
 
@@ -101,7 +102,7 @@ class Logger {
 			const req = data.request;
 			logEntry.request = {
 				method: req.method,
-				url: req.url,
+				url: redactSensitiveString(sanitizeUrlForLog(req.url)),
 				headers: this._sanitizeHeaders(req.headers),
 				cf: req.cf, // Cloudflare 特有信息
 			};
@@ -116,15 +117,15 @@ class Logger {
 	 */
 	_sanitizeHeaders(headers) {
 		const sanitized = {};
-		const sensitiveHeaders = ['authorization', 'cookie', 'set-cookie', 'x-api-key'];
+		const sensitiveHeaders = ['authorization', 'cookie', 'set-cookie', 'x-api-key', 'x-2fa-verified-password-digest'];
 
 		if (headers && headers.forEach) {
 			headers.forEach((value, key) => {
 				const lowerKey = key.toLowerCase();
-				if (sensitiveHeaders.includes(lowerKey)) {
+				if (sensitiveHeaders.includes(lowerKey) || SENSITIVE_LOG_KEY_RE.test(lowerKey)) {
 					sanitized[key] = '***REDACTED***';
 				} else {
-					sanitized[key] = value;
+					sanitized[key] = redactSensitiveString(String(value));
 				}
 			});
 		}
@@ -200,8 +201,8 @@ class Logger {
 
 		const { logEntry, icon, levelName } = this._formatMessage(level, message, data, error);
 
-		// 输出到控制台
-		this._logToConsole(level, icon, levelName, message, logEntry);
+		// 输出到控制台（使用已脱敏的 logEntry.message）
+		this._logToConsole(level, icon, levelName, logEntry.message, logEntry);
 
 		// 发送到远程（非阻塞）
 		this._logToRemote(logEntry);
@@ -403,6 +404,105 @@ PerformanceTimer.prototype.getDuration = function getDuration() {
 	return Date.now() - this.startTime;
 };
 
+const SENSITIVE_LOG_KEY_RE =
+	/^(?:secret|secretpreview|tokenhash|verifiedpassworddigest|agenttoken|pairingcode|password|currentpassword|newpassword|confirmpassword|credential|otpauthuri|otpauth|accesstoken|refreshtoken|otpcode|nextcode|token|content|code|authorization|cookie|set-cookie|x-2fa-verified-password-digest)$/i;
+const SENSITIVE_TOKEN_RE = /\b(?:2fa_at|2fa_pair)_[A-Za-z0-9_-]+\b/g;
+const SENSITIVE_OTPAUTH_RE = /\botpauth(?:-migration)?:\/\/[^\s"'<>]+/gi;
+
+export function redactSensitiveString(value) {
+	if (typeof value !== 'string') {
+		return value;
+	}
+	return value
+		.replace(SENSITIVE_TOKEN_RE, '[REDACTED]')
+		.replace(SENSITIVE_OTPAUTH_RE, 'otpauth://[REDACTED]')
+		.replace(/\/otp\/[^/?#\s]+/gi, '/otp/[REDACTED]');
+}
+
+function sanitizeLogValue(value, depth = 0, seen = new WeakSet()) {
+	if (value === null || value === undefined) {
+		return value;
+	}
+	if (typeof value === 'string') {
+		return redactSensitiveString(value);
+	}
+	if (typeof value !== 'object') {
+		return value;
+	}
+	if (depth >= 6 || seen.has(value)) {
+		return '[Truncated]';
+	}
+	if (value instanceof Error) {
+		return {
+			name: value.name,
+			message: redactSensitiveString(value.message),
+		};
+	}
+	seen.add(value);
+	if (Array.isArray(value)) {
+		return value.map((item) => sanitizeLogValue(item, depth + 1, seen));
+	}
+	const out = {};
+	for (const [key, entry] of Object.entries(value)) {
+		if (key === 'request' && depth === 0) {
+			continue;
+		}
+		if (SENSITIVE_LOG_KEY_RE.test(key)) {
+			out[key] = '***REDACTED***';
+		} else if (key === 'url' && typeof entry === 'string') {
+			out[key] = redactSensitiveString(sanitizeUrlForLog(entry));
+		} else {
+			out[key] = sanitizeLogValue(entry, depth + 1, seen);
+		}
+	}
+	return out;
+}
+
+function sanitizeLogData(data) {
+	if (!data || typeof data !== 'object') {
+		return data;
+	}
+	return sanitizeLogValue(data, 0);
+}
+
+/**
+ * 对请求 URL 做日志脱敏：
+ * - 首页 /、/api/agent/*、/mcp、/otp 及 /otp/* 剥离全部查询参数
+ * - /otp/<secret> 路径段脱敏为 /otp/[REDACTED]
+ * @param {string} rawUrl
+ * @returns {string}
+ */
+export function sanitizeUrlForLog(rawUrl) {
+	if (typeof rawUrl !== 'string' || !rawUrl) {
+		return '';
+	}
+	try {
+		const url = new URL(rawUrl);
+		const pathname = url.pathname;
+		if (pathname.startsWith('/otp/')) {
+			url.pathname = '/otp/[REDACTED]';
+			url.search = '';
+			url.hash = '';
+			return url.toString();
+		}
+		if (
+			pathname === '/' ||
+			pathname === '/otp' ||
+			pathname === '/mcp' ||
+			pathname === '/api/agent' ||
+			pathname.startsWith('/api/agent/') ||
+			pathname.includes('/oauth/callback')
+		) {
+			url.search = '';
+			url.hash = '';
+			return url.toString();
+		}
+		return url.toString();
+	} catch {
+		return '[INVALID_URL]';
+	}
+}
+
 export function createRequestLogger(logger = null) {
 	const log = logger || getLogger();
 
@@ -411,11 +511,19 @@ export function createRequestLogger(logger = null) {
 		 * 记录请求开始
 		 */
 		logRequest(request, _env = {}) {
-			const timer = new PerformanceTimer(`Request ${request.method} ${new URL(request.url).pathname}`, log);
+			const safeUrl = sanitizeUrlForLog(request.url);
+			let safePath = '/';
+			try {
+				const parsed = new URL(safeUrl);
+				safePath = parsed.pathname;
+			} catch {
+				safePath = '/';
+			}
+			const timer = new PerformanceTimer(`Request ${request.method} ${safePath}`, log);
 
 			log.info('📥 Incoming request', {
 				method: request.method,
-				url: request.url,
+				url: safeUrl,
 				headers: this._sanitizeHeaders(request.headers),
 				cf: request.cf,
 				userAgent: request.headers.get('user-agent'),
@@ -451,15 +559,15 @@ export function createRequestLogger(logger = null) {
 
 		_sanitizeHeaders(headers) {
 			const sanitized = {};
-			const sensitiveHeaders = ['authorization', 'cookie', 'set-cookie', 'x-api-key'];
+			const sensitiveHeaders = ['authorization', 'cookie', 'set-cookie', 'x-api-key', 'x-2fa-verified-password-digest'];
 
 			if (headers && headers.forEach) {
 				headers.forEach((value, key) => {
 					const lowerKey = key.toLowerCase();
-					if (sensitiveHeaders.includes(lowerKey)) {
+					if (sensitiveHeaders.includes(lowerKey) || SENSITIVE_LOG_KEY_RE.test(lowerKey)) {
 						sanitized[key] = '***REDACTED***';
 					} else {
-						sanitized[key] = value;
+						sanitized[key] = redactSensitiveString(String(value));
 					}
 				});
 			}
