@@ -124,6 +124,30 @@ export function matchesSiteAccountName(name, targetOrigin) {
 	return namesForOrigin(targetOrigin)?.has(normalizeName(name)) || false;
 }
 
+function isAsciiDigit(char) {
+	return char >= '0' && char <= '9';
+}
+
+function containsStandaloneHost(text, host) {
+	if (!host) {
+		return false;
+	}
+	let fromIndex = 0;
+	while (fromIndex <= text.length - host.length) {
+		const index = text.indexOf(host, fromIndex);
+		if (index === -1) {
+			return false;
+		}
+		const before = index > 0 ? text[index - 1] : '';
+		const after = index + host.length < text.length ? text[index + host.length] : '';
+		if (!isAsciiDigit(before) && !isAsciiDigit(after)) {
+			return true;
+		}
+		fromIndex = index + 1;
+	}
+	return false;
+}
+
 // Similar labels may hide a second account. They can prevent automatic choice,
 // but can never authorize a credential destination on their own.
 export function mayMatchSiteAccountName(name, targetOrigin) {
@@ -135,8 +159,7 @@ export function mayMatchSiteAccountName(name, targetOrigin) {
 		}
 		// Malformed labels cannot recommend a destination, but a complete textual
 		// mention may conceal a second account and must block inferred uniqueness.
-		const host = target.hostname.replace(/\./g, '\\.');
-		return new RegExp(`(?:^|[^0-9])${host}(?![0-9])`).test(String(name || ''));
+		return containsStandaloneHost(String(name || ''), target.hostname);
 	}
 	const names = namesForOrigin(targetOrigin);
 	if (!names) {

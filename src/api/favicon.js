@@ -102,11 +102,14 @@ function parseLinkAttributes(tag) {
 	return attrs;
 }
 
+const BASIC_HTML_ENTITIES = {
+	'&amp;': '&',
+	'&quot;': '"',
+	'&#39;': "'",
+};
+
 function decodeBasicHtmlEntities(value) {
-	return String(value || '')
-		.replace(/&amp;/gi, '&')
-		.replace(/&quot;/gi, '"')
-		.replace(/&#39;/gi, "'");
+	return String(value || '').replace(/&(?:amp|quot|#39);/gi, (entity) => BASIC_HTML_ENTITIES[entity.toLowerCase()] || entity);
 }
 
 /**
