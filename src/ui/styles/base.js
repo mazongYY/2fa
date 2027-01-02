@@ -572,7 +572,7 @@ export function getBaseStyles() {
       flex: 1;
     }
 
-    /* 背景遮罩（克制变暗聚焦） */
+    /* 背景遮罩（克制变暗聚焦；高于吸顶搜索栏与离线横幅，低于悬浮操作菜单 1001） */
     .menu-overlay {
       position: fixed;
       top: 0;
@@ -583,7 +583,7 @@ export function getBaseStyles() {
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.2s var(--apple-ease-spring), visibility 0.2s var(--apple-ease-spring);
-      z-index: 1;
+      z-index: 1000;
     }
 
     .menu-overlay.show {

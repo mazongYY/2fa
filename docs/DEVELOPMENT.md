@@ -322,7 +322,7 @@ const otp = binary % 1000000;
 **关键特性**:
 
 - JWT tokens 存储在 HttpOnly, Secure, SameSite=Strict cookies
-- Token 默认有效期 30 天（可在设置中自定义），剩余不足 7 天时自动续期
+- Token 默认有效期 30 天（可在设置中自定义 1–365 天）；有效期 `>= 4` 天时剩余不足 `Math.floor(有效期 / 4)` 天触发自动续期（默认 30 天对应 7 天），`1–3` 天按总有效期的 `1/4` 比例计算（例如 1 天对应 6 小时）
 - 首次使用通过 `/setup` 设置密码
 
 #### 加密模块 (`utils/encryption.js`)
@@ -797,7 +797,9 @@ curl -b cookies.txt -X POST https://your-worker.workers.dev/api/secrets \
 
 ### 浏览器扩展开发与测试
 
-Chrome、Edge 与 Firefox 的 Manifest V3 扩展源码位于 `extension/`，扩展版本、浏览器构建与 Worker 部署相互独立。Firefox 使用 `extension/firefox/` 中的适配层和独立构建，桌面版与 Android 版最低均为 153；仅支持普通标签页，桌面端还要求默认容器，不支持隐私标签页或桌面容器标签页。连接模式有 `session`（网页登录）和 `offline`（网页登录＋离线缓存），默认使用 `session`。两种模式都支持点击扩展、手动复制与填充、按页面授权后的自动填充；快捷键填充仅用于桌面端。
+Chrome、Edge 与 Firefox 的 Manifest V3 扩展源码位于 `extension/`，扩展版本、浏览器构建与 Worker 部署相互独立。Firefox 使用 `extension/firefox/` 中的适配层和独立构建，桌面版与 Android 版最低均为 153；仅支持普通标签页，桌面端还要求默认容器，不支持隐私标签页或桌面容器标签页。连接模式有 `session`（网页登录）、`offline`（网页登录＋离线缓存）和 `token`（Agent Token），默认使用 `session`。三种模式都支持点击扩展、手动复制与填充、按页面授权后的自动填充；快捷键填充仅用于桌面端。
+
+Agent Token 模式使用服务端签发的受限 Bearer Token 直连 `/api/agent/*` 接口，不依赖主站管理 Cookie，请求采用 `credentials: omit`、`cache: no-store`、`redirect: error`。Token 保存在扩展自身 origin 隔离的 IndexedDB（`2fa-agent-token-vault`），保存失败时恢复旧 Token。
 
 网页登录模式授予实例权限后，后台使用 `credentials: include`、`cache: no-store`、`redirect: error` 直接请求 `/api/secrets` 与 `/api/time`，在单次任务内存中计算 TOTP。此模式需要联网；Cookie 过期后由用户点击“打开 2FA”重新登录，扩展不自动开页或续期。
 

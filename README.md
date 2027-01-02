@@ -1,6 +1,6 @@
 # 🔐 2FA
 
-Self-host a TOTP, HOTP, and Steam Guard authenticator on Cloudflare Workers — redesigned with an **Apple Design** interface (Apple HIG tokens, Liquid Glass surfaces, fluid spring motion, and WCAG AA contrast) across both the web app and browser extension. [MIT licensed](LICENSE).
+Self-host a TOTP, HOTP, and Steam Guard authenticator on Cloudflare Workers — redesigned with an **Apple Design** interface (Apple HIG tokens, Liquid Glass surfaces, fluid spring motion, and WCAG AA contrast) across both the web app and browser extension, and featuring a built-in remote Streamable HTTP MCP Server & REST API so AI agents can fetch live codes with least-privilege revocable tokens without exposing raw secrets by default. [MIT licensed](LICENSE).
 
 <!-- README_LANGUAGE_NAV_START -->
 
@@ -10,7 +10,7 @@ Self-host a TOTP, HOTP, and Steam Guard authenticator on Cloudflare Workers — 
 
 **[Deploy in one click](https://deploy.workers.cloudflare.com/?url=https://github.com/mazongYY/2fa) · [Wiki (简体中文)](https://github.com/mazongYY/2fa/wiki) · [Quick deployment](#quick-deployment) · [Community themes](#community-themes) · [Contributing](#contributing)**
 
-![Version](https://img.shields.io/badge/version-2.1.1-blue)
+![Version](https://img.shields.io/badge/version-2.2.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Cloudflare%20Workers-orange)
 
@@ -34,6 +34,7 @@ Self-host a TOTP, HOTP, and Steam Guard authenticator on Cloudflare Workers — 
 - **Offline PWA support** on mobile after opening the installed web app once while online.
 - **Import & Export**: Migrate between Google Authenticator, Aegis, Ente Auth, 2FAS, and Bitwarden; export to TXT, JSON, CSV, HTML, or password-encrypted backups.
 - **Automated Backups**: Sync to WebDAV, S3, OneDrive, or Google Drive; set `ENCRYPTION_KEY` to encrypt stored secrets and new backups with AES-256-GCM.
+- **Native AI Agent & MCP Server**: Connect Claude Code, Codex, Gemini / Antigravity, Grok, or scripts via stateless MCP (`POST /mcp`, protocol `2025-03-26`) or REST (`/api/agent/*`) using revocable least-privilege Agent Tokens with optional per-token write/backup/export/token-admin switches.
 - **15 UI Languages**: The web app and browser extension interfaces remain available in 15 languages (README is maintained in English and Simplified Chinese).
 
 <a name="community-themes"></a>
@@ -44,8 +45,59 @@ The **default built-in theme** uses the redesigned **Apple Design** palette (`sr
 
 You can also browse and install community themes from **Settings → Appearance and themes → Themes → Community themes**, backed by the official upstream catalog:
 
-- Official community catalog: [`wuzf/2fa-theme-mytheme`](https://github.com/wuzf/2fa-theme-mytheme)
-- Theme development guide: [docs/THEMES.md](docs/THEMES.md)
+- **Official community catalog**: [`wuzf/2fa-theme-mytheme`](https://github.com/wuzf/2fa-theme-mytheme)
+- **Theme development guide**: [docs/THEMES.md](docs/THEMES.md)
+
+### 🤖 AI Agent & Native MCP Server
+
+Create revocable least-privilege Agent Tokens (`2fa_at_*`) under **Settings → Agent / API**. By default, tokens are read-only for TOTP / Steam codes and never expose raw Base32 seeds. Five opt-in switches (`allowHotpAdvance`, `allowAccountWrite`, `allowAccountImportBackup`, `allowSecretRead`, `allowTokenManage`) can be enabled per token to unlock up to 17 MCP tools and REST management endpoints.
+
+**Claude Code (`~/.claude.json`):**
+
+```json
+{
+	"mcpServers": {
+		"2fa-manager": {
+			"type": "http",
+			"url": "https://your-2fa.example.com/mcp",
+			"headers": { "Authorization": "Bearer YOUR_2FA_AGENT_TOKEN" }
+		}
+	}
+}
+```
+
+**Codex (`~/.codex/config.toml`):**
+
+```toml
+[mcp_servers.2fa-manager]
+url = "https://your-2fa.example.com/mcp"
+
+[mcp_servers.2fa-manager.http_headers]
+Authorization = "Bearer YOUR_2FA_AGENT_TOKEN"
+```
+
+**Gemini / Antigravity (`~/.gemini/config/mcp_config.json`):**
+
+```json
+{
+	"mcpServers": {
+		"2fa-manager": {
+			"serverUrl": "https://your-2fa.example.com/mcp",
+			"headers": { "Authorization": "Bearer YOUR_2FA_AGENT_TOKEN" }
+		}
+	}
+}
+```
+
+**Grok (`~/.grok/config.toml`):**
+
+```toml
+[mcp_servers.2fa-manager]
+url = "https://your-2fa.example.com/mcp"
+headers = { "Authorization" = "Bearer YOUR_2FA_AGENT_TOKEN" }
+```
+
+The web UI also exposes `/?q=` URL search, machine-readable `data-otp-*` attributes, read-only `window.__2FA_AGENT__`, and WebMCP while signed in online; the browser extension supports **Agent Token mode** (IndexedDB-isolated) and a local unattended Agent build (`npm run build:extension:agent`). See the full [AI Agent Integration Guide](docs/AGENT_INTEGRATION.md), [v2.2.0 Release Notes](docs/releases/v2.2.0.md), and [Extension v1.5.0 Release Notes](docs/releases/extension-v1.5.0.md) (Simplified Chinese).
 
 ## 🧩 Browser Extension
 
@@ -110,15 +162,17 @@ For repositories created via one-click deploy from `mazongYY/2fa`, trigger **Act
 
 ```bash
 npm ci
-npm run dev            # Local Cloudflare Worker preview
-npm run lint           # ESLint (--max-warnings=0)
-npm run format:check   # Prettier check
-npm run build          # Build Worker bundle
-npm run build:extension # Build Chrome & Edge extensions
-npm test -- --run      # Run Vitest suite
+npm run dev                  # Local Cloudflare Worker preview
+npm run lint                 # ESLint (--max-warnings=0)
+npm run format:check         # Prettier check
+npm run build                # Build Worker bundle
+npm run build:extension      # Build Chrome & Edge extensions
+npm run build:extension:agent # Build unattended Agent extension
+npm test -- --run            # Run Vitest suite
+npm run test:release-smoke   # Run Playwright release smoke E2E
 ```
 
-Documentation: [Chinese Wiki](https://github.com/mazongYY/2fa/wiki) · [Deployment](docs/DEPLOYMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Security](.github/SECURITY.md)
+Documentation: [Chinese Wiki](https://github.com/mazongYY/2fa/wiki) · [AI Agent & MCP](docs/AGENT_INTEGRATION.md) · [v2.2.0 Notes](docs/releases/v2.2.0.md) · [Extension v1.5.0](docs/releases/extension-v1.5.0.md) · [Deployment](docs/DEPLOYMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Security](.github/SECURITY.md)
 
 <a name="contributing"></a>
 

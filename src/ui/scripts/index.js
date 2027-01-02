@@ -36,6 +36,8 @@ import { getThemeRuntimeCode } from './themeRuntime.js';
 import { getAppThemeHostCode } from './appThemeHost.js';
 import { getAppThemePreviewCode } from './appThemePreview.js';
 import { getAppThemeIntegrationCode } from './appThemeIntegration.js';
+import { getAgentBridgeCode } from './agentBridge.js';
+import { getAgentAdminCode } from './agentAdmin.js';
 
 export { getI18nCode };
 
@@ -45,7 +47,7 @@ export { getI18nCode };
  * @returns {string} 核心JavaScript代码
  */
 export function getCoreScripts() {
-	return `${getAppearanceClientCode()}${getI18nCode()}${getSharedTransferMessageLocalizerCode()}${getUtilsCode()}${getModalDismissalCode()}${getStateCode()}${getTimeCode()}${getAuthCode()}${getOTPCode()}${getFluidMotionCode()}${getUICode()}${getSearchCode()}${getSettingsCode()}${getBrowserExtensionCode()}${getCoreCode()}${getHiddenSecretsCode()}${getServiceAggregationCode()}${getAppearanceRuntimeCode()}${getPWACode()}${getModuleLoaderCode()}${getVersionCheckCode()}${getHostFlowsCode()}${getThemeRuntimeCode()}${getOfficialAccountViewCode()}${getAppThemeHostCode()}${getAppThemeIntegrationCode()}`;
+	return `${getAppearanceClientCode()}${getI18nCode()}${getSharedTransferMessageLocalizerCode()}${getUtilsCode()}${getModalDismissalCode()}${getStateCode()}${getTimeCode()}${getAuthCode()}${getOTPCode()}${getFluidMotionCode()}${getUICode()}${getSearchCode()}${getSettingsCode()}${getBrowserExtensionCode()}${getCoreCode()}${getHiddenSecretsCode()}${getServiceAggregationCode()}${getAppearanceRuntimeCode()}${getPWACode()}${getModuleLoaderCode()}${getVersionCheckCode()}${getHostFlowsCode()}${getThemeRuntimeCode()}${getOfficialAccountViewCode()}${getAgentBridgeCode()}${getAppThemeHostCode()}${getAppThemeIntegrationCode()}`;
 }
 
 /**
@@ -56,7 +58,7 @@ export function getCoreScripts() {
 export function getScripts() {
 	// QRCode must come before GoogleMigration, GoogleMigration must come before Export
 	// because Export calls showExportToGoogleModal from GoogleMigration
-	return `${getAppearanceClientCode()}${getI18nCode()}${getSharedTransferMessageLocalizerCode()}${getUtilsCode()}${getModalDismissalCode()}${getStateCode()}${getTimeCode()}${getAuthCode()}${getOTPCode()}${getFluidMotionCode()}${getUICode()}${getSearchCode()}${getSettingsCode()}${getBrowserExtensionCode()}${getQRCodeCode()}${getGoogleMigrationCode()}${getExportCode()}${getImportCode()}${getBackupCode()}${getToolsCode()}${getCoreCode()}${getHiddenSecretsCode()}${getServiceAggregationCode()}${getAppearanceRuntimeCode()}${getAppThemePreviewCode()}${getAppearanceEditorCode()}${getPWACode()}${getVersionCheckCode()}${getHostFlowsCode()}${getThemeRuntimeCode()}${getOfficialAccountViewCode()}${getAppThemeHostCode()}${getAppThemeIntegrationCode()}`;
+	return `${getAppearanceClientCode()}${getI18nCode()}${getSharedTransferMessageLocalizerCode()}${getUtilsCode()}${getModalDismissalCode()}${getStateCode()}${getTimeCode()}${getAuthCode()}${getOTPCode()}${getFluidMotionCode()}${getUICode()}${getSearchCode()}${getSettingsCode()}${getBrowserExtensionCode()}${getQRCodeCode()}${getGoogleMigrationCode()}${getExportCode()}${getImportCode()}${getBackupCode()}${getToolsCode()}${getCoreCode()}${getHiddenSecretsCode()}${getServiceAggregationCode()}${getAppearanceRuntimeCode()}${getAppThemePreviewCode()}${getAppearanceEditorCode()}${getPWACode()}${getVersionCheckCode()}${getHostFlowsCode()}${getThemeRuntimeCode()}${getOfficialAccountViewCode()}${getAgentBridgeCode()}${getAgentAdminCode()}${getAppThemeHostCode()}${getAppThemeIntegrationCode()}`;
 }
 
 /**
@@ -73,6 +75,7 @@ export function getModuleCode(moduleName) {
 		tools: getToolsCode,
 		googleMigration: getGoogleMigrationCode,
 		appearance: () => getAppThemePreviewCode() + getAppearanceEditorCode(),
+		agent: getAgentAdminCode,
 	};
 
 	const moduleGetter = modules[moduleName];

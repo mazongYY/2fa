@@ -20,6 +20,24 @@ function isSafeCounter(counter) {
 	return Number.isSafeInteger(counter) && counter >= 0;
 }
 
+/**
+ * Lossless parser for stored HOTP base counter (supports both safe non-negative integers
+ * and legacy numeric strings; returns 0 for absent values, null for malformed values).
+ */
+export function parseBaseHOTPCounter(value) {
+	if (value === undefined || value === null || value === '') {
+		return 0;
+	}
+	if (typeof value === 'number') {
+		return Number.isSafeInteger(value) && value >= 0 ? value : null;
+	}
+	if (typeof value === 'string' && /^\d+$/.test(value.trim())) {
+		const parsed = Number(value.trim());
+		return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : null;
+	}
+	return null;
+}
+
 export function normalizeGenerationParts(secret) {
 	const parsedDigits = typeof secret?.digits === 'number' ? secret.digits : Number.parseInt(secret?.digits, 10);
 	const digits = Number.isInteger(parsedDigits) && parsedDigits > 0 ? parsedDigits : 6;
@@ -81,12 +99,32 @@ export async function getHOTPCounterEpoch(env) {
 	return typeof epoch === 'string' && epoch ? epoch : DEFAULT_HOTP_COUNTER_EPOCH;
 }
 
-async function decodeCounterState(env, rawValue, secretId) {
+async function decodeCounterState(env, rawValue, secretId, { includeRawMeta = false } = {}) {
 	if (!rawValue) {
 		return null;
 	}
 	const value = isEncrypted(rawValue) ? await decryptData(rawValue, env) : JSON.parse(rawValue);
-	return normalizeCounterState(value, secretId);
+	const normalized = normalizeCounterState(value, secretId);
+	if (includeRawMeta) {
+		return {
+			...normalized,
+			lastIntent: typeof value.lastIntent === 'string' && value.lastIntent ? value.lastIntent : null,
+		};
+	}
+	return normalized;
+}
+
+export async function readRawHOTPCounterState(env, secret, knownEpoch = null) {
+	if (String(secret?.type || '').toUpperCase() !== 'HOTP' || secret?.id === undefined) {
+		return null;
+	}
+	const epoch = knownEpoch || (await getHOTPCounterEpoch(env));
+	const rawValue = await env.SECRETS_KV.get(getHOTPCounterStateKey(secret.id, epoch, secret.hotpCounterNamespace), 'text');
+	const state = await decodeCounterState(env, rawValue, String(secret.id), { includeRawMeta: true });
+	if (!state || state.epoch !== epoch || state.generationHash !== (await generateHOTPGenerationHash(secret))) {
+		return null;
+	}
+	return state;
 }
 
 export async function overlaySingleHOTPCounterState(env, secret) {
@@ -101,7 +139,10 @@ export async function overlaySingleHOTPCounterState(env, secret) {
 		return { secret, epoch };
 	}
 
-	const baseCounter = isSafeCounter(secret.counter) ? secret.counter : 0;
+	const baseCounter = parseBaseHOTPCounter(secret.counter);
+	if (baseCounter === null) {
+		return { secret, epoch };
+	}
 	return {
 		secret: {
 			...secret,
@@ -152,7 +193,10 @@ export async function overlayHOTPCounterStates(env, secrets) {
 			if (!state || state.generationHash !== (await generateHOTPGenerationHash(secret))) {
 				return secret;
 			}
-			const baseCounter = isSafeCounter(secret.counter) ? secret.counter : 0;
+			const baseCounter = parseBaseHOTPCounter(secret.counter);
+			if (baseCounter === null) {
+				return secret;
+			}
 			return {
 				...secret,
 				counter: Math.max(baseCounter, state.counter),
@@ -161,7 +205,7 @@ export async function overlayHOTPCounterStates(env, secrets) {
 	);
 }
 
-export async function saveHOTPCounterState(env, secret, counter, knownEpoch = null) {
+export async function saveHOTPCounterState(env, secret, counter, knownEpoch = null, options = {}) {
 	if (secret?.id === undefined || secret?.id === null || secret?.id === '') {
 		throw new Error('HOTP计数器sidecar缺少密钥ID');
 	}
@@ -176,6 +220,7 @@ export async function saveHOTPCounterState(env, secret, counter, knownEpoch = nu
 		generationHash: await generateHOTPGenerationHash(secret),
 		epoch,
 		updatedAt: new Date().toISOString(),
+		...(typeof options?.lastIntent === 'string' && options.lastIntent ? { lastIntent: options.lastIntent } : {}),
 	};
 	const storedValue = env.ENCRYPTION_KEY ? await encryptData(state, env) : JSON.stringify(state);
 	await env.SECRETS_KV.put(getHOTPCounterStateKey(secret.id, epoch, secret.hotpCounterNamespace), storedValue);

@@ -14,9 +14,10 @@
  */
 
 import { handleRequest, handleCORS } from './router/handler.js';
-import { cleanupHOTPCounterStates, readSecretsSnapshot } from './storage/secrets-store.js';
+import { applyEdgeResponseHeaders } from './utils/security.js';
+import { cleanupAgentRuntimeState, cleanupHOTPCounterStates, readSecretsSnapshot } from './storage/secrets-store.js';
 import { runThemeAutoUpdate } from './api/themes.js';
-import { getLogger, createRequestLogger, PerformanceTimer } from './utils/logger.js';
+import { getLogger, createRequestLogger, PerformanceTimer, sanitizeUrlForLog } from './utils/logger.js';
 import { getMonitoring, ErrorSeverity } from './utils/monitoring.js';
 import { pushToAllWebDAV } from './utils/webdav.js';
 import { pushToAllS3 } from './utils/s3.js';
@@ -243,11 +244,18 @@ export default {
 			monitoring._initialized = true;
 		}
 
-		// 开始请求追踪
+		// 开始请求追踪（全路径脱敏，避免查询词或 /otp/<secret> 落盘或外发）
+		const safeUrl = sanitizeUrlForLog(request.url);
+		let safePathname = '/';
+		try {
+			safePathname = new URL(safeUrl).pathname;
+		} catch {
+			safePathname = '/';
+		}
 		const timer = requestLogger.logRequest(request, env);
-		const traceId = monitoring.getPerformanceMonitor().startTrace(`${request.method} ${new URL(request.url).pathname}`, {
+		const traceId = monitoring.getPerformanceMonitor().startTrace(`${request.method} ${safePathname}`, {
 			method: request.method,
-			url: request.url,
+			url: safeUrl,
 			userAgent: request.headers.get('user-agent'),
 			cf: request.cf,
 		});
@@ -256,15 +264,16 @@ export default {
 			// 处理CORS预检请求
 			const corsResponse = handleCORS(request);
 			if (corsResponse) {
+				const finalCorsResponse = applyEdgeResponseHeaders(request, corsResponse);
 				monitoring.getPerformanceMonitor().endTrace(traceId, {
 					type: 'cors-preflight',
-					status: corsResponse.status,
+					status: finalCorsResponse.status,
 				});
-				return corsResponse;
+				return finalCorsResponse;
 			}
 
 			// 处理实际请求
-			const response = await handleRequest(request, env, ctx);
+			const response = applyEdgeResponseHeaders(request, await handleRequest(request, env, ctx));
 
 			// 记录响应
 			requestLogger.logResponse(timer, response);
@@ -275,12 +284,12 @@ export default {
 
 			return response;
 		} catch (error) {
-			// 捕获并记录错误
+			// 捕获并记录错误（使用已脱敏 URL）
 			logger.error(
 				'Request handling failed',
 				{
 					method: request.method,
-					url: request.url,
+					url: safeUrl,
 					traceId,
 				},
 				error,
@@ -291,7 +300,7 @@ export default {
 				error,
 				{
 					method: request.method,
-					url: request.url,
+					url: safeUrl,
 					traceId,
 					userAgent: request.headers.get('user-agent'),
 				},
@@ -305,21 +314,25 @@ export default {
 				errorId: errorInfo.errorId,
 			});
 
-			// 返回错误响应
-			return new Response(
-				JSON.stringify({
-					error: '服务器错误',
-					message: '请求处理失败，请稍后重试',
-					errorId: errorInfo.errorId,
-					timestamp: new Date().toISOString(),
-				}),
-				{
-					status: 500,
-					headers: {
-						'Content-Type': 'application/json',
-						'X-Error-Id': errorInfo.errorId,
+			// 返回错误响应（统一禁止缓存并在正式 HTTPS 主机附加 HSTS）
+			return applyEdgeResponseHeaders(
+				request,
+				new Response(
+					JSON.stringify({
+						error: '服务器错误',
+						message: '请求处理失败，请稍后重试',
+						errorId: errorInfo.errorId,
+						timestamp: new Date().toISOString(),
+					}),
+					{
+						status: 500,
+						headers: {
+							'Content-Type': 'application/json',
+							'Cache-Control': 'no-store',
+							'X-Error-Id': errorInfo.errorId,
+						},
 					},
-				},
+				),
 			);
 		}
 	},
@@ -348,6 +361,15 @@ export default {
 					}
 				})
 				.catch((error) => logger.warn('清理HOTP计数器记录失败', { errorMessage: error.message }, error)),
+		);
+		ctx.waitUntil(
+			cleanupAgentRuntimeState(env)
+				.then((deleted) => {
+					if (deleted) {
+						logger.info('已清理过期的 Agent 运行时记录', { deleted });
+					}
+				})
+				.catch((error) => logger.warn('清理 Agent 运行时记录失败', { errorMessage: error.message }, error)),
 		);
 		ctx.waitUntil(
 			runThemeAutoUpdate(env)

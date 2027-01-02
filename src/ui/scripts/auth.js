@@ -41,6 +41,7 @@ export function getAuthCode() {
     let authRefreshRequest = null;
     const AUTH_REQUEST_TIMEOUT_MS = 15000;
     let loginErrorState = null;
+    let authRefreshBackoffUntil = 0;
     const authMessages = ${JSON.stringify(translatedMessages).replace(/</g, '\\u003c')};
     const authMessagePatterns = ${JSON.stringify(messagePatterns)}.map(item => ({ ...item, regex: new RegExp(item.pattern) }));
 
@@ -147,6 +148,7 @@ export function getAuthCode() {
     async function refreshAuthToken() {
       const sessionGeneration = secretSessionGeneration;
       if (!isSecretSessionCurrent(sessionGeneration)) return false;
+      if (Date.now() < authRefreshBackoffUntil) return false;
       // Several API responses can request renewal at once. One slow renewal
       // must not create a backlog in front of an explicit login or logout.
       if (authRefreshRequest) return authRefreshRequest;
@@ -178,11 +180,28 @@ export function getAuthCode() {
 
         if (response.ok) {
           if (data.success) {
+            authRefreshBackoffUntil = 0;
             console.log('✅ Token 刷新成功');
             return true;
           }
         }
 
+        if (response.status === 429) {
+          const retryAfterHeader = response.headers && typeof response.headers.get === 'function'
+            ? response.headers.get('Retry-After')
+            : null;
+          const parsedSeconds = Number.parseInt(retryAfterHeader || '', 10);
+          const backoffSeconds = Number.isFinite(parsedSeconds) && parsedSeconds > 0
+            ? Math.min(parsedSeconds, 3600)
+            : 60;
+          authRefreshBackoffUntil = Date.now() + backoffSeconds * 1000;
+          console.warn('⚠️ Token 刷新过于频繁，将在 ' + backoffSeconds + ' 秒后重试');
+          return false;
+        }
+
+        if (response.status === 401 || response.status === 403) {
+          if (typeof clearOnlineSessionVerified === 'function') clearOnlineSessionVerified('refresh-unauthorized');
+        }
         console.warn('⚠️ Token 刷新失败');
         return false;
       } catch (error) {
@@ -282,9 +301,9 @@ export function getAuthCode() {
     // 处理登录提交
     async function handleLoginSubmit() {
       const tokenInput = document.getElementById('loginToken');
-      const credential = tokenInput.value.trim();
+      const credential = tokenInput.value;
 
-      if (!credential) {
+      if (!credential.trim()) {
         showLoginError('loginPasswordRequired');
         return;
       }
@@ -312,6 +331,7 @@ export function getAuthCode() {
         const { response, data } = result;
 
         if (response.ok && data.success) {
+          authRefreshBackoffUntil = 0;
           invalidateSecretSession({ blocked: false });
           markSecretAccessVerified();
           if (typeof resetLanguagePreferenceSync === 'function') resetLanguagePreferenceSync();
@@ -390,6 +410,7 @@ export function getAuthCode() {
 
     // 退出登录
     async function logout() {
+      authRefreshBackoffUntil = 0;
       const sessionGeneration = invalidateSecretSession();
       if (typeof resetLanguagePreferenceSync === 'function') resetLanguagePreferenceSync();
       loginAttemptGeneration += 1;
@@ -422,7 +443,13 @@ export function getAuthCode() {
             headers: languageRequestHeaders({ 'X-Requested-With': 'XMLHttpRequest' }),
             signal
           });
-          return { response, data: response.ok ? null : await response.json().catch(() => ({})) };
+          if (response.ok) {
+            if (typeof response.text === 'function') {
+              await response.text().catch(() => '');
+            }
+            return { response, data: null };
+          }
+          return { response, data: await response.json().catch(() => ({})) };
         });
         if (sessionGeneration !== secretSessionGeneration) return false;
 
@@ -463,7 +490,13 @@ export function getAuthCode() {
       options = { ...options, credentials: 'include', headers: languageRequestHeaders(options.headers) };
       
       const response = await fetch(url, options);
-      
+
+      if (isSecretSessionCurrent(sessionGeneration) && (response.status === 401 || response.status === 403)) {
+        if (typeof clearOnlineSessionVerified === 'function') {
+          clearOnlineSessionVerified('http-' + response.status);
+        }
+      }
+
       // 🔄 自动续期：检查响应头中是否有刷新标记
       if (isSecretSessionCurrent(sessionGeneration) && response.headers.get('X-Token-Refresh-Needed') === 'true') {
         const remainingDays = response.headers.get('X-Token-Remaining-Days');
