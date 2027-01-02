@@ -31,7 +31,7 @@ export function createAppearanceDraft(theme, current = {}, { reset = false } = {
 /** The editor keeps one in-memory draft; only an explicit apply publishes it. */
 export function getAppearanceEditorCode() {
 	const template = getAppearancePreviewDocument({ nonce: 'APPEARANCEPREVIEWNONCE' });
-	return `${getAppearanceErrorCode()}\nwindow.createAppearancePreviewDocument = function(nonce) { return ${JSON.stringify(template).replace(/</g, '\\u003c')}.split('APPEARANCEPREVIEWNONCE').join(nonce.replace(/[^a-z0-9_-]/gi, '')); };\n(function() { const validateValue = ${serializeBrowserFunction(validateSettingValue)}; const migrate = function(previous, next, values) { return (${serializeBrowserFunction(migrateSettings)})(previous, next, values, validateValue); }; const createDraft = function(theme, current, options) { return (${serializeBrowserFunction(createAppearanceDraft)})(theme, current, options, migrate); }; (${serializeBrowserFunction(appearanceEditorClient)})(createDraft, ${JSON.stringify(APP_LINKS.themes)}); })();`;
+	return `${getAppearanceErrorCode()}\nwindow.createAppearancePreviewDocument = function(nonce) { return ${JSON.stringify(template).replace(/</g, '\\u003c')}.split('APPEARANCEPREVIEWNONCE').join(nonce.replace(/[^a-z0-9_-]/gi, '')); };\n(function() { const validateValue = ${serializeBrowserFunction(validateSettingValue)}; const migrate = function(previous, next, values) { return (${serializeBrowserFunction(migrateSettings)})(previous, next, values, validateValue); }; const createDraft = function(theme, current, options) { return (${serializeBrowserFunction(createAppearanceDraft)})(theme, current, options, migrate); }; (${serializeBrowserFunction(appearanceEditorClient)})(createDraft, ${JSON.stringify(APP_LINKS.themes).replace(/</g, '\\u003c')}); })();`;
 }
 
 function appearanceEditorClient(createAppearanceDraft, themeGuideUrl) {
@@ -60,6 +60,7 @@ function appearanceEditorClient(createAppearanceDraft, themeGuideUrl) {
 		width: 1440,
 		nonce: '',
 		ready: false,
+		previewPort: null,
 		previewTimer: null,
 		previewGeneration: 0,
 		trustedPackages: new Set(),
@@ -1314,6 +1315,22 @@ function appearanceEditorClient(createAppearanceDraft, themeGuideUrl) {
 		resourceCache.set(resource.hash, bytes);
 		return bytes;
 	}
+	function closePreviewPort() {
+		state.previewPort?.close?.();
+		state.previewPort = null;
+	}
+	function ensurePreviewPort(frame) {
+		if (state.previewPort) {
+			return state.previewPort;
+		}
+		if (!frame?.contentWindow || !frame.isConnected || typeof window.MessageChannel !== 'function') {
+			return null;
+		}
+		const channel = new window.MessageChannel();
+		state.previewPort = channel.port1;
+		frame.contentWindow.postMessage({ type: 'appearance-preview-connect' }, '*', [channel.port2]);
+		return state.previewPort;
+	}
 	async function preview(force = false) {
 		if (!state.open || !state.draft) {
 			return;
@@ -1349,53 +1366,54 @@ function appearanceEditorClient(createAppearanceDraft, themeGuideUrl) {
 			return;
 		}
 		sizePreview(frame);
-		frame.contentWindow.postMessage(
-			{
-				type: 'appearance-preview',
-				nonce: state.nonce,
-				sequence: generation,
-				snapshot: clone(state.draft),
-				mode: state.mode,
-				scene: state.scene,
-				language: document.documentElement.lang,
-				resources,
-				labels: Object.fromEntries(
-					[
-						'appearanceAllServices',
-						'appearanceServiceNavigation',
-						'appearanceSampleOnly',
-						'appearancePreviewAction',
-						'appearanceLoginTitle',
-						'appearanceLoginButton',
-						'appearanceWelcomeTitle',
-						'appearanceWelcomeText',
-						'appearanceOfflineScene',
-						'searchInputPlaceholder',
-						'searchNoMatch',
-						'emptyAddBtn',
-						'fabSettings',
-						'cardMenuQRCode',
-						'cardMenuQRCodeTitle',
-						'cardMenuCopyURI',
-						'cardMenuCopyURITitle',
-						'cardMenuCopyLink',
-						'cardMenuCopyLinkTitle',
-						'cardMenuEdit',
-						'cardMenuEditTitle',
-						'cardMenuDelete',
-						'cardMenuDeleteTitle',
-						'cardCopyTooltip',
-						'counterLabel',
-						'cardMenuTriggerTitle',
-						'copyOtpBtnTitle',
-						'copyOtpBtnAriaLabel',
-						'copyNextOtpBtnTitle',
-						'otpNextLabel',
-					].map((key) => [key, tr(key)]),
-				),
-			},
-			'*',
-		);
+		const port = ensurePreviewPort(frame);
+		if (!port) {
+			return;
+		}
+		port.postMessage({
+			type: 'appearance-preview',
+			nonce: state.nonce,
+			sequence: generation,
+			snapshot: clone(state.draft),
+			mode: state.mode,
+			scene: state.scene,
+			language: document.documentElement.lang,
+			resources,
+			labels: Object.fromEntries(
+				[
+					'appearanceAllServices',
+					'appearanceServiceNavigation',
+					'appearanceSampleOnly',
+					'appearancePreviewAction',
+					'appearanceLoginTitle',
+					'appearanceLoginButton',
+					'appearanceWelcomeTitle',
+					'appearanceWelcomeText',
+					'appearanceOfflineScene',
+					'searchInputPlaceholder',
+					'searchNoMatch',
+					'emptyAddBtn',
+					'fabSettings',
+					'cardMenuQRCode',
+					'cardMenuQRCodeTitle',
+					'cardMenuCopyURI',
+					'cardMenuCopyURITitle',
+					'cardMenuCopyLink',
+					'cardMenuCopyLinkTitle',
+					'cardMenuEdit',
+					'cardMenuEditTitle',
+					'cardMenuDelete',
+					'cardMenuDeleteTitle',
+					'cardCopyTooltip',
+					'counterLabel',
+					'cardMenuTriggerTitle',
+					'copyOtpBtnTitle',
+					'copyOtpBtnAriaLabel',
+					'copyNextOtpBtnTitle',
+					'otpNextLabel',
+				].map((key) => [key, tr(key)]),
+			),
+		});
 	}
 	function close() {
 		state.open = false;
@@ -1403,6 +1421,7 @@ function appearanceEditorClient(createAppearanceDraft, themeGuideUrl) {
 		state.catalogGeneration += 1;
 		state.loadGeneration += 1;
 		clearTimeout(state.previewTimer);
+		closePreviewPort();
 		stopAppPreview();
 		window.hideModal('appearanceModal');
 	}
@@ -1454,6 +1473,7 @@ function appearanceEditorClient(createAppearanceDraft, themeGuideUrl) {
 			message(tr('appearanceSourceMode'));
 		}
 		const frame = document.getElementById('appearancePreview');
+		closePreviewPort();
 		frame.srcdoc = window.createAppearancePreviewDocument(state.nonce);
 		frame.onload = () => {
 			state.ready = true;
