@@ -111,6 +111,58 @@ describe('backup format HTML decoding', () => {
 		});
 	});
 
+	it('extracts embedded JSON when closing script tags contain whitespace and ignores unrelated scripts', () => {
+		const baseSecret = {
+			id: 'ws-close-1',
+			name: 'GitHub',
+			account: 'user@example.com',
+			secret: 'JBSWY3DPEHPK3PXP',
+			type: 'TOTP',
+			digits: 6,
+			period: 30,
+			algorithm: 'SHA1',
+			counter: 0,
+		};
+		const payload = JSON.stringify({
+			version: '1.0',
+			timestamp: '2026-04-16T03:30:00.000Z',
+			secrets: [baseSecret],
+		});
+		const payloadWithFakeClose = JSON.stringify({
+			version: '1.0',
+			timestamp: '2026-04-16T03:30:00.000Z',
+			note: '</scriptfoo>',
+			secrets: [baseSecret],
+		});
+		const htmlWithSpaceClose = `<!DOCTYPE html>
+<html>
+<body>
+  <scriptfoo>ignored</scriptfoo>
+  <script>window.noop = 1;</script>
+  <script id="__2fa_backup_data__" type="application/json">${payload}</script >
+</body>
+</html>`;
+		const htmlWithNewlineClose = `<!DOCTYPE html>
+<html>
+<body>
+  <script type="text/javascript">/* unrelated */</script>
+  <SCRIPT id="__2fa_backup_data__" type="application/json">${payloadWithFakeClose}</SCRIPT
+>
+</body>
+</html>`;
+		for (const html of [htmlWithSpaceClose, htmlWithNewlineClose]) {
+			const decoded = decodeBackupContent(html, 'html', { strict: true });
+			expect(decoded.format).toBe('html');
+			expect(decoded.count).toBe(1);
+			expect(decoded.secrets[0]).toMatchObject({
+				id: 'ws-close-1',
+				name: 'GitHub',
+				account: 'user@example.com',
+				secret: 'JBSWY3DPEHPK3PXP',
+			});
+		}
+	});
+
 	it('falls back to table parsing when embedded JSON is corrupted', () => {
 		const htmlWithBrokenJson = `<!DOCTYPE html>
 <html lang="zh-CN">

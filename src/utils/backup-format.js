@@ -1195,16 +1195,76 @@ function decodeHtmlEntities(value) {
 		.replace(/&amp;/g, '&');
 }
 
+function findTagStart(text, tag, fromIndex) {
+	const target = tag.toLowerCase();
+	const len = target.length;
+	let pos = fromIndex;
+	while (pos <= text.length - len) {
+		const idx = text.indexOf('<', pos);
+		if (idx === -1 || idx + len > text.length) {
+			return -1;
+		}
+		if (text.slice(idx, idx + len).toLowerCase() === target) {
+			return idx;
+		}
+		pos = idx + 1;
+	}
+	return -1;
+}
+
 function extractEmbeddedJsonFromHtml(content) {
-	const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+	const html = String(content);
 	const idRegex = new RegExp(`\\bid\\s*=\\s*["']${HTML_BACKUP_JSON_ID}["']`, 'i');
 	const typeRegex = /\btype\s*=\s*["']application\/json["']/i;
-	let match;
-	while ((match = scriptRegex.exec(String(content))) !== null) {
-		const attrs = match[1] || '';
-		if (idRegex.test(attrs) && typeRegex.test(attrs)) {
-			return decodeHtmlEntities(match[2].trim());
+	let cursor = 0;
+
+	while (cursor < html.length) {
+		const openStart = findTagStart(html, '<script', cursor);
+		if (openStart === -1) {
+			break;
 		}
+		const afterOpenName = html[openStart + 7] || '';
+		if (afterOpenName && !/[\s/>]/.test(afterOpenName)) {
+			cursor = openStart + 7;
+			continue;
+		}
+
+		const openEnd = html.indexOf('>', openStart + 7);
+		if (openEnd === -1) {
+			break;
+		}
+		const attrs = html.slice(openStart + 7, openEnd);
+		const bodyStart = openEnd + 1;
+
+		let searchFrom = bodyStart;
+		let bodyEnd = -1;
+		let nextCursor = html.length;
+		while (searchFrom < html.length) {
+			const closeStart = findTagStart(html, '</script', searchFrom);
+			if (closeStart === -1) {
+				break;
+			}
+			const afterCloseName = html[closeStart + 8] || '';
+			if (afterCloseName && !/[\s>]/.test(afterCloseName)) {
+				searchFrom = closeStart + 8;
+				continue;
+			}
+			const closeEnd = html.indexOf('>', closeStart + 8);
+			if (closeEnd === -1) {
+				break;
+			}
+			bodyEnd = closeStart;
+			nextCursor = closeEnd + 1;
+			break;
+		}
+
+		if (bodyEnd === -1) {
+			break;
+		}
+		if (idRegex.test(attrs) && typeRegex.test(attrs)) {
+			return decodeHtmlEntities(html.slice(bodyStart, bodyEnd).trim());
+		}
+		cursor = nextCursor;
 	}
 
 	return '';
