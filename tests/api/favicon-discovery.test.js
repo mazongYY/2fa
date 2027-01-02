@@ -61,6 +61,19 @@ describe('favicon HTML auto-discovery', () => {
 		expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
 	});
 
+	it('decodes basic HTML entities in link href only once without double-decoding', () => {
+		const html = `
+			<head>
+				<link rel="icon" href="/icon.png?q=&amp;quot;1&amp;quot;">
+				<link rel="icon" href="/icon2.png?q=&amp;#39;1&amp;#39;">
+			</head>
+		`;
+		expect(extractIconUrlsFromHtml(html, 'https://custom-app.org/')).toEqual([
+			'https://custom-app.org/icon.png?q=&quot;1&quot;',
+			'https://custom-app.org/icon2.png?q=&#39;1&#39;',
+		]);
+	});
+
 	it('blocks unsafe redirect targets during HTML discovery and falls back cleanly', async () => {
 		const fetchMock = vi.fn(async (url) => {
 			const target = String(url);

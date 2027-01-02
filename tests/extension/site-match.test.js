@@ -342,6 +342,16 @@ describe('private IPv4 account destinations', () => {
 		expect(chooseAutoFillAccountId(privateFlow({ unavailableAccounts: [{ id: 'broken', name }] }))).toBeNull();
 	});
 
+	it('matches standalone private IPv4 mentions without matching embedded longer numbers', () => {
+		const routerOrigin = 'http://192.168.1.1';
+		expect(mayMatchSiteAccountName('router 192.168.1.1 backup', routerOrigin)).toBe(true);
+		expect(mayMatchSiteAccountName('192.168.1.1/admin', routerOrigin)).toBe(true);
+		expect(mayMatchSiteAccountName('192.168.1.10 backup', routerOrigin)).toBe(false);
+		expect(mayMatchSiteAccountName('10192.168.1.1 backup', routerOrigin)).toBe(false);
+		expect(mayMatchSiteAccountName('10192.168.1.10 backup', routerOrigin)).toBe(false);
+		expect(mayMatchSiteAccountName('192.168.1.10 and 192.168.1.1', routerOrigin)).toBe(true);
+	});
+
 	it('does not treat explicitly different ports or unrelated unavailable records as same-address ambiguity', () => {
 		const state = privateFlow({
 			accounts: [account, { ...other, name: '172.16.0.10:8080 管理' }],
