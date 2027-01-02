@@ -284,7 +284,7 @@ describe('appearance editor controls', () => {
 		scenes.dispatchEvent(new h.window.Event('change'));
 		await tickPreview();
 		const connectCall = frame.contentWindow.postMessage.mock.calls[0];
-		expect(connectCall[0]).toMatchObject({ type: 'appearance-preview-connect' });
+		expect(connectCall[0]).toEqual({ type: 'appearance-preview-connect' });
 		expect(connectCall[1]).toBe('*');
 		expect(frame.contentWindow.postMessage.mock.calls.every(([payload]) => payload.type === 'appearance-preview-connect')).toBe(true);
 		const previewPort = connectCall[2]?.[0];

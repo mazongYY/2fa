@@ -683,16 +683,16 @@ export function getAppearancePreviewDocument({ nonce = 'appearance-preview', bas
     }
     window.addEventListener('message', event => {
       const message = event.data;
-      if (event.source !== parent || !message || message.nonce !== nonce) return;
+      if (event.source !== parent || !message) return;
       if (message.type === 'appearance-preview-connect') {
         const port = event.ports?.[0];
-        if (!port) return;
-        previewPort?.close?.();
+        if (!port || previewPort) return;
         previewPort = port;
         previewPort.onmessage = portEvent => applyPreviewMessage(portEvent.data);
         previewPort.start?.();
         return;
       }
+      if (message.nonce !== nonce) return;
       applyPreviewMessage(message);
     });
     parent.postMessage({type:'appearance-preview-ready',nonce}, '*');

@@ -1328,7 +1328,7 @@ function appearanceEditorClient(createAppearanceDraft, themeGuideUrl) {
 		}
 		const channel = new window.MessageChannel();
 		state.previewPort = channel.port1;
-		frame.contentWindow.postMessage({ type: 'appearance-preview-connect', nonce: state.nonce }, '*', [channel.port2]);
+		frame.contentWindow.postMessage({ type: 'appearance-preview-connect' }, '*', [channel.port2]);
 		return state.previewPort;
 	}
 	async function preview(force = false) {

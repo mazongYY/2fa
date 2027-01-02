@@ -735,8 +735,8 @@ describe('appearance runtime', () => {
 		const badPort = { onmessage: null, start: vi.fn(), close: vi.fn() };
 		window.dispatchEvent(
 			new window.MessageEvent('message', {
-				source: parent,
-				data: { type: 'appearance-preview-connect', nonce: 'wrong-nonce' },
+				source: window,
+				data: { type: 'appearance-preview-connect' },
 				ports: [badPort],
 			}),
 		);
@@ -747,12 +747,22 @@ describe('appearance runtime', () => {
 		window.dispatchEvent(
 			new window.MessageEvent('message', {
 				source: parent,
-				data: { type: 'appearance-preview-connect', nonce: 'session_port' },
+				data: { type: 'appearance-preview-connect' },
 				ports: [port],
 			}),
 		);
 		expect(typeof port.onmessage).toBe('function');
 		expect(port.start).toHaveBeenCalledOnce();
+		const duplicatePort = { onmessage: null, start: vi.fn(), close: vi.fn() };
+		window.dispatchEvent(
+			new window.MessageEvent('message', {
+				source: parent,
+				data: { type: 'appearance-preview-connect' },
+				ports: [duplicatePort],
+			}),
+		);
+		expect(duplicatePort.onmessage).toBeNull();
+		expect(duplicatePort.start).not.toHaveBeenCalled();
 		port.onmessage({
 			data: { type: 'appearance-preview', nonce: 'wrong-nonce', mode: 'dark', snapshot: { manifest: { layout } } },
 		});
