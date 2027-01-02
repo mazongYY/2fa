@@ -90,5 +90,8 @@
     "authentication"
   ],
   "author": "mazongYY",
-  "license": "MIT"
+  "license": "MIT",
+  "overrides": {
+    "ws": ">=8.23.4"
+  }
 }
